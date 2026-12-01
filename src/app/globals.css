@@ -1,40 +1,82 @@
+/*
+  globals.css: styles that apply to the whole site.
+
+  1. Design tokens: shared values (colours, fonts, radii, motion) stored as
+     CSS variables. Every component's .module.css uses these instead of
+     hard-coding values, so changing --gold here changes it everywhere.
+  2. Base styles: a small reset plus defaults for html, body, links,
+     buttons and headings.
+
+  Component-specific styles do NOT go here. They live next to each
+  component in its own .module.css file.
+
+  Values are taken from prototype 07 (Zero Gravity × Master).
+*/
+
+/* ---------- 1. Design tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base colours */
+  --bg: #07080b;                         /* page background, near-black */
+  --ink: #0d0f14;                        /* slightly lifted dark, for panels */
+  --cream: #ede6d6;                      /* main text colour */
+  --soft: rgb(237 230 214 / 0.72);       /* secondary text (cream at 72%) */
+  --line: rgb(237 230 214 / 0.16);       /* hairline borders */
+
+  /* Brand gold */
+  --gold: #c9a95a;
+  --gold-hi: #e3c77e;                    /* highlight gold: focus rings, labels */
+  --gold-ink: #120f08;                   /* dark text that sits on gold buttons */
+
+  /* Accent palette: physics pills and highlights */
+  --coral: #e8735a;
+  --teal: #2bb3a3;
+  --violet: #8b6cf0;
+  --rose: #e05a8b;
+
+  /* Fonts. The --font-* variables are created by next/font in layout.tsx */
+  --display: var(--font-display), system-ui, sans-serif;   /* Unbounded: headings */
+  --sans: var(--font-sans), system-ui, sans-serif;         /* Manrope: body text */
+  --mono: var(--font-mono), ui-monospace, monospace;       /* JetBrains Mono: labels */
+
+  /* Shape */
+  --radius: 24px;                        /* glass panels */
+  --radius-card: 20px;                   /* poster cards */
+  --radius-pill: 999px;                  /* fully round ends */
+
+  /* Spacing */
+  --gutter: clamp(18px, 4vw, 48px);      /* side padding: 18px on phones, up to 48px */
+
+  /* Glass panels */
+  --glass-bg: rgb(16 18 24 / 0.42);
+  --glass-blur: blur(22px) saturate(160%);
+
+  /* Motion: a fast start with a long, soft landing */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- 2. Base styles ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  background: var(--bg);
+  color-scheme: dark;                    /* dark scrollbars and form controls */
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--sans);
+  color: var(--cream);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  /* "clip" hides sideways overflow without creating a scroll container,
+     which would break position: sticky (used by the scroll chapters). */
+  overflow-x: clip;
 }
 
 a {
@@ -42,8 +84,32 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
 }
