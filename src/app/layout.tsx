@@ -13,6 +13,9 @@
 import type { Metadata, Viewport } from "next";
 import { Unbounded, Manrope, JetBrains_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
+import WorldLoader from "@/components/World/WorldLoader";
+import Dust from "@/components/Dust/Dust";
+import dust from "@/components/Dust/Dust.module.css";
 import "./globals.css";
 
 /*
@@ -53,7 +56,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
+        {/* A soft gold glow, visible until the 3D world has loaded. */}
+        <div className={dust.fallback} aria-hidden="true" />
+        <SmoothScroll>
+          {/* The persistent 3D world, fixed behind everything. Lives here so it never restarts. */}
+          <WorldLoader />
+          {/* Gold dust the cursor pushes around, between the world and the page. */}
+          <Dust />
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );

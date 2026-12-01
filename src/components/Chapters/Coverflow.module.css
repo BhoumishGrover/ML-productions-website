@@ -1,0 +1,157 @@
+/* Coverflow, ported from prototype 07. */
+.cover {
+  min-height: 110dvh;
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+/* The two blurred colour layers behind the carousel. */
+.bg {
+  position: absolute;
+  inset: -140px;
+  filter: blur(80px) saturate(1.3);
+  opacity: 0;
+  transition: opacity 1s;
+  transform: scale(1.2);
+}
+.bgOn {
+  opacity: 0.55;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, transparent 30%, rgb(7 8 11 / 0.75) 100%);
+}
+
+.head {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 0 var(--gutter);
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.head h2 {
+  font-size: clamp(1.8rem, 3.4vw, 3.2rem);
+  margin-top: 10px;
+}
+
+.arrows {
+  display: flex;
+  gap: 10px;
+}
+.arrows button {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+}
+
+/* The carousel stage. perspective gives the angled cards real depth. */
+.cf {
+  position: relative;
+  height: clamp(360px, 52vh, 460px);
+  margin-top: 46px;
+  perspective: 1300px;
+  touch-action: pan-y;
+}
+
+.card {
+  --w: clamp(200px, 19vw, 280px);
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: var(--w);
+  aspect-ratio: 2 / 3;
+  margin-left: calc(var(--w) / -2);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.9s,
+    box-shadow 0.9s;
+  text-align: left;
+  padding: 0;
+}
+
+/* Darkens the bottom so the title stays readable. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / 0.78));
+}
+
+.kind {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  z-index: 1;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  background: rgb(7 8 11 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.title {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 20px;
+  z-index: 1;
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 1.5vw, 1.45rem);
+  line-height: 1.08;
+  color: #fff;
+}
+
+.dots {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.dots i {
+  height: 6px;
+  width: 6px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.35);
+  transition:
+    width 0.5s,
+    background 0.5s;
+}
+.dots i.dotOn {
+  width: 26px;
+  background: var(--gold-hi);
+}
+
+.caption {
+  position: relative;
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.92rem;
+}
+.caption b {
+  color: var(--gold-hi);
+  font-weight: 500;
+}
+
+.note {
+  position: relative;
+  text-align: center;
+  margin-top: 8px;
+  padding: 0 var(--gutter);
+  font-size: 0.76rem;
+  color: var(--soft);
+}

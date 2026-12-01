@@ -1,0 +1,118 @@
+/* ---------- top bar ---------- */
+.top {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  height: 76px;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(rgb(7 8 11 / 0.7), transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+}
+
+.brand img {
+  height: 28px;
+  width: auto;
+}
+
+.link {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gold);
+}
+
+/* ---------- dock ---------- */
+.dock {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-pill);
+}
+
+.dock a {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.45rem;
+  color: var(--soft);
+  transition:
+    background 0.4s,
+    color 0.4s,
+    transform 0.3s var(--ease);
+}
+
+/* The label bubble above each button. */
+.dock a span {
+  position: absolute;
+  bottom: 64px;
+  left: 50%;
+  translate: -50% 6px;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: rgb(16 18 24 / 0.8);
+  border: 1px solid var(--line);
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    translate 0.3s;
+}
+
+.dock a.on {
+  background: rgb(237 230 214 / 0.14);
+  color: var(--gold-hi);
+}
+
+.dock a.on span {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (hover: hover) {
+  .dock a:hover {
+    color: var(--cream);
+    transform: translateY(-3px);
+  }
+  .dock a:hover span {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .brand span {
+    display: none;
+  }
+  .dock a {
+    width: 46px;
+    height: 46px;
+    font-size: 1.3rem;
+  }
+  .dock a span {
+    display: none;
+  }
+}

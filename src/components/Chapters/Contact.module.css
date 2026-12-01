@@ -1,0 +1,110 @@
+/* Contact viewfinder, ported from prototype 07. */
+.contact {
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  /*
+    The tall bottom padding is the floor space where the physics pills
+    pile up (about 3 pieces deep), so they settle below the viewfinder
+    instead of behind the button.
+  */
+  padding: 110px var(--gutter) clamp(300px, 38vh, 380px);
+}
+
+.finder {
+  position: relative;
+  width: min(1000px, 100%);
+  padding: clamp(60px, 10vh, 100px) clamp(20px, 4vw, 48px);
+  text-align: center;
+}
+
+/* The four corner brackets. */
+.corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 0 solid var(--cream);
+}
+.tl {
+  left: 0;
+  top: 0;
+  border-left-width: 2px;
+  border-top-width: 2px;
+}
+.tr {
+  right: 0;
+  top: 0;
+  border-right-width: 2px;
+  border-top-width: 2px;
+}
+.bl {
+  left: 0;
+  bottom: 0;
+  border-left-width: 2px;
+  border-bottom-width: 2px;
+}
+.br {
+  right: 0;
+  bottom: 0;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.rec {
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+.rec i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+.tc {
+  position: absolute;
+  right: 20px;
+  top: 16px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--gold-hi);
+  font-variant-numeric: tabular-nums; /* equal-width digits so the timecode doesn't jitter */
+}
+
+.headline {
+  font-size: clamp(2.4rem, 7.6vw, 7.4rem);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+.headline :global(div) {
+  display: inline-block; /* SplitText wraps each letter in a div */
+}
+.gold {
+  color: var(--gold-hi);
+}
+
+.btn {
+  margin-top: 34px;
+}
+
+.finder small {
+  display: block;
+  margin-top: 16px;
+  color: var(--soft);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

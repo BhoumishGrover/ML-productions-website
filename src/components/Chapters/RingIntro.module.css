@@ -1,0 +1,20 @@
+/* The ring chapter is long (170% of the screen) so the camera has room to fly through the ring. */
+.ring {
+  min-height: 170dvh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 24vh var(--gutter) 110px;
+}
+
+.ring h2 {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  margin-top: 10px;
+}
+
+@media (max-width: 860px) {
+  .ring {
+    justify-content: flex-start;
+    padding-top: 60vh;
+  }
+}

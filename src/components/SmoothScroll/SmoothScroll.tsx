@@ -18,6 +18,9 @@ import { useEffect, type ReactNode } from "react";
 import { ReactLenis, useLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { motion, trackPointer } from "@/lib/motion";
+
+trackPointer(); // start following the pointer as soon as this file loads in the browser
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   return (
@@ -45,12 +48,21 @@ function GsapSync() {
   useEffect(() => {
     if (!lenis) return; // Lenis isn't ready yet, so wait for the re-run.
 
-    // Every time Lenis moves the page, tell ScrollTrigger to re-check positions.
-    const stopListening = lenis.on("scroll", ScrollTrigger.update);
+    // Every time Lenis moves the page, tell ScrollTrigger to re-check
+    // positions, and record the scroll speed for the 3D ring, the liquid
+    // showcase and the physics pills (see lib/motion.ts).
+    const stopListening = lenis.on("scroll", (l) => {
+      ScrollTrigger.update();
+      motion.vel = l.velocity;
+    });
 
     // On every GSAP frame, move Lenis one step. GSAP counts time in
     // seconds and Lenis expects milliseconds, hence the * 1000.
-    const step = (time: number) => lenis.raf(time * 1000);
+    // The speed also fades out a little each frame, so it settles back to 0.
+    const step = (time: number) => {
+      lenis.raf(time * 1000);
+      motion.vel *= 0.9;
+    };
     gsap.ticker.add(step);
 
     // GSAP normally "smooths over" slow frames by pretending less time

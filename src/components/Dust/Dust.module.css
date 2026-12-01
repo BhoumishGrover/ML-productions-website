@@ -1,0 +1,19 @@
+/* Between the 3D world (z 0) and the page (z 2). Never catches clicks. */
+.dust {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* The glow shown before the 3D world finishes loading (and if WebGL isn't available). */
+.fallback {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 50% at 70% 25%, rgb(201 169 90 / 0.22), transparent 70%),
+    var(--bg);
+}

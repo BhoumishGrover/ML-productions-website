@@ -1,0 +1,95 @@
+/* Services, ported from prototype 07. Panel on the left; the clapperboard flies past on the right. */
+.services {
+  min-height: 120dvh;
+  display: flex;
+  align-items: center;
+  padding: 110px var(--gutter);
+}
+
+.panel h2 {
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  margin-top: 10px;
+}
+
+.flips {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  perspective: 1100px; /* gives the flip real 3D depth */
+}
+
+/* A card: two faces back to back. Rotating it 180° shows the back. */
+.flip {
+  position: relative;
+  height: 104px;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ease);
+  text-align: left;
+}
+.flip.on {
+  transform: rotateX(180deg);
+}
+@media (hover: hover) {
+  .flip:hover {
+    transform: rotateX(180deg);
+  }
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  backface-visibility: hidden; /* hide whichever face points away */
+  -webkit-backface-visibility: hidden;
+  border: 1px solid var(--line);
+}
+
+.front {
+  background: linear-gradient(135deg, rgb(237 230 214 / 0.08), rgb(237 230 214 / 0.02));
+}
+.front b {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 1.6rem;
+  color: var(--gold-hi);
+  min-width: 2ch;
+}
+.front span {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.back {
+  transform: rotateX(180deg);
+  background: linear-gradient(135deg, var(--gold), #8a6d2e);
+  color: var(--gold-ink);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+}
+.back strong {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.back small {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* On phones the text sits lower, leaving the top for the 3D clapperboard. */
+@media (max-width: 860px) {
+  .services {
+    min-height: 110dvh;
+    padding-top: 44vh;
+  }
+}

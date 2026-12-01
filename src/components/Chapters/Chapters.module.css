@@ -1,0 +1,30 @@
+/*
+  The scrolling HTML layer. It sits above the fixed 3D canvas and the dust.
+*/
+.main {
+  position: relative;
+  z-index: 2;
+}
+
+.main section {
+  position: relative;
+  /*
+    Empty parts of each chapter let the pointer through to the 3D world
+    behind, so the drifting posters can be hovered or tapped. Anything
+    interactive switches pointer events back on (next rule).
+  */
+  pointer-events: none;
+}
+
+.main :is(a, button, [data-interactive]) {
+  pointer-events: auto;
+}
+
+.footer {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--soft);
+  padding: 0 var(--gutter) 110px;
+}

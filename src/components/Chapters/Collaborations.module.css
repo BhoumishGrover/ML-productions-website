@@ -1,0 +1,38 @@
+.collab {
+  min-height: 70dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+}
+
+.panel {
+  max-width: 680px;
+  text-align: center;
+}
+.panel h3 {
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.names span {
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+@media (hover: hover) {
+  .names span:hover {
+    border-color: var(--gold);
+    color: var(--gold-hi);
+  }
+}

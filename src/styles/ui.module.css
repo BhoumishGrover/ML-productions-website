@@ -1,0 +1,92 @@
+/*
+  ui.module.css: small building blocks shared by many components.
+
+  Import it where needed:  import ui from "@/styles/ui.module.css";
+  then use, for example:   className={`${ui.panel} ${ui.glass}`}
+*/
+
+/* Frosted glass: the floating panels, the dock, the arrow buttons. */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  /*
+    Written out in full, not as a var(): with a var() here, Next's
+    CSS optimiser (Lightning CSS) merged this line with its -webkit- twin
+    and kept only the Safari one, so Chrome showed no blur at all. With a
+    plain value it adds the -webkit- copy for Safari by itself.
+  */
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 30px 70px rgb(0 0 0 / 0.35);
+}
+
+/* People who ask their system for less transparency get a solid panel. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: rgb(16 18 24 / 0.94);
+  }
+}
+
+/* A text panel. Its padding scales with screen width. */
+.panel {
+  padding: clamp(22px, 2.6vw, 34px);
+  max-width: min(460px, 100%);
+}
+
+.panel p:not(.mono) {
+  color: var(--soft);
+  margin-top: 14px;
+}
+
+/* Small uppercase gold label ("eyebrow"). */
+.mono {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+}
+
+/* Pill-shaped buttons. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: var(--radius-pill);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 0.25s var(--ease),
+    background 0.3s,
+    color 0.3s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btnGold {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.btnLine {
+  border: 1px solid rgb(237 230 214 / 0.35);
+}
+
+/* Hover only on devices that really hover (not phones). */
+@media (hover: hover) {
+  .btnGold:hover {
+    background: var(--gold-hi);
+  }
+  .btnLine:hover {
+    background: rgb(237 230 214 / 0.1);
+  }
+}

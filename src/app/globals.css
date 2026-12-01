@@ -48,10 +48,25 @@
 
   /* Glass panels */
   --glass-bg: rgb(16 18 24 / 0.42);
-  --glass-blur: blur(22px) saturate(160%);
 
   /* Motion: a fast start with a long, soft landing */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+  Registered custom properties: the torch spotlight position in the hero.
+  Registering them (with a type) lets the browser animate them smoothly,
+  which is how the torch drifts around on its own (see Hero.module.css).
+*/
+@property --mx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 62%;
+}
+@property --my {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 46%;
 }
 
 /* ---------- 2. Base styles ---------- */
@@ -112,4 +127,18 @@ video,
 canvas {
   display: block;
   max-width: 100%;
+}
+
+/*
+  "Reduce Motion": for now this mirrors prototype 07 and switches off CSS
+  animations and transitions. What else it changes (the 3D, the camera
+  flight) is still an open decision in DECISIONS.md.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

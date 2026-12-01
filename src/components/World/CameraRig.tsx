@@ -1,0 +1,56 @@
+"use client";
+/*
+  CameraRig: flies the camera down the corridor as the visitor scrolls,
+  and sways it gently with the pointer.
+
+  It draws nothing on screen. useFrame() runs our function once per frame,
+  just before the picture is drawn.
+
+  Each frame:
+  1. Ask flight.ts where the camera SHOULD be for the current scroll
+     position (the "target").
+  2. Move the camera a fraction of the way there. It never jumps, so it
+     glides even when people scroll in bursts or drag a scrollbar.
+  3. Offset it slightly towards the pointer, for a sense of depth (parallax).
+
+  Important React Three Fiber rule: anything that changes every frame is
+  done by changing three.js objects directly (camera.position.z = ...),
+  NOT with React state. React state would re-draw the component 60 times
+  a second and make the site crawl. The `useRef` box below is how we keep
+  a number between frames without React re-drawing anything.
+*/
+import { useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { cameraTargetZ } from "@/lib/flight";
+import { motion } from "@/lib/motion";
+
+export default function CameraRig() {
+  // Where the camera currently is along the corridor. null = first frame.
+  const z = useRef<number | null>(null);
+
+  useFrame((state, delta) => {
+    const target = cameraTargetZ(window.scrollY, window.innerHeight);
+
+    // First frame: start exactly at the target. Otherwise opening
+    // /contact directly would fly the whole corridor in a blur.
+    if (z.current === null) z.current = target;
+
+    /*
+      Frame-rate-independent easing (from the prototype).
+      At 60 fps the camera covers 7% of the remaining distance each frame
+      (1 - 0.93). The Math.pow(…, delta * 60) part scales that for other
+      frame rates, so the glide feels the same at 30, 60 or 120 fps.
+      delta is capped at 0.25s so a long pause (switching browser tabs)
+      doesn't cause a sudden lurch.
+    */
+    const dt = Math.min(delta, 0.25);
+    z.current += (target - z.current) * (1 - Math.pow(0.93, dt * 60));
+    motion.camZ = z.current;
+
+    // Pointer parallax: move the camera a little, and aim a little less, towards the pointer.
+    state.camera.position.set(motion.mx * 1.2, -motion.my * 0.8, z.current);
+    state.camera.lookAt(motion.mx * 0.4, -motion.my * 0.3, z.current - 10);
+  });
+
+  return null;
+}

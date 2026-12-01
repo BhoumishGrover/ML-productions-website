@@ -1,0 +1,147 @@
+/* About, ported from prototype 07. */
+.about {
+  min-height: 120dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(30px, 8vw, 140px);
+  padding: 110px var(--gutter);
+}
+
+/* ---------- the hanging portrait ---------- */
+.hang {
+  position: relative;
+  padding-top: 120px;
+  align-self: flex-start;
+  margin-top: 4vh;
+}
+
+.string {
+  position: absolute;
+  left: 50%;
+  top: -40vh;
+  width: 1px;
+  height: calc(40vh + 132px);
+  background: linear-gradient(transparent, rgb(237 230 214 / 0.55));
+  transform-origin: bottom;
+}
+
+.swing {
+  transform-origin: 50% -20px; /* pivots from the pin, like a real hanging frame */
+}
+.swinging .swing {
+  animation: swing 4.2s ease-in-out infinite;
+}
+
+.polaroid {
+  position: relative;
+  width: clamp(220px, 20vw, 280px);
+  padding: 14px 14px 22px;
+  background: var(--cream);
+  color: #16130d;
+  border-radius: 6px;
+  box-shadow: 0 40px 80px rgb(0 0 0 / 0.55);
+}
+
+/* The gold pin at the top. */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d489, var(--gold) 55%, #6d5524);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.4);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 3px;
+  filter: grayscale(0.15) contrast(1.05);
+}
+
+.polaroid figcaption {
+  padding-top: 12px;
+  font-family: var(--display);
+  font-size: 1rem;
+}
+.polaroid figcaption small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: #6d5f45;
+  margin-top: 4px;
+}
+
+/* ---------- panel ---------- */
+.panel h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  margin-top: 10px;
+}
+
+.values {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.value {
+  flex: 1 1 110px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgb(237 230 214 / 0.06);
+  border: 1px solid var(--line);
+  animation: bob 4.5s ease-in-out infinite;
+}
+.value b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--gold-hi);
+}
+.value span {
+  font-size: 0.76rem;
+  color: var(--soft);
+}
+
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(2.4deg);
+  }
+  50% {
+    transform: rotate(-2.4deg);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (max-width: 860px) {
+  .about {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hang {
+    align-self: center;
+    margin-top: 0;
+  }
+}

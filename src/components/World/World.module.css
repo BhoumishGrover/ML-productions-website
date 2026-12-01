@@ -1,0 +1,27 @@
+/*
+  The canvas is pinned to the screen, full size, behind the page content.
+  pointer-events: none lets clicks and touches pass through to the HTML.
+  (Poster picking listens on the window instead; see Posters.tsx.)
+*/
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* The glass label showing a poster's title. Moved with a transform by Posters.tsx. */
+.tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--display);
+  font-size: 0.82rem;
+  opacity: 0;
+  transition: opacity 0.25s;
+  white-space: nowrap;
+}
