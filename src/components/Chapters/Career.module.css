@@ -1,0 +1,24 @@
+/* Career: a long chapter (the camera drifts past the posters) with a pinned label. */
+.career {
+  /* Long, so the camera drifts slowly enough to take in all 21 posters. */
+  height: 400dvh;
+  padding: 0 var(--gutter);
+}
+
+/* The label stays put near the bottom-left while the chapter scrolls by. */
+.panel {
+  position: sticky;
+  top: calc(100dvh - 300px);
+  max-width: 380px;
+}
+
+.panel h2 {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  margin-top: 10px;
+}
+
+@media (max-width: 860px) {
+  .panel {
+    top: calc(100dvh - 280px);
+  }
+}

@@ -1,11 +1,12 @@
 "use client";
 /*
-  Posters: ten rounded poster cards drifting past the camera between the
-  About and Productions chapters.
+  Posters: Michelle's 21 career posters ("Studio & Production Career"),
+  as rounded cards drifting past the camera during the Career chapter,
+  right after About. The most recognisable come first, so they appear first.
 
   Interaction (same idea on every device):
   - Mouse: hover a poster and it turns to face you, grows a little, and a
-    glass label with its title follows the cursor.
+    glass label with its title and year follows the cursor.
   - Touch: tap a poster for the same effect, held for about 2 seconds.
 
   How picking works: we turn the pointer position into a ray shooting from
@@ -13,23 +14,31 @@
   first. Pointers over the glass panels, buttons and the dock are ignored,
   so the HTML stays usable.
 
-  STAND-INS: posters are painted from each film's colours (art.ts).
+  The images are the posters' small 3D copies (400×600), loaded through
+  textures.ts.
 */
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { DoubleSide, Raycaster, Vector2, Vector3, type Mesh, type Texture } from "three";
-import { FILMS } from "@/content/films";
+import { CAREER, labelOf, texturePath } from "@/content/projects";
 import { hasFinePointer } from "@/lib/motion";
-import { posterTexture, roundedPlane, fontsForCanvas } from "./art";
+import { roundedPlane } from "./art";
+import { loadTexture } from "./textures";
 
-const COUNT = 10;
+const COUNT = CAREER.length;
 
-/* Where each poster floats: spread around the corridor, stepping deeper. */
+/*
+  Where each poster floats: spread around the corridor, stepping deeper.
+  1.8 units apart, from z -38 to -74. About ends at -24, so the first
+  poster is still well ahead (and dim in the fog) while About is on
+  screen; the last one leaves the frame as the Career chapter ends
+  (-68), just before the split text (see content/sections.ts).
+*/
 const LAYOUT = Array.from({ length: COUNT }, (_, i) => {
   const a = i * 1.15 + 0.4;
   const r = 4.8 + (i % 2) * 1.1;
   return {
-    base: new Vector3(Math.cos(a) * r * 1.35, Math.sin(a) * r * 0.72, -27 - i * 2.6),
+    base: new Vector3(Math.cos(a) * r * 1.35, Math.sin(a) * r * 0.72, -38 - i * 1.8),
     phase: i * 0.7,
     ry: -Math.cos(a) * 0.4, // resting turn, angled towards the corridor centre
     rz: Math.sin(a) * 0.08,
@@ -49,18 +58,14 @@ export default function Posters({ tip }: { tip: RefObject<HTMLDivElement | null>
   const [textures, setTextures] = useState<Texture[] | null>(null);
   const geometry = useMemo(() => roundedPlane(2.1, 3.15, 0.2), []);
 
-  // Paint the poster textures once the fonts are ready.
+  // Load the poster images. (They stay cached for the ring, so they aren't disposed here.)
   useEffect(() => {
-    let made: Texture[] = [];
     let alive = true;
-    fontsForCanvas().then(() => {
-      if (!alive) return;
-      made = FILMS.slice(0, COUNT).map(posterTexture);
-      setTextures(made);
+    Promise.all(CAREER.map((p) => loadTexture(texturePath(p)))).then((t) => {
+      if (alive) setTextures(t);
     });
     return () => {
       alive = false;
-      made.forEach((t) => t.dispose());
       geometry.dispose();
     };
   }, [geometry]);
@@ -100,9 +105,12 @@ export default function Posters({ tip }: { tip: RefObject<HTMLDivElement | null>
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
+    // Scrolling moves the posters out from under a still cursor, so drop the label.
+    window.addEventListener("scroll", clear, { passive: true });
     return () => {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("scroll", clear);
     };
   }, [camera, tip]);
 
@@ -131,15 +139,20 @@ export default function Posters({ tip }: { tip: RefObject<HTMLDivElement | null>
     <>
       {textures.map((map, i) => (
         <mesh
-          key={FILMS[i].title}
+          key={CAREER[i].title}
           ref={(m) => {
             meshes.current[i] = m;
           }}
           geometry={geometry}
           position={LAYOUT[i].base}
-          userData={{ title: FILMS[i].title }}
+          userData={{ title: labelOf(CAREER[i]) }}
         >
-          <meshStandardMaterial map={map} roughness={0.45} side={DoubleSide} />
+          {/*
+            Basic material + toneMapped off: the poster shows its own colours
+            exactly. (A lit, shiny material picked up the white studio
+            reflections and the scene's colour grading, which washed them out.)
+          */}
+          <meshBasicMaterial map={map} side={DoubleSide} toneMapped={false} />
         </mesh>
       ))}
     </>

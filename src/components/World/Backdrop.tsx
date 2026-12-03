@@ -7,7 +7,7 @@
   fine and cheap). The colours follow the chapter you're in:
   - "gold": warm gold and violet (most chapters)
   - "warm": sunset orange (contact)
-  - "card": the colours of the film selected in the coverflow
+  - "card": the colours of the poster selected in the carousel
 
   Every frame the current colours move 4% of the way towards the target
   colours, so changes melt in over about a second. The canvas is only
@@ -19,7 +19,6 @@ import { useFrame } from "@react-three/fiber";
 import { Color, type Fog } from "three";
 import { chapterAt } from "@/lib/flight";
 import { motion } from "@/lib/motion";
-import { FILMS } from "@/content/films";
 import { makeCanvas, canvasTexture, blob } from "./art";
 
 const BG = "#07080b";
@@ -63,7 +62,7 @@ export default function Backdrop() {
     const tint = chapterAt(window.scrollY, window.innerHeight)?.chapter.tint ?? "gold";
     let a: string, b: string, k: number;
     if (tint === "card") {
-      [a, b] = FILMS[motion.activeFilm].colors;
+      [a, b] = motion.cardTint;
       k = 0.62;
     } else {
       [a, b, k] = TINTS[tint];

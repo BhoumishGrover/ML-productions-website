@@ -2,9 +2,14 @@
 /*
   Services: chapter 2. A glass panel with three service cards.
 
-  Each card is a button with a front and a back face. Hover (mouse) or
-  tap (touch) flips it over, so phones get the same interaction as
-  desktops. When the cards scroll into view they spin in from above.
+  Each card is a button with a front and a back face.
+  - Mouse: hovering flips it; moving off flips it back. Clicking does
+    nothing.
+  - Touch (or pen): a tap flips it, another tap flips it back, since
+    phones can't hover.
+  - Keyboard: tabbing onto a card flips it, like a hover.
+  The button itself never turns, only the layer inside it (see
+  Services.module.css for why). When the cards scroll into view they spin in from above.
 
   The 3D clapperboard that claps as you arrive lives in the World canvas.
 */
@@ -16,7 +21,7 @@ import styles from "./Services.module.css";
 
 export default function Services() {
   const root = useRef<HTMLElement>(null);
-  // Which cards are flipped by a tap. (Hover flips with CSS alone.)
+  // Which cards are flipped by a tap. (Hover and keyboard focus flip with CSS alone.)
   const [flipped, setFlipped] = useState<Set<number>>(() => new Set());
   const copy = SITE.services;
 
@@ -35,6 +40,10 @@ export default function Services() {
     },
     { scope: root },
   );
+
+  // What pressed the card last: "mouse", "touch" or "pen". A click from a
+  // keyboard (Enter/Space) has no pointer press before it, so it stays "".
+  const pressedBy = useRef("");
 
   const toggle = (i: number) =>
     setFlipped((prev) => {
@@ -55,17 +64,27 @@ export default function Services() {
               key={card.number}
               type="button"
               className={`${styles.flip} ${flipped.has(i) ? styles.on : ""}`}
-              onClick={() => toggle(i)}
+              onPointerDown={(e) => {
+                pressedBy.current = e.pointerType;
+              }}
+              onClick={() => {
+                // Only a tap flips the card. Mouse clicks and keyboard presses do nothing.
+                if (pressedBy.current === "touch" || pressedBy.current === "pen") toggle(i);
+                pressedBy.current = "";
+              }}
               aria-pressed={flipped.has(i)}
               aria-label={`${card.title}: ${card.back}`}
             >
-              <span className={styles.front}>
-                <b>{card.number}</b>
-                <span>{card.title}</span>
-              </span>
-              <span className={styles.back}>
-                <strong>{card.back}</strong>
-                <small>{card.tags}</small>
+              {/* The button stays flat; this inner layer is what turns over. */}
+              <span className={styles.card}>
+                <span className={styles.front}>
+                  <b>{card.number}</b>
+                  <span>{card.title}</span>
+                </span>
+                <span className={styles.back}>
+                  <strong>{card.back}</strong>
+                  <small>{card.tags}</small>
+                </span>
               </span>
             </button>
           ))}

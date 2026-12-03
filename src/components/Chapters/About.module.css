@@ -6,7 +6,8 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: clamp(30px, 8vw, 140px);
-  padding: 110px var(--gutter);
+  /* Extra space on top: a pause after the clapboard before Michelle's photo and bio arrive. */
+  padding: calc(110px + 22vh) var(--gutter) 110px;
 }
 
 /* ---------- the hanging portrait ---------- */
@@ -63,6 +64,8 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
+  /* The photo is taller than the square frame: keep the top (her face), trim the bottom. */
+  object-position: 50% 20%;
   border-radius: 3px;
   filter: grayscale(0.15) contrast(1.05);
 }

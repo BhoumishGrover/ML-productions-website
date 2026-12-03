@@ -7,6 +7,9 @@
   - the CMS can later replace this file with content Michelle edits herself
 */
 
+/** Path of a studio logo's web copy. */
+const L = (file: string) => `/media/logos/${file}`;
+
 export const SITE = {
   email: "michelle.v.leigh@gmail.com",
 
@@ -56,8 +59,8 @@ export const SITE = {
     name: "Michelle V. Leigh",
     role: "Founder & Principal",
     body: "Executive Producer, Film Producer, VFX Producer. Former Vice President, Sony Pictures Production Services.",
-    /** Temporary 336px portrait. Shown at 280px max; don't enlarge. */
-    portrait: { src: "/images/michelle-portrait.jpg", width: 336, height: 336 },
+    /** Approved upscaled portrait (no higher-res original exists). Shown at 280px max, cropped square. */
+    portrait: { src: "/media/portrait/michelle-v-leigh.webp", width: 1304, height: 1564 },
     values: [
       { big: "25+", small: "years in production" },
       { big: "4,000", small: "trained in 3D & 4K" },
@@ -80,9 +83,16 @@ export const SITE = {
       "More than 25 years of studio-level production experience with an extensive international network across film, animation, and visual effects.",
   },
 
+  career: {
+    eyebrow: "Productions & Experience",
+    heading: "Studio & Production Career",
+    hintMouse: "Hover a poster for its title.",
+    hintTouch: "Tap a poster for its title.",
+  },
+
   productions: {
     eyebrow: "Productions & Experience",
-    heading: "Selected Productions",
+    heading: "ML Productions: VFX Partnerships",
     note: "Contractual executive producing and consulting responsibilities are not represented as on-screen credits.",
   },
 
@@ -96,8 +106,45 @@ export const SITE = {
 
   collaborations: {
     heading: "Selected Studios & Collaborations",
-    /** STAND-IN wordmarks. To be swapped for the supplied logo files. */
-    names: ["Sony Pictures", "Lightstorm Entertainment", "Wētā Digital", "Rhythm & Hues", "Digital Domain"],
+    /** Next to the split-flap counter (which shows how many studios there are). */
+    countLabel: "Studios & partners",
+    /*
+      The 24 studios and companies from Michelle's Drive, shown on the
+      split-flap board. Order: major studios first, then production
+      companies, then VFX houses.
+      Logos keep their own colours. `light: true` = the logo is black or
+      dark, so its tile is cream instead of dark (otherwise it would vanish).
+      Web copies are made by tools/make-web-copies.py.
+      Still to come: a higher-res Crafty Apes logo, and an official
+      Lightstorm file (ours came from a free logo site with a watermark,
+      which the web copy crops out).
+    */
+    studios: [
+      { name: "Sony Pictures Entertainment", logo: L("sony-pictures-entertainment.svg"), light: true },
+      { name: "The Walt Disney Studios", logo: L("the-walt-disney-studios.svg"), light: true },
+      { name: "Warner Bros. Pictures", logo: L("warner-bros-pictures.svg"), light: true },
+      { name: "Paramount Pictures", logo: L("paramount-pictures.svg") },
+      { name: "20th Century Fox", logo: L("20th-century-fox.svg"), light: true },
+      { name: "Marvel Studios", logo: L("marvel-studios.svg"), light: true },
+      { name: "Netflix", logo: L("netflix.svg") },
+      { name: "Apple", logo: L("apple.svg"), light: true },
+      { name: "Lightstorm Entertainment", logo: L("lightstorm-entertainment.svg"), light: true },
+      { name: "New Line Cinema", logo: L("new-line-cinema.svg"), light: true },
+      { name: "TriStar Pictures", logo: L("tristar-pictures.svg"), light: true },
+      { name: "Screen Gems", logo: L("screen-gems.svg") },
+      { name: "Bad Robot", logo: L("bad-robot.svg"), light: true },
+      { name: "MACRO Films", logo: L("macro-films.svg") },
+      { name: "Entertainment One", logo: L("eone-films-entertainment-one.svg") },
+      { name: "Industrial Light & Magic", logo: L("industrial-light-magic.svg") },
+      { name: "Wētā FX", logo: L("weta-fx.svg"), light: true },
+      { name: "Sony Pictures Imageworks", logo: L("sony-pictures-imageworks.svg") },
+      { name: "Framestore", logo: L("framestore.svg") },
+      { name: "Rising Sun Pictures", logo: L("rising-sun-pictures.svg") },
+      { name: "Mr. X", logo: L("mr-x-vfx.png") },
+      { name: "Crafty Apes", logo: L("crafty-apes.png"), light: true },
+      { name: "Rocket Science VFX", logo: L("rocket-science-vfx.svg") },
+      { name: "Cumulus Visual Effects", logo: L("cumulus-visual-effects.svg") },
+    ] satisfies { name: string; logo: string; light?: boolean }[],
   },
 
   contact: {

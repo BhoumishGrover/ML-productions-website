@@ -1,17 +1,11 @@
 /*
-  films.ts: the productions shown in the coverflow, the 3D posters and
-  the poster ring.
+  films.ts: STAND-IN data for the liquid showcase only.
 
-  STAND-INS: every film currently has three colours instead of real
-  poster art. The site draws gradient "posters" from these colours (see
-  World/art.ts and the coverflow). When we switch to Michelle's licensed
-  posters, each entry gains an image, and the colours stay as the tint
-  that floods the 3D world when the film is selected.
-
-  kind:
-  - "ML PRODUCTIONS"   = supported through ML Productions' vendor engagements (gallery 2)
-  - "CAREER HIGHLIGHT" = earlier studio / VFX career work (gallery 1)
-  Per the handoff, EP engagements must not be presented as on-screen credits.
+  The galleries now use Michelle's real posters (content/projects.ts).
+  What's left here:
+  - FILMS + SHOWCASE: colours for the four painted "clips" in the liquid
+    showcase, until real video arrives (the Drive's Showcase Clips folder
+    is still empty).
 */
 
 export type FilmKind = "ML PRODUCTIONS" | "CAREER HIGHLIGHT";
@@ -52,8 +46,3 @@ export const SHOWCASE: readonly { title: string; caption: string; film: number }
   { title: "King Kong", caption: "Career highlight", film: 3 },
   { title: "WandaVision", caption: "ML Productions", film: 8 },
 ];
-
-/** CSS background that paints a stand-in poster from a film's colours. */
-export function filmArt([a, b, base]: Film["colors"]): string {
-  return `radial-gradient(120% 80% at 75% 18%, ${a}, transparent 60%), radial-gradient(90% 70% at 12% 88%, ${b}, transparent 65%), linear-gradient(160deg, ${base}, #07060a)`;
-}

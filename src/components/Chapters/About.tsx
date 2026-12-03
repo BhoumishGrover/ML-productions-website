@@ -53,6 +53,11 @@ export default function About() {
               src={copy.portrait.src}
               width={copy.portrait.width}
               height={copy.portrait.height}
+              /* Load straight away, not when scrolled near: on /about it's the
+                 biggest thing on screen at load, and Next.js warns if that's lazy. */
+              loading="eager"
+              /* Shown at most 280px wide, so Next.js sends a small copy, not the full 1304px file. */
+              sizes="280px"
               alt="Portrait of Michelle V. Leigh, founder of ML Productions"
             />
             <figcaption>

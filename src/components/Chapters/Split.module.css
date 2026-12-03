@@ -1,6 +1,7 @@
 /* Split statement, ported from prototype 07. */
 .split {
-  height: 240vh;
+  /* 210% of the screen (the prototype had 240%): the finished statement holds a little less long. */
+  height: 210vh;
 }
 
 .sticky {
@@ -22,7 +23,13 @@
   font-family: var(--display);
   font-weight: 500;
   text-transform: uppercase;
-  font-size: clamp(2.2rem, 8.4vw, 9rem);
+  /*
+    Sized by screen width so both rows always fit: the longer row
+    ("PRODUCTION DELIVERED") is about 14.9× as wide as the font size, so
+    6vw takes about 89% of the screen width. (The prototype's 8.4vw ran
+    off the edges.)
+  */
+  font-size: clamp(1.2rem, 6vw, 9rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
   white-space: nowrap;
@@ -38,10 +45,12 @@
   -webkit-text-stroke: 1.5px var(--gold-hi);
 }
 
+/* The credit line sits on a small glass panel so it reads over anything behind it. */
 .cred {
-  max-width: 560px;
-  margin: 3vh auto 0;
+  max-width: 600px;
+  margin: 4vh auto 0;
+  padding: 16px 24px;
   text-align: center;
-  color: var(--soft);
+  color: var(--cream);
   font-size: 1.02rem;
 }

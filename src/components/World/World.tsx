@@ -27,6 +27,7 @@ import Forms from "./Forms";
 import Posters from "./Posters";
 import Ring from "./Ring";
 import Sun from "./Sun";
+import Warmup from "./Warmup";
 import ui from "@/styles/ui.module.css";
 import styles from "./World.module.css";
 
@@ -59,6 +60,8 @@ export default function World() {
           <Posters tip={tip} />
           <Ring />
           <Sun />
+          {/* Prepares every object on the graphics chip during the countdown, so nothing stutters later. */}
+          <Warmup />
         </Canvas>
       </div>
       {/* Rendered straight into <body> so it floats above the page content, not behind it with the canvas. */}

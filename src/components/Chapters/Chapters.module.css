@@ -1,9 +1,14 @@
 /*
-  The scrolling HTML layer. It sits above the fixed 3D canvas and the dust.
+  The scrolling HTML layer. It sits above the fixed 3D canvas and the dust
+  because those have negative z-index values (World.module.css,
+  Dust.module.css), not because of a z-index here.
+
+  Don't give .main a z-index. In Chrome that walls it off: the glass
+  panels inside could then only blur what's inside .main (empty space),
+  not the 3D world behind, so they'd look like plain tinted cards.
 */
 .main {
   position: relative;
-  z-index: 2;
 }
 
 .main section {

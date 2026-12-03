@@ -1,12 +1,12 @@
 /*
-  art.ts: drawing helpers for the STAND-IN artwork.
+  art.ts: drawing helpers for the 3D scene.
 
-  Until the licensed posters and footage go in, the posters, ring frames
-  and showcase "clips" are painted in code onto hidden <canvas> elements,
-  then used as textures (images wrapped onto 3D shapes).
-
-  When real images arrive, the poster and frame functions get replaced by
-  image loading. roundedPlane() and canvasTexture() stay.
+  - roundedPlane(): the rounded-corner card shape the posters sit on.
+  - canvasTexture(), fontsForCanvas(): for pictures painted in code
+    (the clapperboard).
+  - drawClip(): STAND-IN "footage" for the liquid showcase, painted in
+    code until real video arrives. The posters and ring now use the real
+    poster images (see textures.ts).
 */
 import * as THREE from "three";
 import type { Film } from "@/content/films";
@@ -43,21 +43,6 @@ export function ridge(x: Ctx, w: number, h: number, base: number, amp: number, s
   x.closePath();
   x.fillStyle = col;
   x.fill();
-}
-
-/** Writes text in lines that fit maxW, growing upwards from Y. */
-function wrapText(x: Ctx, text: string, maxW: number, lineH: number, X: number, Y: number) {
-  const lines: string[] = [];
-  let line = "";
-  for (const word of text.split(" ")) {
-    const test = line ? `${line} ${word}` : word;
-    if (x.measureText(test).width > maxW) {
-      lines.push(line);
-      line = word;
-    } else line = test;
-  }
-  lines.push(line);
-  lines.reverse().forEach((ln, i) => x.fillText(ln, X, Y - i * lineH));
 }
 
 /**
@@ -106,46 +91,6 @@ export function roundedPlane(w: number, h: number, r: number): THREE.ShapeGeomet
   const uv = g.attributes.uv;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - x) / w, (pos.getY(i) - y) / h);
   return g;
-}
-
-/** STAND-IN poster (512×768): colour glows, a dark fade, the film's kind and title. */
-export function posterTexture(film: Film): THREE.CanvasTexture {
-  const [c, x] = makeCanvas(512, 768);
-  const [a, b, base] = film.colors;
-  x.fillStyle = base;
-  x.fillRect(0, 0, 512, 768);
-  blob(x, 380, 140, 460, a);
-  blob(x, 60, 680, 380, b);
-  const shade = x.createLinearGradient(0, 380, 0, 768);
-  shade.addColorStop(0, "rgba(0,0,0,0)");
-  shade.addColorStop(1, "rgba(0,0,0,.72)");
-  x.fillStyle = shade;
-  x.fillRect(0, 0, 512, 768);
-  x.fillStyle = "rgba(255,255,255,.75)";
-  x.font = `500 20px ${fontFamily("--font-mono")}`;
-  x.fillText(film.kind, 40, 64);
-  x.fillStyle = "#fff";
-  x.font = `500 42px ${fontFamily("--font-display")}`;
-  wrapText(x, film.title, 430, 52, 40, 716);
-  return canvasTexture(c);
-}
-
-/** STAND-IN film frame (512×320): a sky, a glow and two ridges, like a landscape still. */
-export function frameTexture(film: Film, seed: number): THREE.CanvasTexture {
-  const [c, x] = makeCanvas(512, 320);
-  const [a, b, base] = film.colors;
-  const sky = x.createLinearGradient(0, 0, 0, 320);
-  sky.addColorStop(0, base);
-  sky.addColorStop(1, a);
-  x.fillStyle = sky;
-  x.fillRect(0, 0, 512, 320);
-  blob(x, 120 + ((seed * 37) % 280), 90, 200, b);
-  ridge(x, 512, 320, 230, 50, seed, "rgba(0,0,0,.45)");
-  ridge(x, 512, 320, 270, 36, seed + 3, "rgba(0,0,0,.7)");
-  x.fillStyle = "rgba(255,255,255,.85)";
-  x.font = `500 16px ${fontFamily("--font-mono")}`;
-  x.fillText(film.title.toUpperCase(), 20, 300);
-  return canvasTexture(c);
 }
 
 /** STAND-IN moving "footage" (960×540) for the liquid showcase, redrawn each frame. */

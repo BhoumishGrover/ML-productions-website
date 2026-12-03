@@ -6,8 +6,8 @@
     with the Google title and description for each. Names and copy come
     from the client's handoff doc.
   - CHAPTERS: the scroll chapters inside those sections, in order. A
-    section can hold several chapters. About, for example, has the bio
-    and the split-text moment. Each chapter says which
+    section can hold several chapters. Productions, for example, has the
+    career posters, the split text, the carousel, the ring and more. Each chapter says which
     stretch of the 3D corridor the camera flies through while it's on
     screen.
 
@@ -81,7 +81,7 @@ export type Chapter = {
   /**
    * Which colour floods the 3D world's background during this chapter:
    * "gold" (the default warm gold and violet), "warm" (sunset orange for
-   * contact), or "card" (the colours of the film selected in the coverflow).
+   * contact), or "card" (the colours of the poster selected in the carousel).
    */
   tint: "gold" | "warm" | "card";
 };
@@ -90,12 +90,31 @@ export const CHAPTERS: readonly Chapter[] = [
   { id: "hero", section: "home", z: [10, 3], tint: "gold" },
   { id: "services", section: "services", z: [3, -11], tint: "gold" },
   { id: "about", section: "about", z: [-11, -24], tint: "gold" },
-  { id: "split", section: "about", z: [-24, -44], tint: "gold" },
-  { id: "coverflow", section: "productions", z: [-44, -50], tint: "card" },
-  { id: "ring", section: "productions", z: [-50, -80], tint: "card" },
-  { id: "showcase", section: "productions", z: [-80, -80], tint: "card" },
-  { id: "collaborations", section: "productions", z: [-80, -88], tint: "gold" },
-  { id: "contact", section: "contact", z: [-88, -97], tint: "warm" },
+  /*
+    Career: the 21 floating career posters (World/Posters.tsx), straight
+    after About. They sit between z -38 and -74, so they only start
+    arriving once About has gone. Posters float out at the sides, so each
+    leaves the frame about 6 units before the camera reaches it: the
+    chapter ends at -68, just as the last one leaves, so there's no empty
+    stretch before the split text.
+  */
+  { id: "career", section: "productions", z: [-24, -68], tint: "gold" },
+  // Split text comes after the posters, so it never covers them.
+  { id: "split", section: "productions", z: [-68, -96], tint: "gold" },
+  /*
+    Everything from here is 52 units deeper than in prototype 07, to make
+    room for the posters (the Ring and Sun moved back to match).
+  */
+  { id: "coverflow", section: "productions", z: [-96, -100], tint: "card" },
+  /*
+    Ring (centre at z -126, front edge about -119): the first ~40% of this
+    chapter is the approach, with the whole ring in view (26 down to 14
+    units away); then the camera flies through it.
+  */
+  { id: "ring", section: "productions", z: [-100, -128], tint: "card" },
+  { id: "showcase", section: "productions", z: [-128, -132], tint: "card" },
+  { id: "collaborations", section: "productions", z: [-132, -140], tint: "gold" },
+  { id: "contact", section: "contact", z: [-140, -149], tint: "warm" },
 ];
 
 /* ---------- small helpers used by the route and the address bar ---------- */

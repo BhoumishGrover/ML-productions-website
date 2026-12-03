@@ -13,6 +13,7 @@ import Hero from "./Hero";
 import Services from "./Services";
 import About from "./About";
 import Split from "./Split";
+import Career from "./Career";
 import Coverflow from "./Coverflow";
 import RingIntro from "./RingIntro";
 import Showcase from "./Showcase";
@@ -29,6 +30,7 @@ export default function Chapters({ startsOnHome }: { startsOnHome: boolean }) {
         <Hero startsOnHome={startsOnHome} />
         <Services />
         <About />
+        <Career />
         <Split />
         <Coverflow />
         <RingIntro />

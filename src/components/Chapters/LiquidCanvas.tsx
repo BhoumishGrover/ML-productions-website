@@ -26,6 +26,7 @@ import { FILMS, SHOWCASE } from "@/content/films";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import { gsap } from "@/lib/gsap";
 import { makeCanvas, canvasTexture, drawClip } from "../World/art";
+import Warmup from "../World/Warmup";
 
 type Labels = {
   kind: RefObject<HTMLSpanElement | null>;
@@ -50,6 +51,8 @@ export default function LiquidCanvas({ visible, section, wrap, labels }: Props) 
       aria-hidden="true"
     >
       <LiquidPlane section={section} wrap={wrap} labels={labels} />
+      {/* Compiles the liquid effect early, so it doesn't stutter the first time it appears. */}
+      <Warmup />
     </Canvas>
   );
 }

@@ -18,21 +18,43 @@
   perspective: 1100px; /* gives the flip real 3D depth */
 }
 
-/* A card: two faces back to back. Rotating it 180° shows the back. */
+/*
+  A card: the button (.flip) is the hover and tap target, and stays flat.
+  Inside it, .card holds two faces back to back; rotating .card 180°
+  shows the back.
+
+  Why two layers: the prototype rotated the button itself on hover.
+  Halfway through the turn the card is edge-on, almost 0px tall, so the
+  cursor is no longer over it. Hover ends, it turns back under the
+  cursor, hover starts again, and it loops, flipping over and over.
+  A flat button keeps a steady target: one flip in, one flip out.
+*/
 .flip {
   position: relative;
+  display: block;
+  width: 100%;
   height: 104px;
-  transform-style: preserve-3d;
-  transition: transform 0.9s var(--ease);
+  transform-style: preserve-3d; /* passes the 3D depth through to .card */
   text-align: left;
 }
-.flip.on {
+
+.card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ease);
+}
+.flip.on .card {
   transform: rotateX(180deg);
 }
 @media (hover: hover) {
-  .flip:hover {
+  .flip:hover .card {
     transform: rotateX(180deg);
   }
+}
+/* Keyboard users can't hover, so tabbing onto a card flips it instead. */
+.flip:focus-visible .card {
+  transform: rotateX(180deg);
 }
 
 .front,

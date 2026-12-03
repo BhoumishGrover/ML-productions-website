@@ -1,7 +1,8 @@
 "use client";
 /*
-  RingIntro: chapter 7. A small panel on the right while the camera flies
-  through the orbiting ring of frames (the ring itself is in the World canvas).
+  RingIntro: a small panel, pinned at the top right for the whole chapter,
+  while the camera approaches and then flies through the orbiting ring of
+  posters (the ring itself is in the World canvas).
 */
 import { useRef } from "react";
 import { SITE } from "@/content/site";
@@ -15,7 +16,7 @@ export default function RingIntro() {
 
   useGSAP(
     () => {
-      gsap.from(`.${ui.panel}`, {
+      gsap.from(`.${styles.panel}`, {
         y: 60, opacity: 0, filter: "blur(12px)", duration: 1.2, ease: "expo.out",
         scrollTrigger: { trigger: `.${ui.panel}`, start: "top 85%" },
       });
@@ -25,7 +26,7 @@ export default function RingIntro() {
 
   return (
     <section ref={root} data-chapter="ring" className={styles.ring}>
-      <div className={`${ui.panel} ${ui.glass}`} data-interactive>
+      <div className={`${styles.panel} ${ui.panel} ${ui.glass}`} data-interactive>
         <p className={ui.mono}>{copy.eyebrow}</p>
         <h2>{copy.heading}</h2>
         <p>{copy.body}</p>

@@ -4,7 +4,7 @@
   - where the pointer is (the camera sways with it, the dust and pills get pushed)
   - how fast the page is scrolling (the poster ring spins faster, the
     liquid showcase bends harder, the pills get kicked)
-  - which film the coverflow has selected (its colours tint the 3D world)
+  - the colours of the poster selected in the carousel (they tint the 3D world)
   - whether the liquid showcase fully covers the screen (the 3D world can
     pause drawing, since it's hidden)
 
@@ -26,8 +26,8 @@ export const motion = {
   py: -999,
   /** Scroll speed from Lenis. 0 = still. Positive = scrolling down. */
   vel: 0,
-  /** Index of the film selected in the coverflow (see content/films.ts). */
-  activeFilm: 1,
+  /** Two colours of the poster selected in the carousel (see colorsOf in content/projects.ts). */
+  cardTint: ["#2fa6ff", "#2bd9b5"] as [string, string],
   /** True while the liquid showcase fills the whole screen. */
   showcaseCovering: false,
   /** The camera's current depth along the 3D corridor (written by CameraRig). */

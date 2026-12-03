@@ -1,10 +1,20 @@
-/* The ring chapter is long (170% of the screen) so the camera has room to fly through the ring. */
+/*
+  The ring chapter is long (230% of the screen): a slow approach with the
+  whole ring in view, then the fly-through.
+*/
 .ring {
-  min-height: 170dvh;
+  min-height: 230dvh;
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 24vh var(--gutter) 110px;
+  padding: 20vh var(--gutter) 110px;
+}
+
+/* The card stays pinned near the top right for the whole chapter, while the ring turns. */
+.panel {
+  position: sticky;
+  top: 120px;
+  max-width: 420px;
 }
 
 .ring h2 {
@@ -16,5 +26,9 @@
   .ring {
     justify-content: flex-start;
     padding-top: 60vh;
+  }
+  /* On phones the card pins near the bottom, leaving the top for the ring. */
+  .panel {
+    top: calc(100dvh - 280px);
   }
 }

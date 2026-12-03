@@ -1,0 +1,202 @@
+/*
+  FlapBoard: the split-flap studio board. See FlapBoard.tsx for how it works.
+
+  Airport board, in the site's colours: dark tiles with a hinge line
+  across the middle; cream tiles for logos that are black (data-tone="light").
+*/
+.board {
+  margin-top: 22px;
+}
+
+/* ---------- header: the counter and its label ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.counter {
+  display: flex;
+  gap: 4px;
+}
+.counter .flapBox {
+  width: 42px;
+  height: 58px;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+}
+
+/* ---------- the grid of tiles ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tile {
+  aspect-ratio: 16 / 10;
+  /* Chessboard position for this grid width (worked out in FlapBoard.tsx). */
+  order: var(--o6);
+}
+
+/* ---------- one split-flap unit (a tile or a counter digit) ---------- */
+.flapBox {
+  position: relative;
+  perspective: 500px; /* gives the falling flaps their 3D depth */
+}
+
+/* The hinge: a dark line across the middle, with a faint highlight under it. */
+.flapBox::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgb(0 0 0 / 0.55);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.05);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* A half: the top or bottom half of the unit. It clips a full-size card. */
+.half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.top {
+  top: 0;
+  border-radius: 7px 7px 0 0;
+  transform-origin: 50% 100%; /* the top flap falls around the hinge */
+}
+.bottom {
+  bottom: 0;
+  border-radius: 0 0 7px 7px;
+  transform-origin: 50% 0%;
+}
+
+/* The flaps sit above the still halves and are hidden until a flip. */
+.flap {
+  z-index: 2;
+  visibility: hidden;
+}
+
+/* Tile colours. The bottom half is a touch darker, like a real flap. */
+.half[data-tone="dark"].top {
+  background: linear-gradient(#1d2028, #181a21);
+}
+.half[data-tone="dark"].bottom {
+  background: linear-gradient(#15171d, #111318);
+}
+.half[data-tone="light"].top {
+  background: linear-gradient(#f1ebdd, #e9e2d2);
+}
+.half[data-tone="light"].bottom {
+  background: linear-gradient(#e2dac8, #d9d1bf);
+}
+.half[data-tone="dark"] {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+/*
+  The full-size card inside a half: twice the half's height, so the top
+  half shows its upper part and the bottom half (shifted up) its lower part.
+*/
+.card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 200%;
+  top: 0;
+  display: grid;
+  place-items: center;
+  padding: 16% 13%; /* breathing room around the logo */
+}
+.bottom .card {
+  top: -100%;
+}
+
+/* The logo fills the padded card and scales down to fit, whatever its shape. */
+.card img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* The studio name, shown on a flip. */
+.name {
+  font-family: var(--display);
+  font-size: clamp(0.72rem, 1.1vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--gold-hi);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.half[data-tone="light"] .name {
+  color: var(--gold-ink);
+}
+
+/* A counter digit: cream on dark, dark ink on cream. */
+.digit {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--cream);
+}
+.half[data-tone="light"] .digit {
+  color: var(--gold-ink);
+}
+
+/* For screen readers only. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .tile {
+    order: var(--o4);
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tile {
+    order: var(--o3);
+  }
+  .card {
+    padding: 9%;
+  }
+}

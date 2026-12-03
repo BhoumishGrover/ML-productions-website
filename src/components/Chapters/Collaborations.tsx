@@ -3,13 +3,14 @@
   Collaborations: chapter 9, "Selected Studios & Collaborations" (heading
   required by the handoff).
 
-  STAND-IN: text wordmarks. These get replaced by the supplied logo files
-  (24 logos, mostly SVG, are in Michelle's Drive) when you say so.
+  The logos are an airport-style split-flap board (FlapBoard) that
+  clatters into place, with a counter rolling up to the number of studios.
 */
 import { useRef } from "react";
 import { SITE } from "@/content/site";
 import { useGSAP, gsap } from "@/lib/gsap";
 import ui from "@/styles/ui.module.css";
+import FlapBoard from "./FlapBoard";
 import styles from "./Collaborations.module.css";
 
 export default function Collaborations() {
@@ -30,11 +31,7 @@ export default function Collaborations() {
     <section ref={root} data-chapter="collaborations" className={styles.collab}>
       <div className={`${ui.panel} ${ui.glass} ${styles.panel}`} data-interactive>
         <h3>{copy.heading}</h3>
-        <div className={styles.names}>
-          {copy.names.map((n) => (
-            <span key={n}>{n}</span>
-          ))}
-        </div>
+        <FlapBoard studios={copy.studios} label={copy.countLabel} />
       </div>
     </section>
   );

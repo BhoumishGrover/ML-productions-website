@@ -6,33 +6,13 @@
   padding: 100px 20px;
 }
 
-.panel {
-  max-width: 680px;
+.collab .panel {
+  /* Wide enough for six logos in a row on desktop. ".collab .panel"
+     (not just ".panel") so it beats the shared 460px panel width in ui.module.css. */
+  max-width: min(1080px, 100%);
+  width: 100%;
   text-align: center;
 }
-.panel h3 {
+.collab .panel h3 {
   font-size: clamp(1rem, 1.6vw, 1.3rem);
-}
-
-.names {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 18px;
-}
-.names span {
-  padding: 10px 16px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line);
-  font-size: 0.9rem;
-  transition:
-    border-color 0.3s,
-    color 0.3s;
-}
-@media (hover: hover) {
-  .names span:hover {
-    border-color: var(--gold);
-    color: var(--gold-hi);
-  }
 }

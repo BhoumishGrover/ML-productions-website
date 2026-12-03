@@ -1,25 +1,43 @@
 "use client";
 /*
-  Ring: a tilted ring of 34 film frames orbiting on its own (after
+  Ring: a tilted ring of 34 poster frames orbiting on its own (after
   cinetic-creatives.com). The camera flies right through it during the
-  "Frames from 25 years" chapter.
+  "Frames from 25 years" chapter. It mixes both of Michelle's lists
+  (career and ML Productions), all 40 posters, swapping as it turns.
 
   - It turns slowly by itself, and faster the faster you scroll.
   - Every frame always faces the camera ("billboarding"), however the ring turns.
   - About twice a second, while the camera is near, a random frame swaps
     its picture and pops back in with a springy scale.
 
-  STAND-INS: 24 painted landscape stills (two per film, art.ts).
+  Frames are portrait (2:3) to fit posters. Images are the posters' small
+  3D copies, shared with the floating posters through textures.ts.
 */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { DoubleSide, Quaternion, type Group, type Mesh, type MeshBasicMaterial, type Texture } from "three";
-import { FILMS } from "@/content/films";
+import { CAREER, ML_PRODUCTIONS, texturePath } from "@/content/projects";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import { gsap } from "@/lib/gsap";
-import { frameTexture, roundedPlane, fontsForCanvas } from "./art";
+import { roundedPlane } from "./art";
+import { loadTexture } from "./textures";
+
+/* Both lists, interleaved, so neighbouring frames alternate between them. */
+const MIXED = CAREER.flatMap((p, i) => (ML_PRODUCTIONS[i] ? [p, ML_PRODUCTIONS[i]] : [p]));
 
 const COUNT = 34;
+/*
+  Where the ring sits along the corridor. The camera reaches it during the
+  Ring chapter (z -100 to -128 in content/sections.ts).
+*/
+const RING_Z = -126;
+/*
+  Height of the ring's centre. The ring is tilted towards the camera, so
+  its near side dips and its far side rises; at the viewing distance
+  (about 17 units) a centre slightly above eye level puts the ring in the
+  middle of the screen. (It was -0.5, which sat it low.)
+*/
+const RING_Y = 0.4;
 const RADIUS = 6.6;
 
 /* Each frame's place on the ring and its size (a little varied). */
@@ -36,20 +54,16 @@ export default function Ring() {
   const cards = useRef<(Mesh | null)[]>([]);
   const lastSwap = useRef(0);
   const inverse = useMemo(() => new Quaternion(), []);
-  const geometry = useMemo(() => roundedPlane(2.5, 1.56, 0.12), []);
+  const geometry = useMemo(() => roundedPlane(1.3, 1.95, 0.1), []); // portrait 2:3
   const [frames, setFrames] = useState<Texture[] | null>(null);
 
   useEffect(() => {
-    let made: Texture[] = [];
     let alive = true;
-    fontsForCanvas().then(() => {
-      if (!alive) return;
-      made = FILMS.flatMap((f, i) => [frameTexture(f, i), frameTexture(f, i + 7)]);
-      setFrames(made);
+    Promise.all(MIXED.map((p) => loadTexture(texturePath(p)))).then((t) => {
+      if (alive) setFrames(t);
     });
     return () => {
       alive = false;
-      made.forEach((t) => t.dispose());
       geometry.dispose();
     };
   }, [geometry]);
@@ -59,6 +73,12 @@ export default function Ring() {
     if (!g || !frames) return;
     const t = clock.elapsedTime;
 
+    // Hidden until the camera is close (it showed as a small cluster behind
+    // the split text). It appears while the opaque carousel covers the
+    // screen, so the switch is never seen.
+    g.visible = Math.abs(motion.camZ - RING_Z) < 34;
+    if (!g.visible) return;
+
     // Spin: a slow base speed plus a boost from scroll speed (capped).
     if (!prefersReducedMotion()) g.rotation.y += 0.0025 + Math.min(Math.abs(motion.vel), 60) * 0.0009;
 
@@ -67,7 +87,7 @@ export default function Ring() {
     cards.current.forEach((m) => m?.quaternion.copy(camera.quaternion).premultiply(inverse));
 
     // Swap a random frame's picture every 0.45s while the camera is within 30 units.
-    if (t - lastSwap.current > 0.45 && Math.abs(motion.camZ + 74) < 30) {
+    if (t - lastSwap.current > 0.45 && Math.abs(motion.camZ - RING_Z) < 30) {
       lastSwap.current = t;
       const i = (Math.random() * COUNT) | 0;
       const m = cards.current[i];
@@ -83,7 +103,7 @@ export default function Ring() {
   if (!frames) return null;
 
   return (
-    <group ref={ring} position={[0, -0.5, -74]} rotation={[0.16, 0, -0.1]}>
+    <group ref={ring} position={[0, RING_Y, RING_Z]} rotation={[0.16, 0, -0.1]}>
       {SLOTS.map((slot, i) => (
         <mesh
           key={i}
@@ -94,8 +114,8 @@ export default function Ring() {
           position={slot.pos}
           scale={slot.scale}
         >
-          {/* Basic material: shows the picture as-is, no lighting; fades with fog. */}
-          <meshBasicMaterial map={frames[i % frames.length]} side={DoubleSide} />
+          {/* Basic material, tone mapping off: shows the poster's own colours, no lighting; still fades with fog. */}
+          <meshBasicMaterial map={frames[i % frames.length]} side={DoubleSide} toneMapped={false} />
         </mesh>
       ))}
     </group>

@@ -1,8 +1,9 @@
 "use client";
 /*
-  Split: chapter 5. "CREATIVE VISION / PRODUCTION DELIVERED".
+  Split: "CREATIVE VISION / PRODUCTION DELIVERED". Comes after the career
+  posters (so it never covers them) and before the carousel.
 
-  The chapter is 240% of the screen tall, and its content is "sticky" (it
+  The chapter is 210% of the screen tall, and its content is "sticky" (it
   stays pinned while you scroll through). As you scroll, the four words
   slide in from opposite edges and meet in the middle. "scrub" ties the
   movement directly to the scroll position, so scrolling back reverses it.
@@ -10,6 +11,7 @@
 import { useRef } from "react";
 import { SITE } from "@/content/site";
 import { useGSAP, gsap } from "@/lib/gsap";
+import ui from "@/styles/ui.module.css";
 import styles from "./Split.module.css";
 
 export default function Split() {
@@ -18,14 +20,24 @@ export default function Split() {
 
   useGSAP(
     () => {
-      // One shared trigger: from the chapter's top hitting the screen top, to its bottom hitting the screen bottom.
-      const st = { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.6 };
+      /*
+        The words slide in over the first 55% of the pinned scroll, then the
+        credit fades in, and the finished statement holds still for the
+        rest, so it can be read before the chapter moves on. (Before, the
+        words only met at the very end.)
+      */
+      const el = root.current!;
+      const pinned = () => el.offsetHeight - window.innerHeight; // how far the content stays pinned
+      const st = { trigger: el, start: "top top", end: () => `+=${pinned() * 0.55}`, scrub: 0.6 };
       const words = root.current!.querySelectorAll(`.${styles.row} span`);
-      const from = [-120, 120, -160, 160]; // how far off screen each word starts, in % of its width
+      // How far each word starts from its place, in % of its width. (The
+      // prototype used ±120/160, fully off screen, which left the screen
+      // empty for a moment after the posters; these start partly visible.)
+      const from = [-70, 70, -90, 90];
       words.forEach((w, i) => gsap.fromTo(w, { xPercent: from[i] }, { xPercent: 0, ease: "none", scrollTrigger: st }));
       gsap.from(`.${styles.cred}`, {
         opacity: 0, y: 30, ease: "none",
-        scrollTrigger: { trigger: root.current, start: "55% bottom", end: "80% bottom", scrub: true },
+        scrollTrigger: { trigger: el, start: () => `top+=${pinned() * 0.45} top`, end: () => `top+=${pinned() * 0.65} top`, scrub: true },
       });
     },
     { scope: root },
@@ -42,7 +54,7 @@ export default function Split() {
           <span className={styles.outline}>{copy.row2[0]}</span>
           <span>{copy.row2[1]}</span>
         </div>
-        <p className={styles.cred}>{copy.credit}</p>
+        <p className={`${styles.cred} ${ui.glass}`}>{copy.credit}</p>
       </div>
     </section>
   );
