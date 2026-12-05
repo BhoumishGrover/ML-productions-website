@@ -77,9 +77,10 @@
   background: rgb(16 18 24 / 0.8);
   border: 1px solid var(--line);
   opacity: 0;
+  pointer-events: none;
   transition:
-    opacity 0.3s,
-    translate 0.3s;
+    opacity 0.6s var(--ease),
+    translate 0.6s var(--ease);
 }
 
 .dock a.on {
@@ -87,7 +88,9 @@
   color: var(--gold-hi);
 }
 
-.dock a.on span {
+/* The label shows for a moment (see Chrome.tsx), and while the button has keyboard focus. */
+.dock a.flash span,
+.dock a:focus-visible span {
   opacity: 1;
   translate: -50% 0;
 }
@@ -113,6 +116,6 @@
     font-size: 1.3rem;
   }
   .dock a span {
-    display: none;
+    bottom: 58px;
   }
 }

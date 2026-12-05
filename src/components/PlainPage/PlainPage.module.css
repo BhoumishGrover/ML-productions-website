@@ -1,0 +1,79 @@
+/* PlainPage: frame for the Privacy Policy and 404 pages. */
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 76px;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(rgb(7 8 11 / 0.8), transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--display);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.back {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+}
+
+.main {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 120px var(--gutter) 80px;
+  cursor: pointer; /* the backdrop is clickable: it goes back to the site */
+}
+
+.panel {
+  cursor: auto; /* normal text cursor inside the content */
+  width: 100%;
+  max-width: 780px;
+  padding: clamp(26px, 4vw, 52px);
+}
+.narrow {
+  max-width: 520px;
+  margin-top: 14vh;
+  text-align: center;
+}
+
+/* Readable long-form text. */
+.panel h1 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  margin-top: 10px;
+}
+.panel h2 {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  margin-top: 2.2em;
+  color: var(--gold-hi);
+}
+.panel p,
+.panel li {
+  color: var(--soft);
+  margin-top: 0.9em;
+  line-height: 1.7;
+}
+.panel ul {
+  padding-left: 1.2em;
+}
+.panel a {
+  color: var(--gold-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

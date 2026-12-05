@@ -14,10 +14,9 @@
     Reel (hero) → Slate (services) → Forms + Posters (about) →
     Ring (productions) → Sun (contact)
 */
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { createPortal } from "react-dom";
-import { Canvas, useThree } from "@react-three/fiber";
-import { motion } from "@/lib/motion";
+import { Canvas } from "@react-three/fiber";
 import CameraRig from "./CameraRig";
 import Environment from "./Environment";
 import Backdrop from "./Backdrop";
@@ -47,10 +46,7 @@ export default function World() {
           onCreated={({ gl }) => {
             gl.toneMappingExposure = 1.05; // a touch brighter than default, as in the prototype
           }}
-          /* "demand": draw only when asked. RenderDriver asks every frame, except while hidden. */
-          frameloop="demand"
         >
-          <RenderDriver />
           <Environment />
           <Backdrop />
           <CameraRig />
@@ -68,23 +64,4 @@ export default function World() {
       {createPortal(<div ref={tip} className={`${styles.tip} ${ui.glass}`} aria-hidden="true" />, document.body)}
     </>
   );
-}
-
-/*
-  RenderDriver: asks the canvas to draw every animation frame, EXCEPT
-  while the liquid showcase covers the whole screen. Then the 3D world is
-  hidden anyway, so we save the graphics chip the work.
-*/
-function RenderDriver() {
-  const invalidate = useThree((s) => s.invalidate);
-  useEffect(() => {
-    let raf = 0;
-    const loop = () => {
-      if (!motion.showcaseCovering) invalidate();
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [invalidate]);
-  return null;
 }

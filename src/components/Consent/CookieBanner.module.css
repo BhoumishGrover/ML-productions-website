@@ -1,0 +1,94 @@
+/*
+  Cookie banner: a small glass card, bottom right, where it covers only the
+  3D art (the hero's text panel is on the left).
+  Narrower screens: above the dock. Wide screens: level with the dock.
+*/
+.banner {
+  position: fixed;
+  z-index: 60; /* above the dock and top bar (50) */
+  right: var(--gutter);
+  bottom: 96px; /* clear of the dock (18px + its ~68px height) */
+  width: min(460px, calc(100vw - 2 * var(--gutter)));
+  padding: 26px 28px 24px;
+  /* A gold edge and glow so it stands out from the glass panels on the page. */
+  border-color: rgb(201 169 90 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 0 0 1px rgb(201 169 90 / 0.12),
+    0 20px 60px rgb(0 0 0 / 0.55),
+    0 0 60px rgb(201 169 90 / 0.14);
+  animation: rise 0.7s var(--ease) both;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  color: var(--cream);
+}
+.title svg {
+  font-size: 1.7rem;
+  color: var(--gold-hi);
+}
+
+.text {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--cream);
+  opacity: 0.88;
+}
+
+.text a {
+  color: var(--gold-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Accept and Reject: same size, same style, side by side (CNIL: refusing must be as easy as accepting). */
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  color: var(--cream);
+  border-color: rgb(237 230 214 / 0.6);
+}
+
+@media (min-width: 1200px) {
+  .banner {
+    bottom: 18px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}
+
+/* The footer link that reopens the banner. Looks like the other footer links. */
+.settings {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

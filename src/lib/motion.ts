@@ -1,12 +1,9 @@
 /*
   motion.ts: live values that many parts of the site read every frame.
 
-  - where the pointer is (the camera sways with it, the dust and pills get pushed)
-  - how fast the page is scrolling (the poster ring spins faster, the
-    liquid showcase bends harder, the pills get kicked)
+  - where the pointer is (the camera sways with it, the dust gets pushed)
+  - how fast the page is scrolling (the poster ring spins faster)
   - the colours of the poster selected in the carousel (they tint the 3D world)
-  - whether the liquid showcase fully covers the screen (the 3D world can
-    pause drawing, since it's hidden)
 
   These change dozens of times a second, so they are NOT React state.
   React state would re-draw components on every change and slow the site
@@ -28,8 +25,6 @@ export const motion = {
   vel: 0,
   /** Two colours of the poster selected in the carousel (see colorsOf in content/projects.ts). */
   cardTint: ["#2fa6ff", "#2bd9b5"] as [string, string],
-  /** True while the liquid showcase fills the whole screen. */
-  showcaseCovering: false,
   /** The camera's current depth along the 3D corridor (written by CameraRig). */
   camZ: 10,
 };

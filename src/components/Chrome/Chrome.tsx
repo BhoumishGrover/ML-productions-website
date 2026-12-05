@@ -3,7 +3,9 @@
   Chrome: the parts that stay on screen while everything scrolls.
   - TopBar: the monogram (back to the top) and "Get in touch".
   - Dock: the glass button bar at the bottom, one button per section.
-    The active section's button lights up and shows its label.
+    The active section's button lights up. Its label only shows for a
+    moment: when a new section starts, when a button is tapped, or while
+    the mouse is over a button (or it has keyboard focus).
 
   Both are real links (<a href="/about">) so they work without JavaScript.
   With JavaScript, useScrollToSection glides there smoothly instead.
@@ -16,10 +18,13 @@ import { SECTIONS, pathOf, type SectionId } from "@/content/sections";
 import { useActiveSection } from "@/lib/activeSection";
 import { useScrollToSection } from "@/lib/useScrollToSection";
 import { useGSAP, gsap } from "@/lib/gsap";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { introDelay } from "@/lib/intro";
 import ui from "@/styles/ui.module.css";
 import styles from "./Chrome.module.css";
+
+/** How long a label stays up after a section change or a tap, in ms (plus the fades). */
+const LABEL_MS = 1800;
 
 /* Dock icon and label for each section. */
 const DOCK: Record<SectionId, { icon: Icon; label: string }> = {
@@ -34,6 +39,27 @@ export default function Chrome({ startsOnHome }: { startsOnHome: boolean }) {
   const active = useActiveSection();
   const go = useScrollToSection();
   const dock = useRef<HTMLElement>(null);
+  const [flash, setFlash] = useState<SectionId | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const first = useRef(true);
+
+  // Show one label for a moment, then let it fade out.
+  function showLabel(id: SectionId) {
+    clearTimeout(timer.current);
+    setFlash(id);
+    timer.current = setTimeout(() => setFlash(null), LABEL_MS);
+  }
+
+  // A new section started. Skipped on first load: the dock isn't in yet.
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    showLabel(active);
+  }, [active]);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   // The dock rises in after the intro. (useGSAP only runs in the browser,
   // which matters because introDelay reads the browser's sessionStorage.)
@@ -67,8 +93,11 @@ export default function Chrome({ startsOnHome }: { startsOnHome: boolean }) {
             <Link
               key={s.id}
               href={pathOf(s)}
-              onClick={go(s.id)}
-              className={on ? styles.on : undefined}
+              onClick={(e) => {
+                showLabel(s.id);
+                go(s.id)(e);
+              }}
+              className={[on && styles.on, flash === s.id && styles.flash].filter(Boolean).join(" ") || undefined}
               aria-label={label}
               aria-current={on ? "location" : undefined}
             >

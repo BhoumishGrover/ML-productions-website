@@ -112,8 +112,8 @@ export const CHAPTERS: readonly Chapter[] = [
     units away); then the camera flies through it.
   */
   { id: "ring", section: "productions", z: [-100, -128], tint: "card" },
-  { id: "showcase", section: "productions", z: [-128, -132], tint: "card" },
-  { id: "collaborations", section: "productions", z: [-132, -140], tint: "gold" },
+  // The liquid video showcase (-128 to -132) was removed: no footage to show yet. It's in git history if needed.
+  { id: "collaborations", section: "productions", z: [-128, -140], tint: "gold" },
   { id: "contact", section: "contact", z: [-140, -149], tint: "warm" },
 ];
 

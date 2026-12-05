@@ -45,9 +45,14 @@ const LAYOUT = Array.from({ length: COUNT }, (_, i) => {
   };
 });
 
-/** Pointers over these HTML parts don't pick posters. */
+/**
+  Pointers over these HTML parts don't pick posters. On the plain pages
+  (Privacy, 404: they carry data-world-backdrop) nothing is picked at all,
+  since the 3D world is only a backdrop there.
+*/
 const isOverUI = (el: EventTarget | null) =>
-  el instanceof Element && !!el.closest("[data-interactive], nav, header, a, button");
+  !!document.querySelector("[data-world-backdrop]") ||
+  (el instanceof Element && !!el.closest("[data-interactive], nav, header, a, button"));
 
 export default function Posters({ tip }: { tip: RefObject<HTMLDivElement | null> }) {
   const camera = useThree((s) => s.camera);

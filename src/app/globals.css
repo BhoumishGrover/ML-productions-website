@@ -27,12 +27,6 @@
   --gold-hi: #e3c77e;                    /* highlight gold: focus rings, labels */
   --gold-ink: #120f08;                   /* dark text that sits on gold buttons */
 
-  /* Accent palette: physics pills and highlights */
-  --coral: #e8735a;
-  --teal: #2bb3a3;
-  --violet: #8b6cf0;
-  --rose: #e05a8b;
-
   /* Fonts. The --font-* variables are created by next/font in layout.tsx */
   --display: var(--font-display), system-ui, sans-serif;   /* Unbounded: headings */
   --sans: var(--font-sans), system-ui, sans-serif;         /* Manrope: body text */

@@ -49,8 +49,8 @@ function GsapSync() {
     if (!lenis) return; // Lenis isn't ready yet, so wait for the re-run.
 
     // Every time Lenis moves the page, tell ScrollTrigger to re-check
-    // positions, and record the scroll speed for the 3D ring, the liquid
-    // showcase and the physics pills (see lib/motion.ts).
+    // positions, and record the scroll speed for the 3D ring
+    // (see lib/motion.ts).
     const stopListening = lenis.on("scroll", (l) => {
       ScrollTrigger.update();
       motion.vel = l.velocity;

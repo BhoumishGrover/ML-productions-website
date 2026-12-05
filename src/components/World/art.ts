@@ -4,12 +4,9 @@
   - roundedPlane(): the rounded-corner card shape the posters sit on.
   - canvasTexture(), fontsForCanvas(): for pictures painted in code
     (the clapperboard).
-  - drawClip(): STAND-IN "footage" for the liquid showcase, painted in
-    code until real video arrives. The posters and ring now use the real
-    poster images (see textures.ts).
+  The posters and ring use the real poster images (see textures.ts).
 */
 import * as THREE from "three";
-import type { Film } from "@/content/films";
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -28,21 +25,6 @@ export function blob(x: Ctx, px: number, py: number, r: number, col: string) {
   g.addColorStop(1, "rgba(0,0,0,0)");
   x.fillStyle = g;
   x.fillRect(0, 0, x.canvas.width, x.canvas.height);
-}
-
-/** A mountain-ridge silhouette made from layered sine waves (fake landscape). */
-export function ridge(x: Ctx, w: number, h: number, base: number, amp: number, seed: number, col: string) {
-  x.beginPath();
-  x.moveTo(0, h);
-  for (let i = 0; i <= 80; i++) {
-    const u = i / 80;
-    const y = base - amp * (Math.sin(u * 6 + seed) * 0.5 + Math.sin(u * 15 + seed * 2.1) * 0.3 + Math.sin(u * 37 + seed) * 0.12);
-    x.lineTo(u * w, y);
-  }
-  x.lineTo(w, h);
-  x.closePath();
-  x.fillStyle = col;
-  x.fill();
 }
 
 /**
@@ -91,20 +73,4 @@ export function roundedPlane(w: number, h: number, r: number): THREE.ShapeGeomet
   const uv = g.attributes.uv;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - x) / w, (pos.getY(i) - y) / h);
   return g;
-}
-
-/** STAND-IN moving "footage" (960×540) for the liquid showcase, redrawn each frame. */
-export function drawClip(x: Ctx, film: Film, time: number, i: number) {
-  const W = 960;
-  const H = 540;
-  const [a, b, base] = film.colors;
-  const sky = x.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, base);
-  sky.addColorStop(0.6, a);
-  sky.addColorStop(1, "#050505");
-  x.fillStyle = sky;
-  x.fillRect(0, 0, W, H);
-  blob(x, 620 + Math.sin(time * 0.2 + i) * 120, 170 + Math.cos(time * 0.15) * 30, 360, b);
-  blob(x, 200 + Math.cos(time * 0.17 + i) * 90, 120, 260, "rgba(255,240,210,.35)");
-  for (let r = 0; r < 4; r++) ridge(x, W, H, 330 + r * 55, 80 - r * 12, i * 3 + r * 1.7 + time * 0.02 * (r + 1), `rgba(0,0,0,${0.3 + r * 0.18})`);
 }

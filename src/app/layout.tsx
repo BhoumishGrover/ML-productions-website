@@ -16,6 +16,8 @@ import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
 import WorldLoader from "@/components/World/WorldLoader";
 import Dust from "@/components/Dust/Dust";
 import dust from "@/components/Dust/Dust.module.css";
+import CookieBanner from "@/components/Consent/CookieBanner";
+import Analytics from "@/components/Consent/Analytics";
 import "./globals.css";
 
 /*
@@ -65,6 +67,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Dust />
           {children}
         </SmoothScroll>
+        {/* Asks about cookies on a first visit. Google Analytics loads only after Accept. */}
+        <CookieBanner />
+        <Analytics />
       </body>
     </html>
   );

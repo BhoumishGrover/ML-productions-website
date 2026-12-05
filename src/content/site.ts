@@ -11,7 +11,18 @@
 const L = (file: string) => `/media/logos/${file}`;
 
 export const SITE = {
+  /** TEMPORARY: her personal address until the domain email exists (Google Workspace). */
   email: "michelle.v.leigh@gmail.com",
+
+  /*
+    Her contact details, shown in the Contact chapter (and later the footer).
+    "tel" is the dialling form used for tap-to-call links on phones.
+  */
+  phones: [
+    { label: "US", display: "+1 310 482 9697", tel: "+13104829697" },
+    { label: "France", display: "+33 6 82 06 13 25", tel: "+33682061325" },
+  ],
+  linkedin: "https://www.linkedin.com/in/michelle-leigh-92b8424/",
 
   hero: {
     eyebrow: "Film & VFX Production Consulting",
@@ -68,13 +79,6 @@ export const SITE = {
     ],
   },
 
-  // Not shown right now: the pills became the floor of Contact, without their own panel.
-  pills: {
-    eyebrow: "Moving parts",
-    heading: "Every part of the production, in play.",
-    hintMouse: "Push them around.",
-    hintTouch: "Tap to send them flying.",
-  },
 
   split: {
     row1: ["Creative", "Vision"],
@@ -101,8 +105,6 @@ export const SITE = {
     heading: "Frames from 25 years of production.",
     body: "Scroll faster to spin the reel.",
   },
-
-  showcase: { hint: "Scroll to bend the picture" },
 
   collaborations: {
     heading: "Selected Studios & Collaborations",
@@ -150,8 +152,63 @@ export const SITE = {
   contact: {
     headline: "Let's make it",
     headlineGold: "together.",
-    button: "Email ML Productions",
     note: "Available for domestic and international engagements.",
+    /*
+      Michelle's Calendly booking link (one meeting type), e.g.
+      "https://calendly.com/her-name/30min". Empty until her Calendly
+      account exists: the panel then shows a "being set up" card.
+    */
+    calendlyUrl: "",
+    book: { title: "Book a call", note: "Pick a time that suits you. The invite goes straight to your calendar." },
+    message: { title: "Send a message", note: "Prefer to write? Send Michelle a note about your project." },
+    bookingSoon: "Online booking opens soon. Until then, email or call and Michelle will find a time.",
+    // Shown instead of the calendar when the visitor hasn't accepted cookies.
+    calendarGate: {
+      text: "The calendar is provided by Calendly, which sets its own cookies.",
+      button: "Show the calendar",
+    },
+  },
+
+  /*
+    The contact form ("Send a message"). Fields as Michelle proposed them
+    (Name, Email, Company, Subject, Message), with Subject as a dropdown of
+    her three services plus "Other". Her final OK is still pending.
+  */
+  form: {
+    name: "Name",
+    email: "Email",
+    company: "Company",
+    optional: "optional",
+    subject: "What's it about?",
+    subjectPlaceholder: "Choose one",
+    /*
+      The dropdown. "label" is what visitors see (her three services, as on
+      the Services cards, plus Other). "tag" starts the email's subject line,
+      so her inbox sorts by service: "[VFX Producing] New enquiry from …".
+    */
+    subjects: [
+      { label: "VFX Producing & Production Consulting", tag: "VFX Producing" },
+      { label: "Independent Film Producing & Financing", tag: "Indie Film" },
+      { label: "Global VFX Partnerships & Vendor Sourcing", tag: "VFX Partnerships" },
+      { label: "Something else", tag: "Other" },
+    ],
+    message: "Message",
+    messagePlaceholder: "A few lines about your project, timeline and where you're based.",
+    send: "Send message",
+    sending: "Sending…",
+    sent: "Thank you. Your message is on its way to Michelle.",
+    sentAgain: "Send another",
+    failed: "Your message couldn't be sent. Please try again, or email",
+  },
+
+  // The cookie banner. Text kept short; the details are in the Privacy Policy.
+  cookies: {
+    title: "Cookies",
+    text: "May we use Google Analytics to see how the site is used? Nothing is tracked unless you accept.",
+    more: "Privacy policy",
+    accept: "Accept",
+    reject: "Reject",
+    settings: "Cookie settings",
   },
 
   footer: "© 2026 ML PRODUCTIONS. BOUTIQUE FILM & VFX PRODUCTION CONSULTING.",

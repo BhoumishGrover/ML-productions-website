@@ -8,6 +8,8 @@
   src/content/sections.ts. That's how the camera flight and the address
   bar know where each chapter is.
 */
+import Link from "next/link";
+import CookieSettingsLink from "@/components/Consent/CookieSettingsLink";
 import Leader from "./Leader";
 import Hero from "./Hero";
 import Services from "./Services";
@@ -16,7 +18,6 @@ import Split from "./Split";
 import Career from "./Career";
 import Coverflow from "./Coverflow";
 import RingIntro from "./RingIntro";
-import Showcase from "./Showcase";
 import Collaborations from "./Collaborations";
 import Contact from "./Contact";
 import { SITE } from "@/content/site";
@@ -34,10 +35,11 @@ export default function Chapters({ startsOnHome }: { startsOnHome: boolean }) {
         <Split />
         <Coverflow />
         <RingIntro />
-        <Showcase />
         <Collaborations />
         <Contact />
-        <footer className={styles.footer}>{SITE.footer}</footer>
+        <footer className={styles.footer}>
+          {SITE.footer} · <Link href="/privacy">Privacy</Link> · <CookieSettingsLink />
+        </footer>
       </main>
     </>
   );

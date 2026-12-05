@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# The list of settings (no secret values), so it is safe to commit.
+!.env.example
