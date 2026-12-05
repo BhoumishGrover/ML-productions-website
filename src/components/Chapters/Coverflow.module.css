@@ -61,8 +61,11 @@
 }
 
 .arrows {
+  position: relative;
   display: flex;
-  gap: 10px;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
 }
 .arrows button {
   width: 54px;
@@ -112,7 +115,7 @@
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-top: 6px;
+  margin-top: 22px;
 }
 .dots i {
   height: 6px;
@@ -146,4 +149,45 @@
   padding: 0 var(--gutter);
   font-size: 0.76rem;
   color: var(--soft);
+}
+
+/*
+  Upright tablets (iPad and similar): much bigger cards, centred on the
+  screen, with the dots, title and note at the bottom, above the dock.
+*/
+@media (orientation: portrait) and (min-width: 700px) {
+  .cover {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: 110px 0 100px;
+  }
+  .head {
+    width: 100%;
+  }
+  /*
+    The gap above the cards centres the front card on the screen:
+    half the screen, minus half a card (its height is 1.5 × its width),
+    minus what sits above (110px padding + ~70px heading + the card's 10px offset).
+  */
+  .cf {
+    height: calc(min(46vw, 42dvh) * 1.5 + 20px);
+    margin-top: max(32px, calc(50dvh - min(46vw, 42dvh) * 0.75 - 190px));
+  }
+  .card {
+    --w: min(46vw, 42dvh);
+  }
+  .arrows {
+    margin-top: 28px;
+  }
+  .dots {
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  .caption {
+    font-size: 1.1rem;
+  }
+  .note {
+    font-size: 0.9rem;
+  }
 }

@@ -4,7 +4,9 @@
 
   Fields (Michelle's list, with Subject as a dropdown): Name, Email,
   Company (optional), What's it about? (her three services + Something
-  else), Message. Text lives in content/site.ts (SITE.form).
+  else), Message. Choosing "Something else" swaps the dropdown for a text
+  box, so they can type their own subject. Text lives in content/site.ts
+  (SITE.form).
 
   Spam protection, invisible to people:
   - A honeypot: a hidden "website" field. People never see it; bots fill it.
@@ -14,6 +16,12 @@
     about to scroll into view. It's strictly necessary (spam protection),
     so it doesn't wait for cookie consent.
 
+  Checking: on Send, every field is checked with the same rules the server
+  uses (lib/contactRules.ts). A wrong or empty field gets a red border and
+  a short message under it ("Please enter your name."), and the cursor
+  jumps to the first one. The message clears as soon as they type there.
+  If the server still refuses a field, it's marked the same way.
+
   Sending: the form posts to /api/contact (src/app/api/contact/route.ts),
   which checks everything again and emails Michelle. The panel then shows
   "sent", or an error with her email address as a fallback.
@@ -22,7 +30,9 @@
   is skipped, which is only allowed while building locally.
 */
 import { useEffect, useRef, useState } from "react";
+import { X } from "@phosphor-icons/react";
 import { SITE } from "@/content/site";
+import { OTHER, checkFields, type FieldErrors, type FieldName } from "@/lib/contactRules";
 import ui from "@/styles/ui.module.css";
 import styles from "./Contact.module.css";
 
@@ -58,6 +68,16 @@ function loadTurnstile(): Promise<void> {
 }
 
 type Status = "idle" | "sending" | "sent" | "error";
+const ORDER: FieldName[] = ["name", "email", "subject", "topic", "message"];
+
+/** The red message under a field. */
+function FieldError({ name, errors }: { name: FieldName; errors: FieldErrors }) {
+  return errors[name] ? (
+    <span id={`${name}-error`} className={styles.fieldError}>
+      {errors[name]}
+    </span>
+  ) : null;
+}
 
 export default function ContactForm() {
   const copy = SITE.form;
@@ -66,6 +86,29 @@ export default function ContactForm() {
   const token = useRef("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [ownSubject, setOwnSubject] = useState(false); // "Something else" picked
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const form = useRef<HTMLFormElement>(null);
+
+  /** Props that mark a field as wrong, for the eye (red) and for screen readers. */
+  const invalid = (name: FieldName) =>
+    errors[name] ? { "aria-invalid": true, "aria-describedby": `${name}-error` } : {};
+  const fieldClass = (name: FieldName) => `${styles.field} ${errors[name] ? styles.invalid : ""}`;
+
+  /** Removes one field's message. */
+  const clearError = (name: FieldName) =>
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next[name];
+      return next;
+    });
+
+  /** Shows the errors and puts the cursor in the first wrong field. */
+  function showErrors(wrong: FieldErrors) {
+    setErrors(wrong);
+    const first = ORDER.find((n) => wrong[n]);
+    if (first) form.current?.querySelector<HTMLElement>(`[name="${first}"]:not([type=hidden])`)?.focus();
+  }
 
   // Turnstile: load and draw it when the form is about to come on screen.
   useEffect(() => {
@@ -109,16 +152,30 @@ export default function ContactForm() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const text = (n: string) => String(data[n] ?? "").trim();
+    const wrong = checkFields({
+      name: text("name"),
+      email: text("email"),
+      subject: text("subject"),
+      topic: text("topic"),
+      message: text("message"),
+    });
+    if (Object.keys(wrong).length) return showErrors(wrong);
+    setErrors({});
     setStatus("sending");
     setError("");
-    const data = Object.fromEntries(new FormData(e.currentTarget));
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, token: await getToken() }),
       });
-      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: FieldErrors };
+      if (out.fields && Object.keys(out.fields).length) {
+        setStatus("idle");
+        return showErrors(out.fields);
+      }
       if (!res.ok || !out.ok) throw new Error(out.error || "");
       setStatus("sent");
     } catch (err) {
@@ -140,6 +197,8 @@ export default function ContactForm() {
           className={`${ui.btn} ${ui.btnLine} ${styles.gateBtn}`}
           onClick={() => {
             widgetId.current = null; // the form (and its Turnstile box) is drawn again
+            setOwnSubject(false);
+            setErrors({});
             setStatus("idle");
           }}
         >
@@ -150,15 +209,27 @@ export default function ContactForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit}>
+    <form
+      ref={form}
+      className={styles.form}
+      onSubmit={onSubmit}
+      noValidate // the browser's own bubbles are replaced by the red messages below
+      onInput={(e) => {
+        // Typing in a marked field clears its message.
+        const name = (e.target as HTMLInputElement).name as FieldName;
+        if (errors[name]) clearError(name);
+      }}
+    >
       <div className={styles.row}>
-        <label className={styles.field}>
+        <label className={fieldClass("name")}>
           <span>{copy.name}</span>
-          <input name="name" type="text" required maxLength={100} autoComplete="name" />
+          <input name="name" type="text" required maxLength={100} autoComplete="name" {...invalid("name")} />
+          <FieldError name="name" errors={errors} />
         </label>
-        <label className={styles.field}>
+        <label className={fieldClass("email")}>
           <span>{copy.email}</span>
-          <input name="email" type="email" required maxLength={200} autoComplete="email" inputMode="email" />
+          <input name="email" type="email" required maxLength={200} autoComplete="email" inputMode="email" {...invalid("email")} />
+          <FieldError name="email" errors={errors} />
         </label>
       </div>
       <div className={styles.row}>
@@ -168,23 +239,72 @@ export default function ContactForm() {
           </span>
           <input name="company" type="text" maxLength={120} autoComplete="organization" />
         </label>
-        <label className={styles.field}>
-          <span>{copy.subject}</span>
-          <select name="subject" required defaultValue="">
-            <option value="" disabled>
-              {copy.subjectPlaceholder}
-            </option>
-            {copy.subjects.map((s) => (
-              <option key={s.tag} value={s.label}>
-                {s.label}
+        {ownSubject ? (
+          <div className={fieldClass("topic")}>
+            <label htmlFor="topic">
+              <span>{copy.subject}</span>
+            </label>
+            <div className={styles.ownSubject}>
+              <input type="hidden" name="subject" value={OTHER} />
+              <input
+                id="topic"
+                name="topic"
+                type="text"
+                required
+                maxLength={120}
+                placeholder={copy.topicPlaceholder}
+                autoFocus
+                {...invalid("topic")}
+              />
+              <button
+                type="button"
+                aria-label={copy.topicBack}
+                title={copy.topicBack}
+                onClick={() => {
+                  setOwnSubject(false);
+                  clearError("topic");
+                }}
+              >
+                <X aria-hidden="true" />
+              </button>
+            </div>
+            <FieldError name="topic" errors={errors} />
+          </div>
+        ) : (
+          <label className={fieldClass("subject")}>
+            <span>{copy.subject}</span>
+            <select
+              name="subject"
+              required
+              defaultValue=""
+              onChange={(e) => setOwnSubject(e.target.value === OTHER)}
+              {...invalid("subject")}
+            >
+              <option value="" disabled>
+                {copy.subjectPlaceholder}
               </option>
-            ))}
-          </select>
-        </label>
+              {copy.subjects.map((s) => (
+                <option key={s.tag} value={s.label}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+            <FieldError name="subject" errors={errors} />
+          </label>
+        )}
       </div>
-      <label className={styles.field}>
+      <label className={fieldClass("message")}>
         <span>{copy.message}</span>
-        <textarea name="message" required minLength={2} maxLength={5000} rows={5} placeholder={copy.messagePlaceholder} />
+        <textarea
+          name="message"
+          required
+          minLength={2}
+          maxLength={5000}
+          rows={5}
+          placeholder={copy.messagePlaceholder}
+          {...invalid("message")}
+        />
+        <FieldError name="message" errors={errors} />
       </label>
 
       {/* Honeypot: hidden from people and screen readers, so only bots fill it in. */}
@@ -197,6 +317,12 @@ export default function ContactForm() {
 
       {/* Turnstile draws here; usually it stays invisible. */}
       <div ref={widgetBox} className={styles.turnstile} />
+
+      {Object.keys(errors).length > 0 && (
+        <p className={styles.formError} role="alert">
+          {copy.errors.summary}
+        </p>
+      )}
 
       {status === "error" && (
         <p className={styles.formError} role="alert">

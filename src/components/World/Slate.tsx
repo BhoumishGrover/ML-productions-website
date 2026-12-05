@@ -78,8 +78,7 @@ export default function Slate() {
 
   const drawFace = () => {
     const x = tex.faceCtx;
-    const mono = fontFamily("--font-mono");
-    const display = fontFamily("--font-display");
+    const font = fontFamily();
     x.fillStyle = "#17191f";
     x.fillRect(0, 0, 1024, 736);
     x.strokeStyle = "rgba(237,230,214,.25)";
@@ -95,12 +94,12 @@ export default function Slate() {
     x.stroke();
     const label = (t: string, X: number, Y: number) => {
       x.fillStyle = "#8f8a7e";
-      x.font = `500 26px ${mono}`;
+      x.font = `500 26px ${font}`;
       x.fillText(t, X, Y);
     };
     const value = (t: string, X: number, Y: number, size = 44, col = "#ede6d6") => {
       x.fillStyle = col;
-      x.font = `500 ${size}px ${display}`;
+      x.font = `700 ${size}px ${font}`;
       x.fillText(t, X, Y);
     };
     label("PRODUCTION", 80, 110);

@@ -95,7 +95,7 @@ export const SITE = {
   },
 
   productions: {
-    eyebrow: "Productions & Experience",
+    eyebrow: "Business Development",
     heading: "ML Productions: VFX Partnerships",
     note: "Contractual executive producing and consulting responsibilities are not represented as on-screen credits.",
   },
@@ -103,7 +103,6 @@ export const SITE = {
   ring: {
     eyebrow: "The work, in orbit",
     heading: "Frames from 25 years of production.",
-    body: "Scroll faster to spin the reel.",
   },
 
   collaborations: {
@@ -192,6 +191,9 @@ export const SITE = {
       { label: "Global VFX Partnerships & Vendor Sourcing", tag: "VFX Partnerships" },
       { label: "Something else", tag: "Other" },
     ],
+    /* "Something else" swaps the dropdown for a box where they type their own subject. */
+    topicPlaceholder: "Type your subject",
+    topicBack: "Back to the list",
     message: "Message",
     messagePlaceholder: "A few lines about your project, timeline and where you're based.",
     send: "Send message",
@@ -199,6 +201,16 @@ export const SITE = {
     sent: "Thank you. Your message is on its way to Michelle.",
     sentAgain: "Send another",
     failed: "Your message couldn't be sent. Please try again, or email",
+    /* Shown in red under a field that's empty or wrong (rules in lib/contactRules.ts). */
+    errors: {
+      name: "Please enter your name.",
+      emailMissing: "Please enter your email address.",
+      email: "Please enter a full email address, like name@example.com.",
+      subject: "Please choose what it's about.",
+      topic: "Please enter a subject for your message.",
+      message: "Please write a short message.",
+      summary: "Please check the fields marked in red.",
+    },
   },
 
   // The cookie banner. Text kept short; the details are in the Privacy Policy.

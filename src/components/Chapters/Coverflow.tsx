@@ -66,7 +66,12 @@ export default function Coverflow() {
   };
 
   useEffect(() => {
-    const fit = () => setStep(window.innerWidth < 860 ? 120 : 200);
+    // Gap between cards: 120px on phones, otherwise about 70% of a card's width
+    // (cards are much bigger on upright tablets, see Coverflow.module.css).
+    const fit = () => {
+      const card = root.current?.querySelector<HTMLElement>("[role=option]");
+      setStep(window.innerWidth < 860 ? 120 : Math.round((card?.offsetWidth ?? 280) * 0.72));
+    };
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
@@ -129,14 +134,6 @@ export default function Coverflow() {
           <p className={ui.mono}>{copy.eyebrow}</p>
           <h2>{copy.heading}</h2>
         </div>
-        <div className={styles.arrows}>
-          <button type="button" className={ui.glass} aria-label="Previous production" onClick={() => select(active - 1)}>
-            <ArrowLeft weight="light" aria-hidden="true" />
-          </button>
-          <button type="button" className={ui.glass} aria-label="Next production" onClick={() => select(active + 1)}>
-            <ArrowRight weight="light" aria-hidden="true" />
-          </button>
-        </div>
       </div>
 
       <div
@@ -178,7 +175,7 @@ export default function Coverflow() {
                 src={f.image}
                 alt=""
                 fill
-                sizes="280px"
+                sizes="(orientation: portrait) and (min-width: 700px) 46vw, 280px"
                 className={styles.poster}
                 // The three cards nearest the front load first; the rest wait until needed.
                 loading={a <= 2 ? "eager" : "lazy"}
@@ -189,6 +186,15 @@ export default function Coverflow() {
         })}
       </div>
 
+      {/* The arrows sit under the cards, above the dots, on every screen. */}
+      <div className={styles.arrows}>
+        <button type="button" className={ui.glass} aria-label="Previous production" onClick={() => select(active - 1)}>
+          <ArrowLeft weight="light" aria-hidden="true" />
+        </button>
+        <button type="button" className={ui.glass} aria-label="Next production" onClick={() => select(active + 1)}>
+          <ArrowRight weight="light" aria-hidden="true" />
+        </button>
+      </div>
       <div className={styles.dots} aria-hidden="true">
         {LIST.map((f, n) => (
           <i key={f.title} className={n === active ? styles.dotOn : undefined} />

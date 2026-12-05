@@ -29,6 +29,17 @@
   }
   /* On phones the card pins near the bottom, leaving the top for the ring. */
   .panel {
-    top: calc(100dvh - 280px);
+    top: calc(100dvh - 210px);
+  }
+}
+
+/* Phones: a smaller card, so more of the ring shows. */
+@media (max-width: 560px) {
+  .ring .panel {
+    padding: 18px 22px;
+  }
+  .ring h2 {
+    font-size: 1.3rem;
+    margin-top: 8px;
   }
 }

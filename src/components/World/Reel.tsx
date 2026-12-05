@@ -5,7 +5,9 @@
   The reel = a thick ring (torus), six small rings for the spool holes and
   a hub cylinder. It tumbles slowly. The pebbles (spheres, capsules and
   diamonds in gold, rose and blue glass) circle it on tilted orbits.
-  On narrow screens it moves up and to the centre, above the text panel.
+  On narrow screens it moves up and to the centre, above the text panel,
+  and shrinks (NARROW_SCALE) so the phone screen has some breathing room.
+  On upright tablets it moves left, so most of it stays on screen.
 */
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -23,16 +25,23 @@ const PEBBLES = Array.from({ length: 9 }, (_, i) => ({
   y: ((i % 3) - 1) * 0.7,
 }));
 
+/** Size of the reel and its pebble orbits on phones (1 = desktop size). */
+const NARROW_SCALE = 0.56;
+
 export default function Reel() {
   const reel = useRef<Group>(null);
   const pebbles = useRef<(Mesh | null)[]>([]);
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock, size }) => {
     const t = clock.elapsedTime;
     const g = reel.current;
     if (!g) return;
     const narrow = isNarrow();
-    g.position.set(narrow ? 0.4 : 2.4, narrow ? 1.6 : 0.5, 0);
+    const k = narrow ? NARROW_SCALE : 1;
+    // Across: 2.4 on laptops; nearer the middle as the screen gets taller (an upright iPad is about 1.0).
+    const x = narrow ? 0.3 : Math.min(2.4, Math.max(0.3, (size.width / size.height) * 2.2 - 0.6));
+    g.position.set(x, narrow ? 1.55 : 0.5, 0);
+    g.scale.setScalar(k);
     g.rotation.set(Math.sin(t * 0.3) * 0.25 + 0.15, Math.sin(t * 0.22) * 0.7 - 0.35, t * 0.12);
 
     PEBBLES.forEach((p, i) => {
@@ -40,11 +49,12 @@ export default function Reel() {
       if (!m) return;
       const a = p.a + t * p.s;
       m.position.set(
-        g.position.x + Math.cos(a) * p.r,
-        g.position.y + p.y + Math.sin(t + p.a) * 0.3,
-        Math.sin(a) * p.r * 0.6,
+        g.position.x + Math.cos(a) * p.r * k,
+        g.position.y + (p.y + Math.sin(t + p.a) * 0.3) * k,
+        Math.sin(a) * p.r * 0.6 * k,
       );
       m.rotation.set(t * p.s * 2, t * p.s * 3, 0);
+      m.scale.setScalar(k);
     });
   });
 

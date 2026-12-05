@@ -122,6 +122,33 @@
   margin-top: 24px;
 }
 
+/* Phones: a smaller card, so the reel above it has room. Body text stays at a readable size. */
+@media (max-width: 560px) {
+  .hero {
+    padding-bottom: 100px;
+  }
+  .hero .panel {
+    padding: 20px 22px;
+  }
+  .headline {
+    font-size: 1.45rem;
+    margin-top: 10px;
+  }
+  .hero .panel > p:not(:first-child) {
+    font-size: 0.98rem;
+    margin-top: 10px;
+  }
+  .cta {
+    margin-top: 18px;
+    gap: 8px;
+  }
+  .cta a {
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 0.68rem;
+  }
+}
+
 /* ---------- keyframes ---------- */
 @keyframes torchIn {
   from {

@@ -22,3 +22,19 @@
     top: calc(100dvh - 280px);
   }
 }
+
+/* Phones: a smaller card that pins lower, leaving more room for the posters. */
+@media (max-width: 560px) {
+  .career .panel {
+    top: calc(100dvh - 238px);
+    padding: 18px 22px;
+  }
+  .panel h2 {
+    font-size: 1.3rem;
+    margin-top: 8px;
+  }
+  .career .panel p:not(:first-child) {
+    font-size: 0.95rem;
+    margin-top: 8px;
+  }
+}

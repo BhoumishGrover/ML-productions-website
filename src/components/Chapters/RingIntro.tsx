@@ -29,7 +29,6 @@ export default function RingIntro() {
       <div className={`${styles.panel} ${ui.panel} ${ui.glass}`} data-interactive>
         <p className={ui.mono}>{copy.eyebrow}</p>
         <h2>{copy.heading}</h2>
-        <p>{copy.body}</p>
       </div>
     </section>
   );

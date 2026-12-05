@@ -149,7 +149,7 @@ export default function Contact() {
           ))}
           <li>
             <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
-              <LinkedinLogo aria-hidden="true" /> LinkedIn
+              <LinkedinLogo aria-hidden="true" /> Michelle Leigh | LinkedIn
             </a>
           </li>
         </ul>

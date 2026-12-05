@@ -27,10 +27,14 @@
   --gold-hi: #e3c77e;                    /* highlight gold: focus rings, labels */
   --gold-ink: #120f08;                   /* dark text that sits on gold buttons */
 
-  /* Fonts. The --font-* variables are created by next/font in layout.tsx */
-  --display: var(--font-display), system-ui, sans-serif;   /* Unbounded: headings */
-  --sans: var(--font-sans), system-ui, sans-serif;         /* Manrope: body text */
-  --mono: var(--font-mono), ui-monospace, monospace;       /* JetBrains Mono: labels */
+  /*
+    Fonts. --font-archivo is created by next/font in layout.tsx. One family
+    for everything (the user's pick, 2026-12-05); the three tokens stay so
+    headings, text and labels can still be styled apart.
+  */
+  --display: var(--font-archivo), system-ui, sans-serif;   /* headings */
+  --sans: var(--font-archivo), system-ui, sans-serif;      /* body text */
+  --mono: var(--font-archivo), system-ui, sans-serif;      /* small labels */
 
   /* Shape */
   --radius: 24px;                        /* glass panels */
@@ -79,6 +83,9 @@ html {
 
 body {
   font-family: var(--sans);
+  /* Every digit the same width, so running timecodes and counters don't jiggle
+     (the labels used a monospace font before Archivo). */
+  font-variant-numeric: tabular-nums;
   color: var(--cream);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -111,8 +118,8 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.04;
 }
 

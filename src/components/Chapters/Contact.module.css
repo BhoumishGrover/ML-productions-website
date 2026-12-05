@@ -259,6 +259,32 @@
 .field select:invalid {
   color: var(--soft); /* the "Choose one" placeholder */
 }
+/* "Something else": the typed subject, with a small × to go back to the list. */
+.ownSubject {
+  position: relative;
+}
+.ownSubject input {
+  padding-right: 48px;
+}
+.ownSubject button {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  translate: 0 -50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: var(--gold-hi);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ownSubject button:hover {
+    background: rgb(237 230 214 / 0.1);
+  }
+}
 .field option {
   background: var(--ink);
   color: var(--cream);
@@ -272,6 +298,25 @@
   outline: none;
   border-color: var(--gold);
   background: rgb(7 8 11 / 0.65);
+}
+/* A field that's empty or wrong: red border and a short message under it. */
+.invalid input,
+.invalid select,
+.invalid textarea,
+.invalid input:focus-visible,
+.invalid select:focus-visible,
+.invalid textarea:focus-visible {
+  border-color: #f0806a;
+  box-shadow: 0 0 0 1px #f0806a;
+}
+.invalid > span:first-child,
+.invalid > label span {
+  color: #f6b3a2;
+}
+.fieldError {
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: #f6b3a2;
 }
 /* The honeypot: off screen, not display:none (some bots skip hidden fields). */
 .trap {

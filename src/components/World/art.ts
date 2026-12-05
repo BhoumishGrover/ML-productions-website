@@ -28,18 +28,18 @@ export function blob(x: Ctx, px: number, py: number, r: number, col: string) {
 }
 
 /**
- * The real font name behind a next/font CSS variable (like --font-display),
- * so canvas drawing uses the same fonts as the page.
+ * The real font name behind the site's next/font CSS variable (Archivo),
+ * so canvas drawing uses the same font as the page.
  */
-export function fontFamily(cssVar: "--font-display" | "--font-mono"): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim() || "sans-serif";
+export function fontFamily(): string {
+  return getComputedStyle(document.documentElement).getPropertyValue("--font-archivo").trim() || "sans-serif";
 }
 
-/** Waits until the fonts the canvases draw with are loaded. */
+/** Waits until the weights the canvases draw with are loaded. */
 export async function fontsForCanvas() {
   await Promise.all([
-    document.fonts.load(`500 42px ${fontFamily("--font-display")}`),
-    document.fonts.load(`500 26px ${fontFamily("--font-mono")}`),
+    document.fonts.load(`700 42px ${fontFamily()}`),
+    document.fonts.load(`500 26px ${fontFamily()}`),
   ]).catch(() => {});
 }
 

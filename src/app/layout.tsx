@@ -11,7 +11,7 @@
   client ones.
 */
 import type { Metadata, Viewport } from "next";
-import { Unbounded, Manrope, JetBrains_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
 import WorldLoader from "@/components/World/WorldLoader";
 import Dust from "@/components/Dust/Dust";
@@ -21,17 +21,17 @@ import Analytics from "@/components/Consent/Analytics";
 import "./globals.css";
 
 /*
-  Fonts: next/font downloads these at build time and serves them from her
-  own domain. Visitors' browsers never contact Google, which is faster and
-  better for privacy. All three are variable fonts, so one file covers
-  every weight.
+  Font: Archivo everywhere (headings, text and labels), the user's pick
+  from the font comparison (2026-12-05, leftovers A9). It's a sturdy,
+  very readable sans with open letter shapes, good for older visitors.
 
-  "variable" names the CSS variable each font is exposed as. globals.css
-  turns them into the --display, --sans and --mono tokens.
+  next/font downloads it at build time and serves it from her own domain.
+  Visitors' browsers never contact Google, which is faster and better for
+  privacy. It's a variable font, so one file covers every weight.
+  "variable" names the CSS variable; globals.css turns it into the
+  --display, --sans and --mono tokens.
 */
-const display = Unbounded({ subsets: ["latin"], variable: "--font-display" });
-const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
 
 /*
   Metadata becomes the <title> and <meta> tags Google and social apps read.
@@ -56,7 +56,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={archivo.variable}>
       <body>
         {/* A soft gold glow, visible until the 3D world has loaded. */}
         <div className={dust.fallback} aria-hidden="true" />

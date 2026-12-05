@@ -11,6 +11,7 @@
      every field, so if it has a value we pretend it worked and drop it.
   3. Turnstile: asks Cloudflare whether the browser passed its invisible
      "are you a person?" check.
+     "Something else" comes with the visitor's own subject ("topic").
   4. Sends the message to Michelle's inbox through Resend. "Reply-To" is
      the visitor's address, so she can just press Reply.
 
@@ -28,20 +29,20 @@
   Resend is called with a plain fetch() to its API, so no extra package.
 */
 import { SITE } from "@/content/site";
+import { LIMITS, checkFields, type FieldErrors } from "@/lib/contactRules";
 
 const DEV = process.env.NODE_ENV !== "production";
-const LIMITS = { name: 100, email: 200, company: 120, message: 5000 };
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type Fields = { name: string; email: string; company: string; subject: string; message: string };
+type Fields = { name: string; email: string; company: string; subject: string; topic: string; message: string };
 
 /** Turns anything into a trimmed string, at most `max` characters. */
 function clean(v: unknown, max: number) {
   return typeof v === "string" ? v.trim().slice(0, max) : "";
 }
 
-function fail(status: number, error: string) {
-  return Response.json({ ok: false, error }, { status });
+/** fields: which fields were wrong, so the form can mark them in red. */
+function fail(status: number, error: string, fields?: FieldErrors) {
+  return Response.json({ ok: false, error, fields }, { status });
 }
 
 async function passedTurnstile(token: string, ip: string | null) {
@@ -59,13 +60,13 @@ async function passedTurnstile(token: string, ip: string | null) {
 }
 
 async function sendEmail(f: Fields, tag: string) {
-  // The subject line is built from the visitor's name, so line breaks are removed.
-  const subject = `[${tag}] New enquiry from ${f.name}`.replace(/[\r\n]+/g, " ");
+  // The subject line is built from what the visitor typed, so line breaks are removed.
+  const subject = (f.topic ? `[${tag}] ${f.topic}, from ${f.name}` : `[${tag}] New enquiry from ${f.name}`).replace(/[\r\n]+/g, " ");
   const text = [
     `Name: ${f.name}`,
     `Email: ${f.email}`,
     `Company: ${f.company || "(not given)"}`,
-    `About: ${f.subject}`,
+    `About: ${f.topic || f.subject}`,
     "",
     f.message,
     "",
@@ -102,19 +103,19 @@ export async function POST(request: Request) {
   // 2. Honeypot: a bot filled the hidden field. Say "sent", do nothing.
   if (clean(body.website, 200)) return Response.json({ ok: true });
 
-  // 1. Check the fields.
+  // 1. Check the fields (same rules as the browser: lib/contactRules.ts).
   const f: Fields = {
     name: clean(body.name, LIMITS.name),
     email: clean(body.email, LIMITS.email),
     company: clean(body.company, LIMITS.company),
     subject: clean(body.subject, 100),
+    topic: clean(body.topic, LIMITS.topic),
     message: clean(body.message, LIMITS.message),
   };
-  const choice = SITE.form.subjects.find((s) => s.label === f.subject);
-  if (!f.name) return fail(400, "Please add your name.");
-  if (!EMAIL.test(f.email)) return fail(400, "Please check your email address.");
-  if (!choice) return fail(400, "Please choose what it's about.");
-  if (f.message.length < 2) return fail(400, "Please add a message.");
+  const wrong = checkFields(f);
+  if (Object.keys(wrong).length) return fail(400, SITE.form.errors.summary, wrong);
+  const choice = SITE.form.subjects.find((s) => s.label === f.subject)!;
+  if (choice.tag !== "Other") f.topic = ""; // only "Something else" has a typed subject
 
   try {
     // 3. Turnstile.
