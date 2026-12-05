@@ -13,6 +13,12 @@
      glides even when people scroll in bursts or drag a scrollbar.
   3. Offset it slightly towards the pointer, for a sense of depth (parallax).
 
+  With "Reduce Motion" on (leftovers A5, option B) it never flies: the
+  camera holds one still view per chapter (its "still" point, the middle
+  by default), and when the chapter changes the whole 3D picture fades
+  out, the camera moves while it's hidden, and the picture fades back in.
+  No pointer sway either.
+
   Important React Three Fiber rule: anything that changes every frame is
   done by changing three.js objects directly (camera.position.z = ...),
   NOT with React state. React state would re-draw the component 60 times
@@ -21,14 +27,35 @@
 */
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { cameraTargetZ } from "@/lib/flight";
-import { motion } from "@/lib/motion";
+import { cameraTargetZ, chapterAt } from "@/lib/flight";
+import { CHAPTERS } from "@/content/sections";
+import { motion, prefersReducedMotion } from "@/lib/motion";
 
 export default function CameraRig() {
   // Where the camera currently is along the corridor. null = first frame.
   const z = useRef<number | null>(null);
+  // Reduce Motion only: how visible the 3D picture is during a fade (0–1).
+  const shown = useRef(1);
 
   useFrame((state, delta) => {
+    if (prefersReducedMotion()) {
+      const hit = chapterAt(window.scrollY, window.innerHeight);
+      const ch = hit?.chapter ?? CHAPTERS[0];
+      const still = ch.z[0] + (ch.z[1] - ch.z[0]) * (ch.still ?? 0.5);
+      const dt = Math.min(delta, 0.25);
+      if (z.current === null) z.current = still;
+      // Fade out (about a quarter second), jump while hidden, fade back in.
+      if (z.current !== still) {
+        shown.current = Math.max(0, shown.current - dt * 4);
+        if (shown.current === 0) z.current = still;
+      } else shown.current = Math.min(1, shown.current + dt * 4);
+      state.gl.domElement.style.opacity = String(shown.current);
+      motion.camZ = z.current;
+      state.camera.position.set(0, 0, z.current);
+      state.camera.lookAt(0, 0, z.current - 10);
+      return;
+    }
+
     const target = cameraTargetZ(window.scrollY, window.innerHeight);
 
     // First frame: start exactly at the target. Otherwise opening

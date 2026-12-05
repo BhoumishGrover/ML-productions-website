@@ -17,7 +17,7 @@
   file only.
 */
 
-export type SectionId = "home" | "services" | "about" | "productions" | "contact";
+export type SectionId = "home" | "services" | "about" | "productions" | "contact" | "faq";
 
 export type Section = {
   id: SectionId;
@@ -65,6 +65,13 @@ export const SECTIONS: readonly Section[] = [
     description:
       "For VFX producing, production consulting, independent film opportunities, and global VFX partnerships, contact ML Productions.",
   },
+  {
+    id: "faq",
+    slug: "faq",
+    title: "Frequently Asked Questions",
+    description:
+      "How Michelle V. Leigh works with studios, filmmakers and VFX companies: specialities, clients, business development, international work and how to start.",
+  },
 ];
 
 export type Chapter = {
@@ -84,6 +91,17 @@ export type Chapter = {
    * contact), or "card" (the colours of the poster selected in the carousel).
    */
   tint: "gold" | "warm" | "card";
+  /**
+   * The chapter the section's dock button and address go to, when it
+   * isn't the section's first one. (Contact starts with the short
+   * "working together" questions, but its button goes to the form.)
+   */
+  entry?: true;
+  /**
+   * "Reduce Motion" only: where in the chapter the camera holds still
+   * (0 = start, 1 = end; the middle if not set). See CameraRig.tsx.
+   */
+  still?: number;
 };
 
 export const CHAPTERS: readonly Chapter[] = [
@@ -111,11 +129,20 @@ export const CHAPTERS: readonly Chapter[] = [
     chapter is the approach, with the whole ring in view (26 down to 14
     units away); then the camera flies through it.
   */
-  { id: "ring", section: "productions", z: [-100, -128], tint: "card" },
+  { id: "ring", section: "productions", z: [-100, -128], tint: "card", still: 0.25 }, // the whole ring in view
   // The liquid video showcase (-128 to -132) was removed: no footage to show yet. It's in git history if needed.
   { id: "collaborations", section: "productions", z: [-128, -140], tint: "gold" },
-  { id: "contact", section: "contact", z: [-140, -149], tint: "warm" },
+  // The 4 "how we'd work together" questions, just before the contact form.
+  { id: "faqHow", section: "contact", z: [-140, -142], tint: "warm" },
+  { id: "contact", section: "contact", z: [-142, -149], tint: "warm", entry: true },
+  // All 7 questions, after Contact (/faq). The camera barely moves.
+  { id: "faq", section: "faq", z: [-149, -151], tint: "warm" },
 ];
+
+/** The chapter a section's button and address go to: its "entry" chapter, or else its first. */
+export function entryChapter(id: SectionId): Chapter | undefined {
+  return CHAPTERS.find((c) => c.section === id && c.entry) ?? CHAPTERS.find((c) => c.section === id);
+}
 
 /* ---------- small helpers used by the route and the address bar ---------- */
 

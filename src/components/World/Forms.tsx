@@ -7,13 +7,14 @@ import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Mesh } from "three";
 import Glass from "./Glass";
+import { motionTime } from "@/lib/motion";
 
 export default function Forms() {
   const knot = useRef<Mesh>(null);
   const gem = useRef<Mesh>(null);
 
   useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
+    const t = motionTime(clock.elapsedTime); // slowed with "Reduce Motion"
     knot.current?.rotation.set(t * 0.15, t * 0.2, 0);
     gem.current?.rotation.set(t * 0.3, t * 0.2, 0);
   });

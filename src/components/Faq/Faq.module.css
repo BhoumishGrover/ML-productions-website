@@ -1,0 +1,346 @@
+/*
+  Questions that open smoothly (Faq.tsx). Large, plain text for easy reading.
+  --open-ease: a soft ease-out, so opening starts quickly and settles gently.
+*/
+.list {
+  --open-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  gap: 10px;
+}
+
+.item {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgb(237 230 214 / 0.04);
+  overflow: hidden;
+  transition:
+    background 0.5s var(--open-ease),
+    border-color 0.5s var(--open-ease),
+    box-shadow 0.5s var(--open-ease);
+}
+.item.open {
+  background: rgb(237 230 214 / 0.08);
+  border-color: rgb(201 169 90 / 0.5);
+}
+
+/* The whole question row is the button. */
+.question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  min-height: 60px;
+  text-align: left;
+  color: var(--cream);
+  cursor: pointer;
+}
+.question:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: -3px;
+  border-radius: 18px;
+}
+.text {
+  flex: 1;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* A plus drawn with two lines; the upright one turns flat to make a minus. */
+.icon {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgb(201 169 90 / 0.45);
+  transition:
+    background 0.5s var(--open-ease),
+    border-color 0.5s var(--open-ease);
+}
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -6px;
+  border-radius: 2px;
+  background: var(--gold-hi);
+  transition: transform 0.55s var(--open-ease);
+}
+.icon::after {
+  transform: rotate(90deg);
+}
+.open .icon {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.open .icon::before,
+.open .icon::after {
+  background: var(--gold-ink);
+}
+.open .icon::after {
+  transform: rotate(0deg);
+}
+
+/* The answer: a grid row that grows from 0 to its full height. */
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--open-ease);
+}
+.open .answer {
+  grid-template-rows: 1fr;
+}
+.answer > div {
+  overflow: hidden;
+}
+.answer p {
+  padding: 0 18px 20px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--soft);
+  opacity: 0;
+  translate: 0 -8px;
+  transition:
+    opacity 0.35s ease,
+    translate 0.5s var(--open-ease);
+}
+.open .answer p {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.12s; /* the space opens first, then the words settle in */
+}
+
+/* ---------- "takes": film-slate cards for the FAQ chapters ---------- */
+.takes {
+  gap: 14px;
+}
+.takes .item {
+  border-radius: 22px;
+  background: rgb(10 11 15 / 0.55);
+  backdrop-filter: blur(14px);
+}
+.takes .item.open {
+  background: rgb(22 20 16 / 0.72);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.45), 0 0 50px rgb(201 169 90 / 0.08);
+}
+.takes .question {
+  gap: 20px;
+  padding: 20px 22px;
+  min-height: 84px;
+}
+.takes .text {
+  font-size: clamp(1.08rem, 1.35vw, 1.25rem);
+}
+
+/* "Take 01": a small label over a big hollow gold number that fills in when open. */
+.take {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  width: 64px;
+}
+.take small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.take b {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--gold-hi);
+  transition: color 0.5s var(--open-ease);
+}
+.open .take b {
+  color: var(--gold-hi);
+}
+
+/* The clapper line: gold and dark stripes that draw across the top when a card opens. */
+.clapper {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: repeating-linear-gradient(135deg, var(--gold-hi) 0 14px, #17191f 14px 28px);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--open-ease);
+}
+.open .clapper {
+  transform: scaleX(1);
+}
+.takes .answer p {
+  padding: 0 22px 24px 106px; /* lines up under the question, past the number */
+  font-size: 1.06rem;
+}
+
+@media (max-width: 560px) {
+  .takes .question {
+    gap: 14px;
+    padding: 16px;
+  }
+  .take {
+    width: 46px;
+  }
+  .take b {
+    font-size: 1.8rem;
+  }
+  .takes .answer p {
+    padding: 0 18px 20px;
+  }
+}
+
+/* ---------- "script": scenes on a screenplay page (the paper is FaqChapter's) ---------- */
+.script {
+  --ink: #1e1a13;
+  --ink-soft: #5c5446;
+  --typewriter: "Courier Prime", "Courier New", ui-monospace, monospace;
+  gap: 0;
+}
+.script .item {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+  border-top: 1px dashed rgb(30 26 19 / 0.18);
+}
+.script .item:first-child {
+  border-top: 0;
+}
+.script .item.open {
+  background: none;
+}
+.script .question {
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 6px;
+  color: var(--ink);
+}
+.script .question:focus-visible {
+  outline-color: #9a7a2c;
+}
+
+/* Scene numbers in both margins, as on a shooting script. */
+.scene {
+  flex: none;
+  width: 26px;
+  padding-top: 2px;
+  font-family: var(--typewriter);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.sceneRight {
+  text-align: right;
+}
+
+.script .text {
+  display: grid;
+  gap: 6px;
+  font-size: clamp(1.08rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.slug {
+  font-family: var(--typewriter);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* The highlighter: a yellow stroke that swipes across the question when it opens. */
+.script mark {
+  justify-self: start;
+  padding: 0 3px;
+  margin: 0 -3px;
+  color: inherit;
+  background: linear-gradient(transparent 12%, rgb(255 214 74 / 0.75) 12% 88%, transparent 88%) no-repeat 0 0 / 0% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.7s var(--open-ease);
+}
+.script .open mark {
+  background-size: 100% 100%;
+}
+
+/* The open/close sign, in ink. */
+.script .icon {
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-color: rgb(30 26 19 / 0.35);
+}
+.script .icon::before,
+.script .icon::after {
+  background: var(--ink);
+}
+.script .open .icon {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.script .open .icon::before,
+.script .open .icon::after {
+  background: #f4eddc;
+}
+
+/* MICHELLE's dialogue: centred character name, a narrower centred column. */
+.dialogue {
+  padding: 0 40px 26px;
+  text-align: center;
+}
+.cue {
+  display: block;
+  font-family: var(--typewriter);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.script .answer p {
+  max-width: 34em;
+  margin: 8px auto 0;
+  padding: 0;
+  text-align: left;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+/* A blinking typewriter cursor at the end of the line. */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  background: var(--ink);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .scene {
+    width: 18px;
+    font-size: 0.9rem;
+  }
+  .sceneRight {
+    display: none;
+  }
+  .dialogue {
+    padding: 0 6px 22px 32px;
+  }
+}

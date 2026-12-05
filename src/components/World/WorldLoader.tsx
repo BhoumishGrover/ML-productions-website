@@ -12,10 +12,16 @@
   which is why this small wrapper exists. layout.tsx (a Server Component)
   renders <WorldLoader /> instead of <World /> directly.
 */
+import { useEffect } from "react";
 import dynamic from "next/dynamic";
+import { measureTopFps } from "@/lib/quality";
 
 const World = dynamic(() => import("./World"), { ssr: false });
 
 export default function WorldLoader() {
+  // Measure the screen's top speed now, before the 3D starts (lib/quality.ts).
+  useEffect(() => {
+    measureTopFps();
+  }, []);
   return <World />;
 }

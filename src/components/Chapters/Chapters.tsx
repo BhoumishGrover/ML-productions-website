@@ -20,6 +20,7 @@ import Coverflow from "./Coverflow";
 import RingIntro from "./RingIntro";
 import Collaborations from "./Collaborations";
 import Contact from "./Contact";
+import FaqChapter from "./FaqChapter";
 import { SITE } from "@/content/site";
 import styles from "./Chapters.module.css";
 
@@ -36,7 +37,9 @@ export default function Chapters({ startsOnHome }: { startsOnHome: boolean }) {
         <Coverflow />
         <RingIntro />
         <Collaborations />
+        <FaqChapter which="how" />
         <Contact />
+        <FaqChapter which="all" />
         <footer className={styles.footer}>
           {SITE.footer} · <Link href="/privacy">Privacy</Link> · <CookieSettingsLink />
         </footer>

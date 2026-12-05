@@ -11,7 +11,7 @@
 import { useCallback } from "react";
 import type { MouseEvent } from "react";
 import { useLenis } from "lenis/react";
-import { CHAPTERS, type SectionId } from "@/content/sections";
+import { entryChapter, type SectionId } from "@/content/sections";
 import { chapterTop } from "./flight";
 
 export function useScrollToSection() {
@@ -19,7 +19,7 @@ export function useScrollToSection() {
 
   return useCallback(
     (id: SectionId) => (e: MouseEvent<HTMLAnchorElement>) => {
-      const first = CHAPTERS.find((c) => c.section === id);
+      const first = entryChapter(id);
       const top = id === "home" ? 0 : first && chapterTop(first.id);
       if (!lenis || top === undefined) return; // fall back to a normal link
       e.preventDefault();

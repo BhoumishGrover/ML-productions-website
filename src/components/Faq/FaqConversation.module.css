@@ -1,0 +1,316 @@
+/*
+  "In conversation with Michelle" (FaqConversation.tsx).
+  Wide screens: cue cards left, conversation right (stays in view).
+  Phones: conversation on top, cue cards below.
+*/
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(280px, 440px) minmax(0, 640px);
+  grid-template-areas:
+    "intro window"
+    "cues window";
+  grid-template-rows: auto 1fr;
+  justify-content: center;
+  align-items: start;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+/* ---------- the conversation window ---------- */
+.window {
+  grid-area: window;
+  position: sticky;
+  top: 110px;
+  height: min(620px, calc(100dvh - 240px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: rgb(10 11 15 / 0.62);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 30px 80px rgb(0 0 0 / 0.45);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgb(237 230 214 / 0.03);
+}
+.header b {
+  display: block;
+  font-size: 1.08rem;
+  color: var(--cream);
+}
+.header small {
+  font-size: 0.88rem;
+  color: var(--soft);
+}
+
+.avatar,
+.mini {
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.avatar {
+  width: 48px;
+  height: 48px;
+}
+.mini {
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 0 0 1.5px rgb(201 169 90 / 0.7);
+}
+.avatar img,
+.mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%; /* her face, not the middle of the portrait */
+}
+
+/* The messages: scrolls inside the window. */
+.log {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 20px 26px;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(201 169 90 / 0.4) transparent;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.you {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 84%;
+  padding: 12px 16px 14px;
+  border-radius: 20px;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--cream);
+}
+.bubble small {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.you .bubble {
+  background: rgb(201 169 90 / 0.16);
+  border: 1px solid rgb(201 169 90 / 0.45);
+  border-bottom-right-radius: 6px;
+  font-weight: 600;
+}
+.you .bubble small {
+  color: var(--gold-hi);
+}
+.her .bubble {
+  background: rgb(237 230 214 / 0.07);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 6px;
+}
+.her .bubble small {
+  color: var(--soft);
+}
+
+/* A new message slides up into place. */
+.enter {
+  animation: rise 0.55s var(--ease) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* Her answer, word by word. */
+.words span {
+  animation: word 0.5s ease both;
+}
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+/* Three typing dots. */
+.typing {
+  display: flex;
+  gap: 6px;
+  padding: 16px 18px;
+}
+.typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-hi);
+  animation: dot 1s ease-in-out infinite;
+}
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    translate: 0 0;
+  }
+  40% {
+    opacity: 1;
+    translate: 0 -5px;
+  }
+}
+
+/* An answer you asked for again glows briefly. */
+.flash .bubble {
+  animation: flash 1.6s ease;
+}
+@keyframes flash {
+  20%,
+  60% {
+    border-color: var(--gold-hi);
+    box-shadow: 0 0 0 3px rgb(201 169 90 / 0.25);
+  }
+}
+
+.intro {
+  grid-area: intro;
+}
+
+/* ---------- the cue cards ---------- */
+.cues {
+  grid-area: cues;
+}
+.cueHint {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: var(--soft);
+}
+.cueList {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.cue {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgb(10 11 15 / 0.5);
+  backdrop-filter: blur(12px);
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--cream);
+  cursor: pointer;
+  transition:
+    border-color 0.35s var(--ease),
+    background 0.35s var(--ease),
+    translate 0.35s var(--ease),
+    opacity 0.35s var(--ease);
+}
+@media (hover: hover) {
+  .cue:hover {
+    border-color: rgb(201 169 90 / 0.6);
+    translate: 6px 0;
+  }
+}
+.cue:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 2px;
+}
+.cue[aria-disabled="true"] {
+  cursor: progress;
+}
+
+/* The number, in a gold ring; a tick once asked. */
+.num {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-hi);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--gold-hi);
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+.asked {
+  opacity: 0.62;
+}
+.asked .num {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+
+/* "Ask Michelle directly": the gold one, last. */
+.direct {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.direct .num {
+  border-color: var(--gold-ink);
+  color: var(--gold-ink);
+}
+@media (hover: hover) {
+  .direct:hover {
+    background: var(--gold-hi);
+    border-color: var(--gold-hi);
+  }
+}
+
+/* ---------- phones and narrow screens: conversation on top ---------- */
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "window"
+      "cues";
+    grid-template-rows: auto;
+    gap: 22px;
+  }
+  .window {
+    position: static;
+    height: min(66dvh, 560px);
+  }
+  .bubble {
+    max-width: 90%;
+    font-size: 1rem;
+  }
+}

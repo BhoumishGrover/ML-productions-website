@@ -191,3 +191,49 @@
     font-size: 0.9rem;
   }
 }
+
+/*
+  Upright phones: everything (label, heading, cards, arrows, dots, title,
+  note) fits on one screen above the dock, with the cards as big as that
+  allows. --cw is the card width: up to 64% of the screen's width, or
+  less if the screen is short (470px is what the rest needs: top bar,
+  heading, arrows, dots, title, note and the dock).
+*/
+@media (orientation: portrait) and (max-width: 699px) {
+  .cover {
+    --cw: clamp(160px, min(64vw, (100dvh - 470px) / 1.5), 320px);
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: 84px 0 100px;
+  }
+  .head h2 {
+    font-size: 1.6rem;
+    margin-top: 6px;
+  }
+  .cf {
+    height: calc(var(--cw) * 1.5 + 20px);
+    margin-top: auto; /* the spare space goes evenly above the cards and below the arrows */
+  }
+  .card {
+    --w: var(--cw);
+  }
+  .arrows {
+    margin-top: 10px;
+  }
+  .arrows button {
+    width: 48px;
+    height: 48px;
+  }
+  .dots {
+    margin-top: auto;
+    padding-top: 14px;
+  }
+  .caption {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+  .note {
+    font-size: 0.78rem;
+  }
+}

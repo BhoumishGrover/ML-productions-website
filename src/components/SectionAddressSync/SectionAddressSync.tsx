@@ -23,8 +23,8 @@
 import { useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
 import {
-  CHAPTERS,
   SECTIONS,
+  entryChapter,
   sectionById,
   pathOf,
   fullTitle,
@@ -92,7 +92,7 @@ export default function SectionAddressSync({ start }: { start: SectionId }) {
     // The address already says where to be, so we handle it ourselves.
     window.history.scrollRestoration = "manual";
 
-    const firstChapter = CHAPTERS.find((c) => c.section === start);
+    const firstChapter = entryChapter(start);
     if (!firstChapter) return;
     // Back from Privacy (or the 404 page)? Then return to the exact spot.
     const spot = takeReturnSpot();

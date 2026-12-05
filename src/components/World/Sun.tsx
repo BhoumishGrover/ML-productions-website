@@ -7,7 +7,7 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Mesh } from "three";
-import { isNarrow } from "@/lib/motion";
+import { isNarrow, motionTime } from "@/lib/motion";
 import Glass from "./Glass";
 
 export default function Sun() {
@@ -15,7 +15,7 @@ export default function Sun() {
   const halo = useRef<Mesh>(null);
 
   useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
+    const t = motionTime(clock.elapsedTime); // slowed with "Reduce Motion"
     const narrow = isNarrow();
     // Desktop: pushed into the top-right corner (prototype had 9, 3.8, which sat behind the headline).
     sun.current?.position.set(narrow ? 3.2 : 12, narrow ? 6.8 : 5.4, -164); // 52 deeper than the prototype, see content/sections.ts

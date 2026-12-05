@@ -3,14 +3,16 @@
   Split: "CREATIVE VISION / PRODUCTION DELIVERED". Comes after the career
   posters (so it never covers them) and before the carousel.
 
-  The chapter is 210% of the screen tall, and its content is "sticky" (it
-  stays pinned while you scroll through). As you scroll, the four words
+  The chapter is 210% of the screen tall (150% on upright screens such as
+  phones, where the small words felt like dead scrolling), and its content
+  is "sticky" (it stays pinned while you scroll through). As you scroll, the four words
   slide in from opposite edges and meet in the middle. "scrub" ties the
   movement directly to the scroll position, so scrolling back reverses it.
 */
 import { useRef } from "react";
 import { SITE } from "@/content/site";
 import { useGSAP, gsap } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 import ui from "@/styles/ui.module.css";
 import styles from "./Split.module.css";
 
@@ -34,7 +36,12 @@ export default function Split() {
       // prototype used ±120/160, fully off screen, which left the screen
       // empty for a moment after the posters; these start partly visible.)
       const from = [-70, 70, -90, 90];
-      words.forEach((w, i) => gsap.fromTo(w, { xPercent: from[i] }, { xPercent: 0, ease: "none", scrollTrigger: st }));
+      if (prefersReducedMotion()) {
+        // "Reduce Motion": the words are already in place and simply fade in.
+        gsap.fromTo(words, { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: st });
+      } else {
+        words.forEach((w, i) => gsap.fromTo(w, { xPercent: from[i] }, { xPercent: 0, ease: "none", scrollTrigger: st }));
+      }
       gsap.from(`.${styles.cred}`, {
         opacity: 0, y: 30, ease: "none",
         scrollTrigger: { trigger: el, start: () => `top+=${pinned() * 0.45} top`, end: () => `top+=${pinned() * 0.65} top`, scrub: true },

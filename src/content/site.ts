@@ -29,7 +29,7 @@ export const SITE = {
     headline: "Global Expertise. Creative Vision.",
     headlineGold: "Production Delivered.",
     body: "Boutique production consulting for studios, independent filmmakers, and production companies worldwide.",
-    primary: "Explore Our Expertise",
+    primary: "Frequently Asked Questions",
     secondary: "Contact ML Productions",
     /** Small labels scattered over the torch-lit topography. */
     scanLabels: [
@@ -85,6 +85,29 @@ export const SITE = {
     row2: ["Production", "Delivered"],
     credit:
       "More than 25 years of studio-level production experience with an extensive international network across film, animation, and visual effects.",
+  },
+
+  /* The FAQ blocks (questions themselves are in content/faq.ts). */
+  faq: {
+    about: "Quick answers",
+    howEyebrow: "Working together",
+    howHeading: "Before you get in touch",
+    howNote: "Four quick answers about how a collaboration with Michelle works. The contact form is right below.",
+    howLink: "Go to the form",
+    /* The screenplay page ("Before you get in touch"): decoration only, one scene heading per question. */
+    scriptSlugs: ["INT. BOARDROOM – DAY", "INT. PRODUCTION OFFICE – DAY", "EXT. STUDIO LOT – DAY", "INT. FIRST MEETING – DAY"],
+    scriptTitle: "WORKING TOGETHER",
+    scriptSpeaker: "MICHELLE",
+    scriptCut: "CUT TO: THE CONTACT FORM",
+    /* The /faq chapter, as a conversation (components/Faq/FaqConversation.tsx). */
+    fullEyebrow: "Frequently asked questions",
+    fullHeading: "In conversation with Michelle",
+    fullNote: "Tap a question, and Michelle answers in her own words.",
+    cueHint: "Choose a question:",
+    askDirect: "Ask Michelle directly",
+    you: "You",
+    michelle: "Michelle",
+    conversationLabel: "Conversation with Michelle",
   },
 
   career: {
@@ -210,6 +233,7 @@ export const SITE = {
       topic: "Please enter a subject for your message.",
       message: "Please write a short message.",
       summary: "Please check the fields marked in red.",
+      tooMany: "You've sent several messages in a short time. Please wait a few minutes and try again.",
     },
   },
 

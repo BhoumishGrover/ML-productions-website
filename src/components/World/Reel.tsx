@@ -12,7 +12,7 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group, Mesh } from "three";
-import { isNarrow } from "@/lib/motion";
+import { isNarrow, motionTime } from "@/lib/motion";
 import Glass from "./Glass";
 
 const HOLES = Array.from({ length: 6 }, (_, i) => (i / 6) * Math.PI * 2);
@@ -33,7 +33,7 @@ export default function Reel() {
   const pebbles = useRef<(Mesh | null)[]>([]);
 
   useFrame(({ clock, size }) => {
-    const t = clock.elapsedTime;
+    const t = motionTime(clock.elapsedTime); // slowed with "Reduce Motion"
     const g = reel.current;
     if (!g) return;
     const narrow = isNarrow();

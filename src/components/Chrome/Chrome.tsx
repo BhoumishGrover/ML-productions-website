@@ -12,7 +12,7 @@
 */
 import Image from "next/image";
 import Link from "next/link";
-import { House, FilmSlate, UserCircle, FilmStrip, EnvelopeSimple } from "@phosphor-icons/react";
+import { House, FilmSlate, UserCircle, FilmStrip, EnvelopeSimple, ChatsCircle } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import { SECTIONS, pathOf, type SectionId } from "@/content/sections";
 import { useActiveSection } from "@/lib/activeSection";
@@ -33,6 +33,7 @@ const DOCK: Record<SectionId, { icon: Icon; label: string }> = {
   about: { icon: UserCircle, label: "About" },
   productions: { icon: FilmStrip, label: "Productions" },
   contact: { icon: EnvelopeSimple, label: "Contact" },
+  faq: { icon: ChatsCircle, label: "FAQ" },
 };
 
 export default function Chrome({ startsOnHome }: { startsOnHome: boolean }) {

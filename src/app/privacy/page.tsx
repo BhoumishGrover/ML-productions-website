@@ -62,7 +62,9 @@ export default function PrivacyPage() {
         <li>
           <strong>Technical data</strong>: like any website, our hosting provider processes your IP address and basic
           browser information to deliver pages and keep the site secure. Our spam protection (Cloudflare Turnstile)
-          checks that form submissions come from a person, not a bot.
+          checks that form submissions come from a person, not a bot. To stop the contact form being flooded, we
+          count how many messages come from each visitor: we store a scrambled code made from your IP address (never
+          the address itself), which can&rsquo;t be turned back into it and changes every day.
         </li>
       </ul>
       <p>We don&rsquo;t sell your personal information, and we don&rsquo;t share it for targeted advertising.</p>
@@ -78,11 +80,12 @@ export default function PrivacyPage() {
       <p>We use a small number of trusted service providers, each only for the purpose described:</p>
       <ul>
         <li>
-          Website hosting: <Todo>hosting provider, e.g. Vercel Inc. (USA)</Todo>
+          Website hosting: Netlify, Inc. (USA)
         </li>
         <li>Email for our business inbox: Google Workspace (Google LLC)</li>
         <li>Delivering contact-form messages to our inbox: Resend</li>
         <li>Spam protection: Cloudflare, Inc. (Turnstile)</li>
+        <li>Limiting how many messages one visitor can send: Upstash, Inc. (stores only the scrambled code above)</li>
         <li>
           Booking: Calendly, LLC (USA)
         </li>
@@ -128,6 +131,7 @@ export default function PrivacyPage() {
         <li>
           Analytics data: <Todo>e.g. 14 months</Todo>, then automatically deleted by Google Analytics.
         </li>
+        <li>Message counts for the contact form&rsquo;s limit: deleted automatically after 24 hours.</li>
       </ul>
 
       <h2>Your rights</h2>

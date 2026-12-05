@@ -18,7 +18,7 @@ import { useEffect, type ReactNode } from "react";
 import { ReactLenis, useLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { motion, trackPointer } from "@/lib/motion";
+import { motion, prefersReducedMotion, trackPointer } from "@/lib/motion";
 
 trackPointer(); // start following the pointer as soon as this file loads in the browser
 
@@ -27,7 +27,8 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     // root: Lenis controls the main page scroll (not a scrolling box inside it).
     // autoRaf: false: Lenis doesn't run its own frame loop, because GSAP's
     // ticker drives it (see GsapSync below).
-    <ReactLenis root options={{ autoRaf: false }}>
+    // With "Reduce Motion" on, the mouse wheel scrolls normally, without the gliding.
+    <ReactLenis root options={{ autoRaf: false, smoothWheel: !prefersReducedMotion() }}>
       <GsapSync />
       {children}
     </ReactLenis>

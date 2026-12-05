@@ -19,7 +19,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group, PointLight, CanvasTexture } from "three";
 import { gsap } from "@/lib/gsap";
-import { motion, isNarrow } from "@/lib/motion";
+import { motion, isNarrow, motionTime } from "@/lib/motion";
 import { timecode } from "@/lib/timecode";
 import { makeCanvas, canvasTexture, fontFamily, fontsForCanvas } from "./art";
 
@@ -144,7 +144,7 @@ export default function Slate() {
   };
 
   useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
+    const t = motionTime(clock.elapsedTime); // slowed with "Reduce Motion"
     const s = slate.current;
     if (!s) return;
     const narrow = isNarrow();

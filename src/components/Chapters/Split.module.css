@@ -45,6 +45,19 @@
   -webkit-text-stroke: 1.5px var(--gold-hi);
 }
 
+/*
+  Phones and upright tablets: the words are small (they're sized to the
+  screen's width), so they only travel a short way. A long pinned stretch
+  felt like scrolling with nothing happening, so it's much shorter here:
+  pinned for half a screen instead of 1.1 screens. The slide-in, the
+  credit and the short hold all scale with it (Split.tsx).
+*/
+@media (orientation: portrait) {
+  .split {
+    height: 150dvh;
+  }
+}
+
 /* The credit line sits on a small glass panel so it reads over anything behind it. */
 .cred {
   max-width: 600px;

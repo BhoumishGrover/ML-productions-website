@@ -13,6 +13,8 @@ import Image from "next/image";
 import { useRef } from "react";
 import { SITE } from "@/content/site";
 import { useGSAP, gsap } from "@/lib/gsap";
+import Faq from "@/components/Faq/Faq";
+import { FAQ } from "@/content/faq";
 import ui from "@/styles/ui.module.css";
 import styles from "./About.module.css";
 
@@ -80,6 +82,9 @@ export default function About() {
             </div>
           ))}
         </div>
+        {/* The 3 questions about Michelle herself (content/faq.ts). */}
+        <p className={`${ui.mono} ${styles.faqLabel}`}>{SITE.faq.about}</p>
+        <Faq items={FAQ.filter((f) => f.group === "who")} />
       </div>
     </section>
   );

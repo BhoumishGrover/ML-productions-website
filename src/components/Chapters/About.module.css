@@ -118,6 +118,11 @@
   color: var(--soft);
 }
 
+/* "Quick answers" above the 3 questions about Michelle. */
+.faqLabel {
+  margin: 26px 0 12px;
+}
+
 @keyframes swing {
   0%,
   100% {

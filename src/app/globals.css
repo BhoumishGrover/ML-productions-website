@@ -143,3 +143,18 @@ canvas {
     transition: none !important;
   }
 }
+
+/*
+  "Reduce Motion" (leftovers A5, option B): CSS animations play once,
+  instantly, at their usual time, so looping movement (the swinging
+  portrait, bobbing number tiles, the beam's flicker, the torch's drift)
+  stops. Transitions (hover colours, fades) are left alone.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

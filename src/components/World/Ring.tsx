@@ -18,6 +18,7 @@ import { useFrame } from "@react-three/fiber";
 import { DoubleSide, Quaternion, type Group, type Mesh, type MeshBasicMaterial, type Texture } from "three";
 import { CAREER, ML_PRODUCTIONS, texturePath } from "@/content/projects";
 import { motion, prefersReducedMotion } from "@/lib/motion";
+import { getQuality } from "@/lib/quality";
 import { gsap } from "@/lib/gsap";
 import { roundedPlane } from "./art";
 import { loadTexture } from "./textures";
@@ -84,12 +85,21 @@ export default function Ring() {
 
     // Billboard: undo the ring's own rotation, then copy the camera's.
     inverse.copy(g.quaternion).invert();
-    cards.current.forEach((m) => m?.quaternion.copy(camera.quaternion).premultiply(inverse));
+    // Quality level 4 (lib/quality.ts): every other frame shrinks away, 34 → 17.
+    const thin = getQuality() >= 4;
+    cards.current.forEach((m, i) => {
+      if (!m) return;
+      m.quaternion.copy(camera.quaternion).premultiply(inverse);
+      if (thin && i % 2 && m.visible) {
+        m.scale.multiplyScalar(0.9);
+        if (m.scale.x < 0.02) m.visible = false;
+      }
+    });
 
     // Swap a random frame's picture every 0.45s while the camera is within 30 units.
     if (t - lastSwap.current > 0.45 && Math.abs(motion.camZ - RING_Z) < 30) {
       lastSwap.current = t;
-      const i = (Math.random() * COUNT) | 0;
+      const i = thin ? ((Math.random() * COUNT) / 2 | 0) * 2 : (Math.random() * COUNT) | 0; // even frames only when thinned
       const m = cards.current[i];
       if (!m) return;
       const mat = m.material as MeshBasicMaterial;

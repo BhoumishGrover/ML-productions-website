@@ -10,9 +10,27 @@
   - Off when "Reduce Motion" is on.
 
   It's 2D canvas, not WebGL: it's cheap, and specks are just soft circles.
+  Each speck is a copy of one glow picture drawn once at the start (making
+  a fresh gradient for every speck, every frame, was the costly part).
+  At quality level 4 (lib/quality.ts) only 30 of the 70 specks are drawn.
 */
 import { useEffect, useRef } from "react";
 import { motion, prefersReducedMotion } from "@/lib/motion";
+import { getQuality } from "@/lib/quality";
+
+/** One soft gold glow (64×64), drawn once and reused for every speck. */
+function glowSprite() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const x = c.getContext("2d")!;
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "rgba(255,226,160,1)");
+  g.addColorStop(0.3, "rgba(227,199,126,0.35)");
+  g.addColorStop(1, "rgba(227,199,126,0)");
+  x.fillStyle = g;
+  x.fillRect(0, 0, 64, 64);
+  return c;
+}
 import styles from "./Dust.module.css";
 
 export default function Dust() {
@@ -44,10 +62,13 @@ export default function Dust() {
       ph: Math.random() * 6.28,
     }));
 
+    const sprite = glowSprite();
     let raf = 0;
     const tick = (t: number) => {
       x.clearRect(0, 0, w, h);
-      for (const p of specks) {
+      const count = getQuality() >= 4 ? 30 : specks.length;
+      for (let i = 0; i < count; i++) {
+        const p = specks[i];
         const X = p.x * w;
         const Y = p.y * h;
         // Push away from the pointer.
@@ -76,15 +97,10 @@ export default function Dust() {
         // Draw a soft twinkling glow.
         const a = 0.3 + 0.3 * Math.sin(t / 900 + p.ph);
         const rad = p.r * dpr * 5;
-        const g = x.createRadialGradient(X, Y, 0, X, Y, rad);
-        g.addColorStop(0, `rgba(255,226,160,${a})`);
-        g.addColorStop(0.3, `rgba(227,199,126,${a * 0.35})`);
-        g.addColorStop(1, "rgba(227,199,126,0)");
-        x.fillStyle = g;
-        x.beginPath();
-        x.arc(X, Y, rad, 0, 6.28);
-        x.fill();
+        x.globalAlpha = a;
+        x.drawImage(sprite, X - rad, Y - rad, rad * 2, rad * 2);
       }
+      x.globalAlpha = 1;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);

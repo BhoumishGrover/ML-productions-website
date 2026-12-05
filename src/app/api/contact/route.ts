@@ -9,10 +9,13 @@
      the browser, so the server checks again.
   2. Honeypot: a hidden "website" field people never see. Bots fill in
      every field, so if it has a value we pretend it worked and drop it.
-  3. Turnstile: asks Cloudflare whether the browser passed its invisible
+  3. Rate limit: at most 3 messages in 10 minutes and 10 a day from one
+     visitor (lib/rateLimit.ts). If the counter is down, it lets the
+     message through.
+  4. Turnstile: asks Cloudflare whether the browser passed its invisible
      "are you a person?" check.
      "Something else" comes with the visitor's own subject ("topic").
-  4. Sends the message to Michelle's inbox through Resend. "Reply-To" is
+  5. Sends the message to Michelle's inbox through Resend. "Reply-To" is
      the visitor's address, so she can just press Reply.
 
   Secret settings (environment variables, kept on the host, never in code;
@@ -21,6 +24,8 @@
   - RESEND_API_KEY: Resend's API key
   - CONTACT_TO: where messages go (her inbox)
   - CONTACT_FROM: the sender, e.g. "ML Productions website <website@her-domain>"
+  - UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN: the rate limit's counter (optional:
+    without them there's no limit, which is fine locally)
 
   While building locally (npm run dev) a missing setting is allowed: the
   message is printed in the terminal instead of emailed. On the live site a
@@ -30,6 +35,7 @@
 */
 import { SITE } from "@/content/site";
 import { LIMITS, checkFields, type FieldErrors } from "@/lib/contactRules";
+import { underRateLimit } from "@/lib/rateLimit";
 
 const DEV = process.env.NODE_ENV !== "production";
 
@@ -117,13 +123,22 @@ export async function POST(request: Request) {
   const choice = SITE.form.subjects.find((s) => s.label === f.subject)!;
   if (choice.tag !== "Other") f.topic = ""; // only "Something else" has a typed subject
 
+  // The visitor's address: Netlify's header first, then the general ones.
+  const ip =
+    request.headers.get("x-nf-client-connection-ip") ??
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+    null;
+
+  // 3. Rate limit (fails open: a counter problem never blocks a real message).
+  if (!(await underRateLimit(ip))) return fail(429, SITE.form.errors.tooMany);
+
   try {
-    // 3. Turnstile.
-    const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0] ?? null;
+    // 4. Turnstile.
     if (!(await passedTurnstile(clean(body.token, 4096), ip))) {
       return fail(400, "The spam check didn't pass. Please try again.");
     }
-    // 4. Send.
+    // 5. Send.
     await sendEmail(f, choice.tag);
     return Response.json({ ok: true });
   } catch (err) {

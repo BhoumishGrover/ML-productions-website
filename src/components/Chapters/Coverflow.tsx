@@ -66,11 +66,13 @@ export default function Coverflow() {
   };
 
   useEffect(() => {
-    // Gap between cards: 120px on phones, otherwise about 70% of a card's width
-    // (cards are much bigger on upright tablets, see Coverflow.module.css).
+    // Gap between cards, from the card's width (which the CSS sizes to the
+    // screen): about 60% of a card on phones, so the neighbours just peek in
+    // at the sides, and about 70% elsewhere.
     const fit = () => {
       const card = root.current?.querySelector<HTMLElement>("[role=option]");
-      setStep(window.innerWidth < 860 ? 120 : Math.round((card?.offsetWidth ?? 280) * 0.72));
+      const share = window.innerWidth < 700 ? 0.62 : 0.72;
+      setStep(Math.round((card?.offsetWidth ?? 280) * share));
     };
     fit();
     window.addEventListener("resize", fit);
@@ -175,7 +177,7 @@ export default function Coverflow() {
                 src={f.image}
                 alt=""
                 fill
-                sizes="(orientation: portrait) and (min-width: 700px) 46vw, 280px"
+                sizes="(orientation: portrait) and (min-width: 700px) 46vw, (orientation: portrait) 66vw, 280px"
                 className={styles.poster}
                 // The three cards nearest the front load first; the rest wait until needed.
                 loading={a <= 2 ? "eager" : "lazy"}

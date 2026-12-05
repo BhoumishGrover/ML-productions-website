@@ -21,7 +21,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { DoubleSide, Raycaster, Vector2, type Mesh, type Texture } from "three";
 import { CAREER, labelOf, texturePath } from "@/content/projects";
-import { hasFinePointer } from "@/lib/motion";
+import { hasFinePointer, motionTime } from "@/lib/motion";
 import { roundedPlane } from "./art";
 import { loadTexture } from "./textures";
 
@@ -136,7 +136,7 @@ export default function Posters({ tip }: { tip: RefObject<HTMLDivElement | null>
   }, [camera, tip]);
 
   useFrame(({ clock, size }) => {
-    const t = clock.elapsedTime;
+    const t = motionTime(clock.elapsedTime); // slowed with "Reduce Motion"
     const fit = spread(size.width / size.height);
     // On touch screens, let go of a tapped poster after ~2 seconds.
     if (!hasFinePointer() && performance.now() > touchUntil.current && hovered.current) {

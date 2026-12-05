@@ -130,7 +130,7 @@ export default function Hero({ startsOnHome }: { startsOnHome: boolean }) {
         </h1>
         <p>{copy.body}</p>
         <div className={styles.cta}>
-          <Link className={`${ui.btn} ${ui.btnGold}`} href="/services" onClick={go("services")}>
+          <Link className={`${ui.btn} ${ui.btnGold}`} href="/faq" onClick={go("faq")}>
             {copy.primary}
           </Link>
           <Link className={`${ui.btn} ${ui.btnLine}`} href="/contact" onClick={go("contact")}>

@@ -72,10 +72,23 @@ export function useFinePointer(): boolean {
 
 /** True when the visitor has turned on "Reduce Motion" in their device settings. */
 export function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  if (typeof window === "undefined") return false;
+  // Testing while building locally: ?reducedmotion in the address acts as if the setting were on
+  // for the rest of the tab's visit (CSS-only parts still follow the real setting).
+  if (process.env.NODE_ENV === "development") {
+    if (location.search.includes("reducedmotion")) sessionStorage.setItem("mlp-test-rm", "1");
+    if (sessionStorage.getItem("mlp-test-rm")) return true;
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/**
+ * The clock for the 3D objects' own movement (tumbling, orbiting, bobbing).
+ * With "Reduce Motion" on, it runs at 15% speed, so things drift very
+ * slowly instead of spinning.
+ */
+export function motionTime(t: number): number {
+  return prefersReducedMotion() ? t * 0.15 : t;
 }
 
 /**

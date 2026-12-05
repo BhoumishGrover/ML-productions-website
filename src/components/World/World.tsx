@@ -27,6 +27,7 @@ import Posters from "./Posters";
 import Ring from "./Ring";
 import Sun from "./Sun";
 import Warmup from "./Warmup";
+import QualityMonitor from "./QualityMonitor";
 import ui from "@/styles/ui.module.css";
 import styles from "./World.module.css";
 
@@ -40,13 +41,15 @@ export default function World() {
         <Canvas
           /* Camera settings copied from prototype 07 (fov 48 = a fairly narrow, lens-like view). */
           camera={{ fov: 48, near: 0.1, far: 220, position: [0, 0, 10] }}
-          /* Pixel density capped at 1.6, like the prototype. The performance system will lower it on weak devices. */
+          /* Pixel density capped at 1.6, like the prototype. QualityMonitor lowers it on weak devices. */
           dpr={[1, 1.6]}
           gl={{ antialias: true, powerPreference: "high-performance" }}
           onCreated={({ gl }) => {
             gl.toneMappingExposure = 1.05; // a touch brighter than default, as in the prototype
           }}
         >
+          {/* Watches the frame rate and makes the scene lighter on weak devices (lib/quality.ts). */}
+          <QualityMonitor />
           <Environment />
           <Backdrop />
           <CameraRig />
