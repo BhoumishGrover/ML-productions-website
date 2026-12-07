@@ -90,6 +90,17 @@ export function cameraTargetZ(scrollY: number, viewportHeight: number): number {
   return start + (end - start) * hit.progress;
 }
 
+/**
+ * The reverse of chapterAt: the scroll position that puts this far through
+ * a chapter at the middle of the screen. Measures fresh, because it's used
+ * right after the layout changed (a phone rotated).
+ */
+export function scrollYAt(chapterId: string, progress: number, viewportHeight: number): number | undefined {
+  measure();
+  const zone = zones.find((z) => z.chapter.id === chapterId);
+  return zone && zone.top + zone.height * progress - viewportHeight * 0.5;
+}
+
 /** Page position (px) where a chapter begins, used to jump there on load. */
 export function chapterTop(chapterId: string): number | undefined {
   return getZones().find((z) => z.chapter.id === chapterId)?.top;

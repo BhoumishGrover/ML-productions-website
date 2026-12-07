@@ -8,7 +8,7 @@
 /* The label stays put near the bottom-left while the chapter scrolls by. */
 .panel {
   position: sticky;
-  top: calc(100dvh - 300px);
+  top: calc(100dvh - 356px); /* 56px higher for the gold button */
   max-width: 380px;
 }
 
@@ -19,14 +19,14 @@
 
 @media (max-width: 860px) {
   .panel {
-    top: calc(100dvh - 280px);
+    top: calc(100dvh - 336px);
   }
 }
 
 /* Phones: a smaller card that pins lower, leaving more room for the posters. */
 @media (max-width: 560px) {
   .career .panel {
-    top: calc(100dvh - 238px);
+    top: calc(100dvh - 294px);
     padding: 18px 22px;
   }
   .panel h2 {
@@ -36,5 +36,57 @@
   .career .panel p:not(:first-child) {
     font-size: 0.95rem;
     margin-top: 8px;
+  }
+}
+
+/* "See all titles": the house gold pill (ui.btnGold), a little shorter to fit the label. */
+.allTitles {
+  margin-top: 14px;
+  min-height: 42px;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+/*
+  The list of titles: a card that opens just above the pinned label (so the
+  label never grows into the dock), scrolling inside itself if space is short.
+*/
+.titles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 12px);
+  max-height: min(440px, calc(100dvh - 426px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  padding: 20px 22px;
+  border-radius: 22px;
+  /* Nearly solid, not frosted: a frosted card inside the frosted label has
+     nothing behind it to blur (browsers blur only within the outer one). */
+  border: 1px solid var(--line);
+  background: rgb(10 11 15 / 0.94);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--cream);
+  animation: titlesIn 0.45s var(--ease) both;
+}
+.titles span {
+  color: var(--soft);
+}
+@keyframes titlesIn {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@media (max-width: 560px) {
+  .titles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
 }

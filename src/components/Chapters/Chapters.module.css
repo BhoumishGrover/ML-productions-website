@@ -33,3 +33,18 @@
   color: var(--soft);
   padding: 0 var(--gutter) 110px;
 }
+
+/* Upright phones and tablets (isNarrow in lib/motion.ts): the contact sun sits low and
+   would be behind the footer, so the footer gets a frosted backing to stay readable. */
+@media (max-width: 859px) and (max-aspect-ratio: 6/5) {
+  .footer {
+    width: fit-content;
+    max-width: calc(100% - 2 * var(--gutter));
+    margin: 0 auto 110px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: rgb(10 11 15 / 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}

@@ -152,6 +152,23 @@
 }
 
 /*
+  Short landscape screens (iPad sideways, 1366×768 and 1280×720 laptops):
+  the stage hugs the cards, and the card width also fits the height
+  (~470px for the header, heading, arrows, dots, title, note and dock),
+  so the heading and the note can be on screen together.
+*/
+@media (orientation: landscape) and (max-height: 820px) {
+  .cf {
+    height: calc(var(--w) * 1.5 + 20px);
+    margin-top: 28px;
+  }
+  .cf,
+  .card {
+    --w: clamp(170px, min(19vw, (100dvh - 470px) / 1.5), 280px);
+  }
+}
+
+/*
   Upright tablets (iPad and similar): much bigger cards, centred on the
   screen, with the dots, title and note at the bottom, above the dock.
 */
@@ -166,23 +183,27 @@
     width: 100%;
   }
   /*
-    The gap above the cards centres the front card on the screen:
-    half the screen, minus half a card (its height is 1.5 × its width),
-    minus what sits above (110px padding + ~70px heading + the card's 10px offset).
+    --tw is the card width: up to 46% of the screen's width, or whatever
+    the height leaves after everything else (~500px: padding, heading,
+    arrows, dots, title, note), so the note always ends above the dock.
+    The spare space goes evenly above the cards and above the dots.
   */
+  .cover {
+    --tw: min(46vw, (100dvh - 500px) / 1.5);
+  }
   .cf {
-    height: calc(min(46vw, 42dvh) * 1.5 + 20px);
-    margin-top: max(32px, calc(50dvh - min(46vw, 42dvh) * 0.75 - 190px));
+    height: calc(var(--tw) * 1.5 + 20px);
+    margin-top: auto;
   }
   .card {
-    --w: min(46vw, 42dvh);
+    --w: var(--tw);
   }
   .arrows {
-    margin-top: 28px;
+    margin-top: 20px;
   }
   .dots {
     margin-top: auto;
-    padding-top: 28px;
+    padding-top: 20px;
   }
   .caption {
     font-size: 1.1rem;

@@ -13,6 +13,6 @@
   width: 100%;
   text-align: center;
 }
-.collab .panel h3 {
+.collab .panel h2 {
   font-size: clamp(1rem, 1.6vw, 1.3rem);
 }

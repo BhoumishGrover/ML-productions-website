@@ -43,6 +43,7 @@
 */
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import ui from "@/styles/ui.module.css";
 import styles from "./FlapBoard.module.css";
 
 export type Studio = { name: string; logo: string; light?: boolean };
@@ -380,7 +381,7 @@ export default function FlapBoard({ studios, label }: { studios: readonly Studio
   return (
     <div ref={board} className={styles.board} data-interactive>
       {/* Screen readers get the plain list; the board itself is decoration. */}
-      <ul className={styles.srOnly}>
+      <ul className={ui.srOnly}>
         {studios.map((s) => (
           <li key={s.name}>{s.name}</li>
         ))}

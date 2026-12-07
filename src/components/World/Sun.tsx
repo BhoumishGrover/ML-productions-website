@@ -18,7 +18,8 @@ export default function Sun() {
     const t = motionTime(clock.elapsedTime); // slowed with "Reduce Motion"
     const narrow = isNarrow();
     // Desktop: pushed into the top-right corner (prototype had 9, 3.8, which sat behind the headline).
-    sun.current?.position.set(narrow ? 3.2 : 12, narrow ? 6.8 : 5.4, -164); // 52 deeper than the prototype, see content/sections.ts
+    // Phones: lower, behind the right edge of the form's frosted panel, clear of the headline.
+    sun.current?.position.set(narrow ? 3.2 : 12, narrow ? -2 : 5.4, -164); // 52 deeper than the prototype, see content/sections.ts
     if (halo.current && sun.current) {
       halo.current.position.copy(sun.current.position);
       halo.current.rotation.set(t * 0.2, t * 0.3, 0);

@@ -9,7 +9,8 @@
   - clicking or tapping it
   - the arrow buttons
   - swiping left or right (touch or mouse drag)
-  - the left/right arrow keys when the carousel has keyboard focus
+  - the left/right arrow keys when the front card has keyboard focus
+    (only the front card is a Tab stop; focus moves with it)
 
   The background is the selected poster itself, blown up to fill the
   section and lightly blurred, so the image is still recognisable, as if
@@ -142,12 +143,16 @@ export default function Coverflow() {
         className={styles.cf}
         role="listbox"
         aria-label={copy.heading}
-        tabIndex={0}
         data-interactive
         onPointerDown={(e) => (swipeStart.current = e.clientX)}
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") select(active - 1);
-          if (e.key === "ArrowRight") select(active + 1);
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          const next = (active + (e.key === "ArrowRight" ? 1 : -1) + N) % N;
+          select(next);
+          // Only the front card is a Tab stop, so keyboard focus follows it to the front.
+          requestAnimationFrame(() =>
+            root.current?.querySelectorAll<HTMLElement>("[role=option]")[next]?.focus({ preventScroll: true }),
+          );
         }}
       >
         {LIST.map((f, n) => {

@@ -30,7 +30,7 @@ export default function Collaborations() {
   return (
     <section ref={root} data-chapter="collaborations" className={styles.collab}>
       <div className={`${ui.panel} ${ui.glass} ${styles.panel}`} data-interactive>
-        <h3>{copy.heading}</h3>
+        <h2>{copy.heading}</h2>
         <FlapBoard studios={copy.studios} label={copy.countLabel} />
       </div>
     </section>

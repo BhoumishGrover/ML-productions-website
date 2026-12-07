@@ -2,7 +2,7 @@
 /*
   SectionAddressSync: connects the scroll position and the address bar.
 
-  It draws nothing. It does two jobs:
+  It draws nothing. It does three jobs:
 
   1. ON LOAD: if the visitor opened /about (say), jump straight to the
      About chapter so the page starts there.
@@ -15,6 +15,9 @@
   loading a new page. Next.js 16 supports this officially. "replace"
   (not "push") means scrolling doesn't fill up the Back button's history:
   pressing Back still leaves the site, as people expect.
+
+  3. ON ROTATE / RESIZE: stays in the same chapter (the layout changes,
+     so the same pixel position would be somewhere else).
 
   It also remembers the exact scroll position when the visitor leaves for
   a plain page (Privacy, 404), and jumps back there when they return
@@ -30,7 +33,7 @@ import {
   fullTitle,
   type SectionId,
 } from "@/content/sections";
-import { chapterAt, chapterTop } from "@/lib/flight";
+import { chapterAt, chapterTop, scrollYAt } from "@/lib/flight";
 import { setActiveSection } from "@/lib/activeSection";
 import { saveSpot, takeReturnSpot } from "@/lib/returnSpot";
 
@@ -64,15 +67,21 @@ export default function SectionAddressSync({ start }: { start: SectionId }) {
   const jumped = useRef(false);
   // The latest scroll position, saved as "the spot" when the scroll is left.
   const lastY = useRef(0);
+  // Which chapter is mid-screen and how far through it, kept for a rotate (Job 3).
+  const place = useRef<{ id: string; progress: number } | null>(null);
+  // True while the screen is being rotated or resized: the page height is
+  // changing under the scroll position, so what's mid-screen is meaningless.
+  const resizing = useRef(false);
 
   // Job 2: runs on every Lenis scroll step.
   const lenis = useLenis(() => {
     // Opening Privacy scrolls the page to the top while the scroll is still
     // mounted (Next.js keeps it alive in the background). Ignore that, or it
     // would overwrite the spot and the address.
-    if (!onScrollPage()) return;
+    if (!onScrollPage() || resizing.current) return;
     lastY.current = window.scrollY;
     const hit = chapterAt(window.scrollY, window.innerHeight);
+    if (hit) place.current = { id: hit.chapter.id, progress: hit.progress };
     if (!hit || hit.chapter.section === current.current) return; // same section, nothing to do
 
     current.current = hit.chapter.section;
@@ -113,6 +122,36 @@ export default function SectionAddressSync({ start }: { start: SectionId }) {
     if (!lenis) return;
     const spot = takeReturnSpot();
     if (spot) jumpToSpot(lenis, spot.y);
+  }, [lenis]);
+
+  // Job 3: rotating a phone or tablet (or resizing the window) changes every
+  // chapter's height, so the same scroll position would land in another
+  // chapter. When the width changes, wait for it to settle, then return to
+  // the same chapter, the same distance through it. Height-only changes
+  // (a phone's toolbar sliding in and out while scrolling) are left alone.
+  useEffect(() => {
+    if (!lenis) return;
+    let width = window.innerWidth;
+    let timer: ReturnType<typeof setTimeout>;
+    const onResize = () => {
+      if (window.innerWidth === width || !onScrollPage()) return;
+      width = window.innerWidth;
+      resizing.current = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        resizing.current = false;
+        const p = place.current;
+        const y = p && scrollYAt(p.id, p.progress, window.innerHeight);
+        if (y == null) return;
+        lenis.resize(); // Lenis re-measures the page before jumping
+        lenis.scrollTo(y, { immediate: true, force: true });
+      }, 300);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      clearTimeout(timer);
+    };
   }, [lenis]);
 
   // Leaving the scroll for another page (e.g. Privacy): remember where we were.

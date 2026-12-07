@@ -115,6 +115,8 @@ export const SITE = {
     heading: "Studio & Production Career",
     hintMouse: "Hover a poster for its title.",
     hintTouch: "Tap a poster for its title.",
+    allTitles: "See all titles",
+    hideTitles: "Hide the list",
   },
 
   productions: {

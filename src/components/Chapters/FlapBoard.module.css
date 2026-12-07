@@ -170,15 +170,6 @@
 }
 
 /* For screen readers only. */
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* ---------- smaller screens ---------- */
 @media (max-width: 1000px) {
   .grid {

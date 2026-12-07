@@ -2,6 +2,10 @@
 /*
   Chrome: the parts that stay on screen while everything scrolls.
   - TopBar: the monogram (back to the top) and "Get in touch".
+  - Rotate note: on a phone held sideways, a small note suggests turning
+    it upright (the site is designed for upright phones). It never blocks
+    the site (accessibility rules forbid locking an orientation) and can
+    be closed. CSS decides when it shows.
   - Dock: the glass button bar at the bottom, one button per section.
     The active section's button lights up. Its label only shows for a
     moment: when a new section starts, when a button is tapped, or while
@@ -12,7 +16,7 @@
 */
 import Image from "next/image";
 import Link from "next/link";
-import { House, FilmSlate, UserCircle, FilmStrip, EnvelopeSimple, ChatsCircle } from "@phosphor-icons/react";
+import { House, FilmSlate, UserCircle, FilmStrip, EnvelopeSimple, ChatsCircle, DeviceRotate, X } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import { SECTIONS, pathOf, type SectionId } from "@/content/sections";
 import { useActiveSection } from "@/lib/activeSection";
@@ -38,6 +42,7 @@ const DOCK: Record<SectionId, { icon: Icon; label: string }> = {
 
 export default function Chrome({ startsOnHome }: { startsOnHome: boolean }) {
   const active = useActiveSection();
+  const [rotateClosed, setRotateClosed] = useState(false);
   const go = useScrollToSection();
   const dock = useRef<HTMLElement>(null);
   const [flash, setFlash] = useState<SectionId | null>(null);
@@ -85,6 +90,16 @@ export default function Chrome({ startsOnHome }: { startsOnHome: boolean }) {
           GET IN TOUCH
         </Link>
       </header>
+
+      {!rotateClosed && (
+        <div className={`${styles.rotate} ${ui.glass}`} role="note">
+          <DeviceRotate weight="light" aria-hidden="true" />
+          <span>Turn your phone upright for the best view.</span>
+          <button type="button" onClick={() => setRotateClosed(true)} aria-label="Close this note">
+            <X weight="bold" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       <nav ref={dock} className={`${styles.dock} ${ui.glass}`} aria-label="Primary">
         {SECTIONS.map((s) => {

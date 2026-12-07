@@ -9,13 +9,15 @@
   - Every frame always faces the camera ("billboarding"), however the ring turns.
   - About twice a second, while the camera is near, a random frame swaps
     its picture and pops back in with a springy scale.
+  - Frames fade out as they come very close to the camera (A1, the user's
+    pick): blown up that big, the small 3D copies would look soft.
 
   Frames are portrait (2:3) to fit posters. Images are the posters' small
   3D copies, shared with the floating posters through textures.ts.
 */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import { DoubleSide, Quaternion, type Group, type Mesh, type MeshBasicMaterial, type Texture } from "three";
+import { DoubleSide, MathUtils, Quaternion, Vector3, type Group, type Mesh, type MeshBasicMaterial, type Texture } from "three";
 import { CAREER, ML_PRODUCTIONS, texturePath } from "@/content/projects";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import { getQuality } from "@/lib/quality";
@@ -40,6 +42,13 @@ const RING_Z = -126;
 */
 const RING_Y = 0.4;
 const RADIUS = 6.6;
+/*
+  Close-up fade, in units from the camera. With the 48° lens the biggest
+  frame (about 2.9 units tall) fills half the screen at ~6.5 and all of it
+  at ~3.3, so frames start fading at 6.5 and are gone by 3.5.
+*/
+const FADE_START = 6.5;
+const FADE_GONE = 3.5;
 
 /* Each frame's place on the ring and its size (a little varied). */
 const SLOTS = Array.from({ length: COUNT }, (_, i) => {
@@ -55,6 +64,7 @@ export default function Ring() {
   const cards = useRef<(Mesh | null)[]>([]);
   const lastSwap = useRef(0);
   const inverse = useMemo(() => new Quaternion(), []);
+  const here = useMemo(() => new Vector3(), []);
   const geometry = useMemo(() => roundedPlane(1.3, 1.95, 0.1), []); // portrait 2:3
   const [frames, setFrames] = useState<Texture[] | null>(null);
 
@@ -90,6 +100,9 @@ export default function Ring() {
     cards.current.forEach((m, i) => {
       if (!m) return;
       m.quaternion.copy(camera.quaternion).premultiply(inverse);
+      // Fade out up close (1 = fully visible from FADE_START away, 0 by FADE_GONE).
+      const d = m.getWorldPosition(here).distanceTo(camera.position);
+      (m.material as MeshBasicMaterial).opacity = MathUtils.smoothstep(d, FADE_GONE, FADE_START);
       if (thin && i % 2 && m.visible) {
         m.scale.multiplyScalar(0.9);
         if (m.scale.x < 0.02) m.visible = false;
@@ -125,7 +138,7 @@ export default function Ring() {
           scale={slot.scale}
         >
           {/* Basic material, tone mapping off: shows the poster's own colours, no lighting; still fades with fog. */}
-          <meshBasicMaterial map={frames[i % frames.length]} side={DoubleSide} toneMapped={false} />
+          <meshBasicMaterial map={frames[i % frames.length]} side={DoubleSide} toneMapped={false} transparent />
         </mesh>
       ))}
     </group>
