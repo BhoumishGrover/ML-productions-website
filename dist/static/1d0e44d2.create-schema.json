@@ -1,0 +1,1351 @@
+[
+  {
+    "liveEdit": true,
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Active",
+              "value": "active"
+            },
+            {
+              "title": "Archiving",
+              "value": "archiving"
+            },
+            {
+              "title": "Unarchiving",
+              "value": "unarchiving"
+            },
+            {
+              "title": "Archived",
+              "value": "archived"
+            },
+            {
+              "title": "Published",
+              "value": "published"
+            },
+            {
+              "title": "Publishing",
+              "value": "publishing"
+            },
+            {
+              "title": "Scheduled",
+              "value": "scheduled"
+            },
+            {
+              "title": "Scheduling",
+              "value": "scheduling"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "active",
+                  "archiving",
+                  "unarchiving",
+                  "archived",
+                  "published",
+                  "publishing",
+                  "scheduled",
+                  "scheduling"
+                ]
+              }
+            ]
+          }
+        ],
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "description": "Set when an action on the release failed, such as publishing or scheduling.",
+        "fields": [
+          {
+            "name": "message",
+            "type": "string"
+          }
+        ],
+        "hidden": true,
+        "name": "error",
+        "type": "object"
+      },
+      {
+        "name": "publishAt",
+        "type": "datetime",
+        "title": "Publish at"
+      },
+      {
+        "name": "publishedAt",
+        "type": "datetime",
+        "title": "Published at"
+      },
+      {
+        "name": "metadata",
+        "type": "sanity.releaseMetadata"
+      },
+      {
+        "description": "Documents that were in the release when it was published or archived.",
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "title": "Document ID"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "hidden": true,
+        "name": "finalDocumentStates",
+        "type": "array",
+        "title": "Final document states"
+      },
+      {
+        "description": "The user who took an action on the release that runs in the background, such as scheduling, unscheduling or publishing.",
+        "hidden": true,
+        "name": "userId",
+        "type": "string",
+        "title": "User ID"
+      }
+    ],
+    "readOnly": true,
+    "preview": {
+      "select": {
+        "title": "metadata.title",
+        "subtitle": "state"
+      }
+    },
+    "name": "system.release",
+    "type": "document",
+    "title": "Release"
+  },
+  {
+    "fields": [
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "initialValue": "undecided",
+        "options": {
+          "list": [
+            {
+              "title": "ASAP",
+              "value": "asap"
+            },
+            {
+              "title": "At time",
+              "value": "scheduled"
+            },
+            {
+              "title": "Undecided",
+              "value": "undecided"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "asap",
+                  "scheduled",
+                  "undecided"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "releaseType",
+        "type": "string",
+        "title": "Release type"
+      },
+      {
+        "hidden": "conditional",
+        "name": "intendedPublishAt",
+        "type": "datetime",
+        "title": "Intended publish date"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Many documents",
+              "value": "many"
+            },
+            {
+              "title": "One document",
+              "value": "one"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "many",
+                  "one"
+                ]
+              }
+            ]
+          }
+        ],
+        "hidden": true,
+        "name": "cardinality",
+        "type": "string"
+      }
+    ],
+    "name": "sanity.releaseMetadata",
+    "type": "object",
+    "title": "Release metadata"
+  },
+  {
+    "fields": [
+      {
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 50
+                  }
+                ],
+                "message": "Longer than 50 characters may not fit the design."
+              }
+            ],
+            "name": "headline",
+            "type": "string",
+            "title": "Headline (white)"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 35
+                  }
+                ],
+                "message": "Longer than 35 characters may not fit the design."
+              }
+            ],
+            "name": "headlineGold",
+            "type": "string",
+            "title": "Headline (gold, second line)"
+          },
+          {
+            "rows": 3,
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 160
+                  }
+                ],
+                "message": "Longer than 160 characters may not fit the design."
+              }
+            ],
+            "name": "body",
+            "type": "text",
+            "title": "Short introduction"
+          }
+        ],
+        "name": "hero",
+        "type": "object",
+        "title": "Opening screen"
+      },
+      {
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  },
+                  {
+                    "flag": "length",
+                    "constraint": 3
+                  }
+                ]
+              }
+            ],
+            "description": "Drag to reorder. The numbers 01–03 follow the order.",
+            "of": [
+              {
+                "fields": [
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      },
+                      {
+                        "level": "warning",
+                        "rules": [
+                          {
+                            "flag": "max",
+                            "constraint": 60
+                          }
+                        ],
+                        "message": "Longer than 60 characters may not fit the design."
+                      }
+                    ],
+                    "name": "title",
+                    "type": "string"
+                  },
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      },
+                      {
+                        "level": "warning",
+                        "rules": [
+                          {
+                            "flag": "max",
+                            "constraint": 50
+                          }
+                        ],
+                        "message": "Longer than 50 characters may not fit the design."
+                      }
+                    ],
+                    "name": "back",
+                    "type": "string",
+                    "title": "Line on the back of the card"
+                  },
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      },
+                      {
+                        "level": "warning",
+                        "rules": [
+                          {
+                            "flag": "max",
+                            "constraint": 60
+                          }
+                        ],
+                        "message": "Longer than 60 characters may not fit the design."
+                      }
+                    ],
+                    "description": "Separate with \" / \", e.g. \"Producing / Rescue / Vendor consulting\".",
+                    "name": "tags",
+                    "type": "string"
+                  }
+                ],
+                "preview": {
+                  "select": {
+                    "title": "title",
+                    "subtitle": "back"
+                  }
+                },
+                "type": "object",
+                "name": "card"
+              }
+            ],
+            "name": "cards",
+            "type": "array",
+            "title": "The three service cards"
+          }
+        ],
+        "name": "services",
+        "type": "object"
+      },
+      {
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 40
+                  }
+                ],
+                "message": "Longer than 40 characters may not fit the design."
+              }
+            ],
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 40
+                  }
+                ],
+                "message": "Longer than 40 characters may not fit the design."
+              }
+            ],
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "rows": 3,
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 200
+                  }
+                ],
+                "message": "Longer than 200 characters may not fit the design."
+              }
+            ],
+            "name": "body",
+            "type": "text",
+            "title": "Short bio"
+          },
+          {
+            "options": {
+              "hotspot": true
+            },
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              }
+            ],
+            "description": "Click the crop icon to mark the face, so it's never cut off.",
+            "name": "portrait",
+            "type": "image"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  },
+                  {
+                    "flag": "length",
+                    "constraint": 3
+                  }
+                ]
+              }
+            ],
+            "of": [
+              {
+                "fields": [
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      },
+                      {
+                        "level": "warning",
+                        "rules": [
+                          {
+                            "flag": "max",
+                            "constraint": 8
+                          }
+                        ],
+                        "message": "Longer than 8 characters may not fit the design."
+                      }
+                    ],
+                    "description": "e.g. \"25+\"",
+                    "name": "big",
+                    "type": "string",
+                    "title": "Number"
+                  },
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      },
+                      {
+                        "level": "warning",
+                        "rules": [
+                          {
+                            "flag": "max",
+                            "constraint": 25
+                          }
+                        ],
+                        "message": "Longer than 25 characters may not fit the design."
+                      }
+                    ],
+                    "name": "small",
+                    "type": "string",
+                    "title": "Under the number"
+                  }
+                ],
+                "preview": {
+                  "select": {
+                    "title": "big",
+                    "subtitle": "small"
+                  }
+                },
+                "type": "object",
+                "name": "value"
+              }
+            ],
+            "name": "values",
+            "type": "array",
+            "title": "The three numbers"
+          }
+        ],
+        "name": "about",
+        "type": "object"
+      },
+      {
+        "description": "The sentence under the big moving words.",
+        "fields": [
+          {
+            "rows": 3,
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 220
+                  }
+                ],
+                "message": "Longer than 220 characters may not fit the design."
+              }
+            ],
+            "name": "credit",
+            "type": "text",
+            "title": "Sentence"
+          }
+        ],
+        "name": "split",
+        "type": "object",
+        "title": "Experience line"
+      },
+      {
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 50
+                  }
+                ],
+                "message": "Longer than 50 characters may not fit the design."
+              }
+            ],
+            "name": "heading",
+            "type": "string",
+            "title": "Title"
+          }
+        ],
+        "name": "career",
+        "type": "object",
+        "title": "Career posters section"
+      },
+      {
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 50
+                  }
+                ],
+                "message": "Longer than 50 characters may not fit the design."
+              }
+            ],
+            "name": "heading",
+            "type": "string",
+            "title": "Title"
+          },
+          {
+            "rows": 3,
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 180
+                  }
+                ],
+                "message": "Longer than 180 characters may not fit the design."
+              }
+            ],
+            "name": "note",
+            "type": "text",
+            "title": "Note under the carousel"
+          }
+        ],
+        "name": "productions",
+        "type": "object",
+        "title": "ML Productions section"
+      },
+      {
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 60
+                  }
+                ],
+                "message": "Longer than 60 characters may not fit the design."
+              }
+            ],
+            "name": "heading",
+            "type": "string",
+            "title": "Title"
+          }
+        ],
+        "name": "ring",
+        "type": "object",
+        "title": "Ring of frames section"
+      },
+      {
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 50
+                  }
+                ],
+                "message": "Longer than 50 characters may not fit the design."
+              }
+            ],
+            "name": "heading",
+            "type": "string",
+            "title": "Title"
+          }
+        ],
+        "name": "collaborations",
+        "type": "object",
+        "title": "Studios & collaborations section"
+      },
+      {
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 25
+                  }
+                ],
+                "message": "Longer than 25 characters may not fit the design."
+              }
+            ],
+            "name": "headline",
+            "type": "string",
+            "title": "Headline (white)"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 20
+                  }
+                ],
+                "message": "Longer than 20 characters may not fit the design."
+              }
+            ],
+            "name": "headlineGold",
+            "type": "string",
+            "title": "Headline (gold)"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              },
+              {
+                "level": "warning",
+                "rules": [
+                  {
+                    "flag": "max",
+                    "constraint": 90
+                  }
+                ],
+                "message": "Longer than 90 characters may not fit the design."
+              }
+            ],
+            "name": "note",
+            "type": "string"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              }
+            ],
+            "description": "Only what visitors see. Contact-form messages go to the inbox set up by the developer.",
+            "name": "email",
+            "type": "string",
+            "title": "Email shown on the site"
+          },
+          {
+            "of": [
+              {
+                "fields": [
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      },
+                      {
+                        "level": "warning",
+                        "rules": [
+                          {
+                            "flag": "max",
+                            "constraint": 15
+                          }
+                        ],
+                        "message": "Longer than 15 characters may not fit the design."
+                      }
+                    ],
+                    "description": "e.g. \"US\"",
+                    "name": "label",
+                    "type": "string",
+                    "title": "Country"
+                  },
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          },
+                          {
+                            "flag": "regex",
+                            "constraint": {
+                              "pattern": "/^\\+[\\d ]{7,20}$/",
+                              "name": "international number",
+                              "invert": false
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "description": "e.g. \"+1 310 482 9697\". Phones dial it when tapped.",
+                    "name": "display",
+                    "type": "string",
+                    "title": "Number, with country code"
+                  }
+                ],
+                "preview": {
+                  "select": {
+                    "title": "label",
+                    "subtitle": "display"
+                  }
+                },
+                "type": "object",
+                "name": "phone"
+              }
+            ],
+            "name": "phones",
+            "type": "array",
+            "title": "Phone numbers"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "uri",
+                    "constraint": {
+                      "options": {
+                        "scheme": [
+                          "/^http$/",
+                          "/^https$/"
+                        ],
+                        "allowRelative": false,
+                        "relativeOnly": false,
+                        "allowCredentials": false
+                      }
+                    }
+                  },
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              }
+            ],
+            "name": "linkedin",
+            "type": "url",
+            "title": "LinkedIn link"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "uri",
+                    "constraint": {
+                      "options": {
+                        "scheme": [
+                          "/^http$/",
+                          "/^https$/"
+                        ],
+                        "allowRelative": false,
+                        "relativeOnly": false,
+                        "allowCredentials": false
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "description": "Leave empty until the booking page exists; the site then says booking opens soon.",
+            "name": "calendlyUrl",
+            "type": "url",
+            "title": "Calendly booking link"
+          }
+        ],
+        "name": "contact",
+        "type": "object"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          },
+          {
+            "level": "warning",
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 100
+              }
+            ],
+            "message": "Longer than 100 characters may not fit the design."
+          }
+        ],
+        "name": "footer",
+        "type": "string",
+        "title": "Footer line"
+      }
+    ],
+    "name": "siteText",
+    "type": "document",
+    "title": "Website text"
+  },
+  {
+    "fields": [
+      {
+        "description": "Drag to reorder. The most recognisable titles go first.",
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 1900
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 2100
+                      }
+                    ]
+                  }
+                ],
+                "name": "year",
+                "type": "number",
+                "title": "Year of release"
+              },
+              {
+                "options": {
+                  "hotspot": true
+                },
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "description": "Portrait (2:3). Click the crop icon to mark the part that must never be cut off.",
+                "name": "image",
+                "type": "image",
+                "title": "Poster image"
+              }
+            ],
+            "preview": {
+              "select": {
+                "title": "title",
+                "subtitle": "year",
+                "media": "image"
+              }
+            },
+            "type": "object",
+            "name": "poster"
+          }
+        ],
+        "name": "posters",
+        "type": "array"
+      }
+    ],
+    "name": "posterList",
+    "type": "document",
+    "title": "Poster list"
+  },
+  {
+    "fields": [
+      {
+        "description": "Drag to reorder.",
+        "of": [
+          {
+            "fields": [
+              {
+                "options": {
+                  "list": [
+                    {
+                      "title": "About Michelle",
+                      "value": "who"
+                    },
+                    {
+                      "title": "Working together (also shown by the contact form)",
+                      "value": "how"
+                    }
+                  ],
+                  "layout": "radio"
+                },
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "valid",
+                        "constraint": [
+                          "who",
+                          "how"
+                        ]
+                      },
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "group",
+                "type": "string",
+                "title": "Kind of question"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  },
+                  {
+                    "level": "warning",
+                    "rules": [
+                      {
+                        "flag": "max",
+                        "constraint": 120
+                      }
+                    ],
+                    "message": "Longer than 120 characters may not fit the design."
+                  }
+                ],
+                "name": "q",
+                "type": "string",
+                "title": "Question"
+              },
+              {
+                "rows": 3,
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  },
+                  {
+                    "level": "warning",
+                    "rules": [
+                      {
+                        "flag": "max",
+                        "constraint": 600
+                      }
+                    ],
+                    "message": "Longer than 600 characters may not fit the design."
+                  }
+                ],
+                "name": "a",
+                "type": "text",
+                "title": "Answer, in Michelle's own words"
+              }
+            ],
+            "preview": {
+              "select": {
+                "title": "q",
+                "subtitle": "group"
+              }
+            },
+            "type": "object",
+            "name": "faqItem"
+          }
+        ],
+        "name": "items",
+        "type": "array",
+        "title": "Questions"
+      }
+    ],
+    "name": "faqList",
+    "type": "document",
+    "title": "FAQ"
+  },
+  {
+    "fields": [
+      {
+        "description": "Drag to reorder: major studios first, then production companies, then VFX houses.",
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  },
+                  {
+                    "level": "warning",
+                    "rules": [
+                      {
+                        "flag": "max",
+                        "constraint": 40
+                      }
+                    ],
+                    "message": "Longer than 40 characters may not fit the design."
+                  }
+                ],
+                "name": "name",
+                "type": "string",
+                "title": "Studio name"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "description": "SVG is best; otherwise a PNG with a transparent background.",
+                "name": "logo",
+                "type": "image"
+              },
+              {
+                "initialValue": false,
+                "description": "Turn on if the logo is black or dark, or it will vanish on the dark tile.",
+                "name": "light",
+                "type": "boolean",
+                "title": "Dark logo (show it on a light tile)"
+              }
+            ],
+            "preview": {
+              "select": {
+                "title": "name",
+                "media": "logo"
+              }
+            },
+            "type": "object",
+            "name": "studio"
+          }
+        ],
+        "name": "studios",
+        "type": "array"
+      }
+    ],
+    "name": "logoList",
+    "type": "document",
+    "title": "Studio logos"
+  }
+]

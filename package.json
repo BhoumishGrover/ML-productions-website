@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "content": "sanity exec scripts/fetch-content.ts",
+    "predev": "npm run content",
     "dev": "next dev",
+    "prebuild": "npm run content",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -13,11 +16,14 @@
     "@phosphor-icons/react": "^2.1.10",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@sanity/image-url": "^2.2.0",
     "gsap": "^3.15.1",
     "lenis": "^1.3.27",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "sanity": "^6.28.2",
+    "styled-components": "^6.7.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
@@ -28,5 +34,14 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@vercel/frameworks": {
+      "js-yaml": "3.15.3",
+      "smol-toml": "1.9.1"
+    },
+    "@oclif/core": {
+      "minimatch": "11.0.13"
+    }
   }
 }
