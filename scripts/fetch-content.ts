@@ -86,6 +86,7 @@ const cms = {
     career: t.career,
     productions: t.productions,
     ring: t.ring,
+    faq: t.faq,
     collaborations: {
       heading: t.collaborations.heading,
       // Logos as uploaded (SVG stays SVG), so they stay sharp at any size.

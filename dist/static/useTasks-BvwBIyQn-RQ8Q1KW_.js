@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Of as t,Vd as n,kf as r}from"./sanity-_3VXdpap.js";var i=t(),a=e(r(),1);function o(){let e=(0,i.c)(1),t=(0,a.useContext)(n);if(!t){let t;return e[0]===Symbol.for(`react.memo_cache_sentinel`)?(t={activeDocument:null,setActiveDocument:s,data:[],isLoading:!1},e[0]=t):t=e[0],t}return t}function s(){return null}export{o as t};

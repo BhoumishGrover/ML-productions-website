@@ -1,1 +1,0 @@
-export{c as default}from"./sanity-_3VXdpap.js";

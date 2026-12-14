@@ -46,3 +46,6 @@ next-env.d.ts
 # Sanity snapshot, made by scripts/fetch-content.ts before each dev/build
 /src/content/cms.json
 /public/media/cms/
+
+# Sanity Studio build output (made by npx sanity build/deploy)
+/dist/

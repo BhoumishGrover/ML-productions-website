@@ -7,11 +7,14 @@
   Each poster mirrors the Project type in src/content/projects.ts.
 */
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { titleFor } from "../structure";
 
 export const posterList = defineType({
   name: "posterList",
   title: "Poster list",
   type: "document",
+  // The page title at the top of the editor (otherwise Sanity guesses one from a text box).
+  preview: { select: { id: "_id" }, prepare: ({ id }) => ({ title: titleFor(id) }) },
   fields: [
     defineField({
       name: "posters",

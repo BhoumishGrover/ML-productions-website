@@ -15,6 +15,9 @@ export const SINGLETONS = [
   { id: "logos", type: "logoList", title: "Studio logos" },
 ];
 
+/** The menu title for a fixed document ID (drafts have a "drafts." prefix). */
+export const titleFor = (id: string) => SINGLETONS.find((s) => id.replace(/^drafts\./, "") === s.id)?.title ?? id;
+
 export const structure: StructureResolver = (S) =>
   S.list()
     .title("Website content")

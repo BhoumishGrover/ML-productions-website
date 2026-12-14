@@ -1,16 +1,21 @@
 /*
   siteText.ts: "Website text", Michelle's own words on the page.
   Field names mirror SITE in src/content/site.ts, so connecting is simple.
+  The small gold labels above each title are here too (added 2026-12-15).
   Interface text (buttons, hints, form messages, cookie banner) and the
-  film-style labels stay in site.ts on purpose (decided 2026-12-14).
+  film-style labels ("Scene 02 Take 01", scan labels, screenplay lines)
+  stay in site.ts on purpose.
 */
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { line, para } from "./fields";
+import { titleFor } from "../structure";
 
 export const siteText = defineType({
   name: "siteText",
   title: "Website text",
   type: "document",
+  // The page title at the top of the editor (otherwise Sanity guesses one from a text box).
+  preview: { select: { id: "_id" }, prepare: ({ id }) => ({ title: titleFor(id) }) },
   groups: [
     { name: "hero", title: "Opening", default: true },
     { name: "services", title: "Services" },
@@ -25,6 +30,7 @@ export const siteText = defineType({
       type: "object",
       group: "hero",
       fields: [
+        line("eyebrow", "Small gold label above the headline", 45, 'The small capitals above the headline, e.g. "Film & VFX Production Consulting".'),
         line("headline", "Headline (white)", 50),
         line("headlineGold", "Headline (gold, second line)", 35),
         para("body", "Short introduction", 160),
@@ -63,6 +69,7 @@ export const siteText = defineType({
       type: "object",
       group: "about",
       fields: [
+        line("eyebrow", "Small gold label above the title", 40, "The small capitals above the title, e.g. \"About ML Productions\"."),
         line("name", "Name", 40),
         line("role", "Role", 40),
         para("body", "Short bio", 200),
@@ -103,21 +110,31 @@ export const siteText = defineType({
       title: "Career posters section",
       type: "object",
       group: "sections",
-      fields: [line("heading", "Title", 50)],
+      fields: [line("eyebrow", "Small gold label above the title", 40, "The small capitals above the title, e.g. \"About ML Productions\"."), line("heading", "Title", 50)],
     }),
     defineField({
       name: "productions",
       title: "ML Productions section",
       type: "object",
       group: "sections",
-      fields: [line("heading", "Title", 50), para("note", "Note under the carousel", 180)],
+      fields: [line("eyebrow", "Small gold label above the title", 40, "The small capitals above the title, e.g. \"About ML Productions\"."), line("heading", "Title", 50), para("note", "Note under the carousel", 180)],
     }),
     defineField({
       name: "ring",
       title: "Ring of frames section",
       type: "object",
       group: "sections",
-      fields: [line("heading", "Title", 60)],
+      fields: [line("eyebrow", "Small gold label above the title", 40, "The small capitals above the title, e.g. \"About ML Productions\"."), line("heading", "Title", 60)],
+    }),
+    defineField({
+      name: "faq",
+      title: "FAQ sections",
+      type: "object",
+      group: "sections",
+      fields: [
+        line("howEyebrow", 'Label above "Before you get in touch"', 40, 'The small capitals, e.g. "Working together".'),
+        line("fullEyebrow", "Label above the full FAQ", 40, 'The small capitals, e.g. "Frequently asked questions".'),
+      ],
     }),
     defineField({
       name: "collaborations",

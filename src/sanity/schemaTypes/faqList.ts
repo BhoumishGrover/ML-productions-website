@@ -4,11 +4,14 @@
 */
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { line, para } from "./fields";
+import { titleFor } from "../structure";
 
 export const faqList = defineType({
   name: "faqList",
   title: "FAQ",
   type: "document",
+  // The page title at the top of the editor (otherwise Sanity guesses one from a text box).
+  preview: { select: { id: "_id" }, prepare: ({ id }) => ({ title: titleFor(id) }) },
   fields: [
     defineField({
       name: "items",

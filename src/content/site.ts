@@ -27,7 +27,7 @@ export const SITE = {
   linkedin: C.contact.linkedin,
 
   hero: {
-    eyebrow: "Film & VFX Production Consulting",
+    eyebrow: C.hero.eyebrow,
     headline: C.hero.headline,
     headlineGold: C.hero.headlineGold,
     body: C.hero.body,
@@ -49,7 +49,7 @@ export const SITE = {
   },
 
   about: {
-    eyebrow: "About ML Productions",
+    eyebrow: C.about.eyebrow,
     name: C.about.name,
     role: C.about.role,
     body: C.about.body,
@@ -68,7 +68,7 @@ export const SITE = {
   /* The FAQ blocks (questions themselves are in content/faq.ts). */
   faq: {
     about: "Quick answers",
-    howEyebrow: "Working together",
+    howEyebrow: C.faq.howEyebrow,
     howHeading: "Before you get in touch",
     howNote: "Four quick answers about how a collaboration with Michelle works. The contact form is right below.",
     howLink: "Go to the form",
@@ -78,7 +78,7 @@ export const SITE = {
     scriptSpeaker: "MICHELLE",
     scriptCut: "CUT TO: THE CONTACT FORM",
     /* The /faq chapter, as a conversation (components/Faq/FaqConversation.tsx). */
-    fullEyebrow: "Frequently asked questions",
+    fullEyebrow: C.faq.fullEyebrow,
     fullHeading: "In conversation with Michelle",
     fullNote: "Tap a question, and Michelle answers in her own words.",
     cueHint: "Choose a question:",
@@ -89,7 +89,7 @@ export const SITE = {
   },
 
   career: {
-    eyebrow: "Productions & Experience",
+    eyebrow: C.career.eyebrow,
     heading: C.career.heading,
     hintMouse: "Hover a poster for its title.",
     hintTouch: "Tap a poster for its title.",
@@ -98,13 +98,13 @@ export const SITE = {
   },
 
   productions: {
-    eyebrow: "Business Development",
+    eyebrow: C.productions.eyebrow,
     heading: C.productions.heading,
     note: C.productions.note,
   },
 
   ring: {
-    eyebrow: "The work, in orbit",
+    eyebrow: C.ring.eyebrow,
     heading: C.ring.heading,
   },
 
