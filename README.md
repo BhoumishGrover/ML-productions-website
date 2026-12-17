@@ -104,39 +104,60 @@ You **don't** need to touch the filter when you only add a *field* to an existin
 
 ---
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## For developers
 
-## Getting Started
+### Running it on your computer
 
-First, run the development server:
+1. Use Node 22 (tested with 22.13).
+2. `npm install`
+3. Optional: copy `.env.example` to `.env.local`. Every setting is optional locally; without them the form prints messages in the terminal instead of sending them, and analytics stays off.
+4. `npm run dev`, then open http://localhost:3000.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The first step of `npm run dev` and `npm run build` copies the content from Sanity, so **you need an internet connection**. If Sanity can't be reached, they stop on purpose (see the checklist above).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Copies content, then starts the site at localhost:3000 |
+| `npm run build` then `npm run start` | Builds and runs the finished site, as the host does |
+| `npm run lint` | Checks the code for mistakes |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### What's where
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What it is |
+|---|---|
+| `src/app/[[...section]]/page.tsx` | One route for all the main addresses (`/`, `/services`, `/about`, `/productions`, `/contact`, `/faq`). They're the same page; each address scrolls to its section. |
+| `src/app/privacy/` | The privacy policy page |
+| `src/app/api/contact/route.ts` | The contact form's back end: checks the fields, limits repeat sends (Upstash), checks for spam (Cloudflare Turnstile), sends the email (Resend). The site's only server code. |
+| `src/components/Chapters/` | The page's sections |
+| `src/components/World/` | The 3D scene behind the page (three.js with React Three Fiber) |
+| `src/content/site.ts` | All the site's text in one place: what comes from Sanity, plus interface text kept in code |
+| `src/content/sections.ts` | The addresses, and the title and description Google shows for each |
+| `src/content/poster-colors.json` | Hand-picked colours for each poster, keyed by its Sanity image ID. A new poster without an entry gets colours Sanity picks from the image. |
+| `src/lib/` | Small shared helpers. Each file explains itself at the top. |
+| `src/sanity/` | The editing screen's setup: content types (`schemaTypes/`) and menu (`structure.ts`) |
+| `scripts/fetch-content.ts` | The script that copies content from Sanity before each build |
+| `scripts/import-*.ts` | One-time imports into Sanity, already done. They refuse to overwrite existing content. |
+| `src/content/cms.json`, `public/media/cms/` | **Made by the copy script, not by hand.** Ignored by Git; never edit them. |
 
-## Learn More
+### Which text Michelle edits, and which is in the code
 
-To learn more about Next.js, take a look at the following resources:
+- **In the Studio (Michelle):** the opening, services, about, section titles, contact details, footer, both poster lists, the FAQ and the studio logos.
+- **In the code:** buttons, form labels and messages, and the film-slate labels (`src/content/site.ts`); the titles and descriptions Google shows (`src/content/sections.ts`); the privacy policy (`src/app/privacy/page.tsx`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Settings (environment variables)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Every setting is listed and explained in `.env.example`. Real values live **only** in the host's dashboard (and your own `.env.local`), never in the code.
 
-## Deploy on Vercel
+`PREVIEW_NOINDEX=1` tells search engines to ignore a site. Set it on preview copies only, **never on the live site**, or Google will drop it.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Hosting
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **During the build:** a Vercel preview, https://ml-productions-website.vercel.app (hidden from search engines).
+- **Live:** Netlify, on Michelle's domain **mlproductions.co**. The domain and its DNS are in Michelle's Cloudflare account.
+- Netlify's free plan has **300 credits a month** and each live build costs 15 (about 20 builds). When the credits run out, the site goes offline until the next month. Don't trigger builds you don't need.
+
+### Before you change code
+
+- **This is Next.js 16.** Some of its rules differ from older versions and from most tutorials. Its own docs are in `node_modules/next/dist/docs/`.
+- **The `overrides` in `package.json`** force safe versions of three packages inside Sanity's tools. Remove them only when `npm audit` still shows 0 problems without them.
+- **Changed anything in `src/sanity/` or `sanity.config.ts`?** Run `npx sanity deploy` so the Studio shows it, and check "The rule" above.

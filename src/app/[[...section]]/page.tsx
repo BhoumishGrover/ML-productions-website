@@ -47,6 +47,8 @@ export async function generateMetadata(
   return {
     title: { absolute: fullTitle(section) },
     description: section.description,
+    // All six addresses show the same page, so Google is told "/" is the main one (2026-12-17).
+    alternates: { canonical: "/" },
   };
 }
 

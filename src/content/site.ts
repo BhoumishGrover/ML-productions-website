@@ -15,6 +15,9 @@ import CMS from "./cms.json";
 const C = CMS.text;
 
 export const SITE = {
+  /** The live address: the bare domain, chosen over www (2026-12-17). Used for Google: canonical, sitemap, robots, share links. */
+  url: "https://mlproductions.co",
+
   /** TEMPORARY: her personal address until the domain email exists (Google Workspace). */
   email: C.contact.email,
 
@@ -170,7 +173,7 @@ export const SITE = {
     messagePlaceholder: "A few lines about your project, timeline and where you're based.",
     send: "Send message",
     sending: "Sending…",
-    sent: "Thank you. Your message is on its way to Michelle.",
+    sent: "Thanks for reaching out. Michelle typically responds within 1–2 business days.", // her wording, 2026-12-17
     sentAgain: "Send another",
     failed: "Your message couldn't be sent. Please try again, or email",
     /* Shown in red under a field that's empty or wrong (rules in lib/contactRules.ts). */

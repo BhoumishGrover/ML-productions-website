@@ -18,6 +18,7 @@ import Dust from "@/components/Dust/Dust";
 import dust from "@/components/Dust/Dust.module.css";
 import CookieBanner from "@/components/Consent/CookieBanner";
 import Analytics from "@/components/Consent/Analytics";
+import { SITE } from "@/content/site";
 import "./globals.css";
 
 /*
@@ -40,6 +41,8 @@ const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
   page later, shows as "Privacy | ML Productions".
 */
 export const metadata: Metadata = {
+  // The site's own address, so the share image and canonical links point at the live domain.
+  metadataBase: new URL(SITE.url),
   title: {
     default: "ML Productions | Film & VFX Production Consulting",
     template: "%s | ML Productions",

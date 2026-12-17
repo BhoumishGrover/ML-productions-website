@@ -1,10 +1,9 @@
 /*
   /privacy: the Privacy Policy, a plain page outside the main scroll.
 
-  DRAFT. Everything in <Todo> is a fact still needed from Michelle or a
-  decision still open (hosting, booking tool, analytics, CMS). It shows
-  in gold on the page, so nothing unfinished can go live unnoticed. See
-  knowledgehunt.md part 11 for the list.
+  Facts from Michelle's answers (2026-12-17). Only the effective date is
+  still a <Todo> (set it at launch). A <Todo> shows in gold on the page,
+  so nothing unfinished can go live unnoticed.
 
   The structure follows what GDPR (EU visitors) and US state privacy laws
   expect a privacy notice to cover. It's a careful template, not legal
@@ -36,10 +35,9 @@ export default function PrivacyPage() {
 
       <h2>Who we are</h2>
       <p>
-        This website is run by <Todo>legal business name, e.g. &ldquo;ML Productions LLC&rdquo;</Todo> (&ldquo;ML
-        Productions&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), based in <Todo>country and state</Todo>. We are
-        responsible for the personal information collected through this site. For any privacy question or request,
-        contact <Todo>privacy email, e.g. michelle@her-domain</Todo>.
+        This website is run by ML Productions (&ldquo;we&rdquo;, &ldquo;us&rdquo;), a corporation registered in
+        California, USA. We are responsible for the personal information collected through this site. For any
+        privacy question or request, contact <a href="mailto:privacy@mlproductions.co">privacy@mlproductions.co</a>.
       </p>
 
       <h2>What we collect, and why</h2>
@@ -50,8 +48,8 @@ export default function PrivacyPage() {
           engagement.
         </li>
         <li>
-          <strong>When you book a call</strong>: your name, email address, the time you choose and anything you add to
-          the booking. The booking is handled by Calendly, and we use the details to hold
+          <strong>When you book a call</strong>: your name, email address, phone number (so Michelle can call you), the
+          time you choose and anything you add to the booking. The booking is handled by Calendly, and we use the details to hold
           and prepare for the meeting.
         </li>
         <li>
@@ -126,10 +124,11 @@ export default function PrivacyPage() {
       <h2>How long we keep it</h2>
       <ul>
         <li>
-          Messages and booking details: <Todo>e.g. up to 2 years after our last contact</Todo>, then deleted.
+          Messages and booking details: for as long as reasonably necessary to respond to your enquiry and for any
+          business or project work that follows.
         </li>
         <li>
-          Analytics data: <Todo>e.g. 14 months</Todo>, then automatically deleted by Google Analytics.
+          Analytics data: 14 months, then automatically deleted by Google Analytics.
         </li>
         <li>Message counts for the contact form&rsquo;s limit: deleted automatically after 24 hours.</li>
       </ul>
@@ -138,12 +137,19 @@ export default function PrivacyPage() {
       <p>
         Depending on where you live, you can ask to see the personal information we hold about you, correct it, delete
         it, restrict or object to how we use it, receive a copy of it, or withdraw consent. To make a request, email{" "}
-        <Todo>privacy email</Todo>. We&rsquo;ll reply within one month.
+        <a href="mailto:privacy@mlproductions.co">privacy@mlproductions.co</a>. We&rsquo;ll reply within one month.
       </p>
       <p>
         If you&rsquo;re in the EU or UK, you can also complain to your local data protection authority (in France, the
         CNIL). California residents have rights under the CCPA, including to know, delete and correct personal
         information, and not to be discriminated against for using them.
+      </p>
+
+      <h2>Film posters and studio logos</h2>
+      <p>
+        Film posters and studio logos are displayed for the purpose of identifying projects and professional credits.
+        All artwork and trademarks remain the property of their respective owners. No endorsement or affiliation is
+        implied beyond the professional work described.
       </p>
 
       <h2>Children</h2>

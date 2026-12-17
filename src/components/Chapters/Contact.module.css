@@ -147,12 +147,29 @@
   margin-top: 18px;
   border-radius: 16px;
   overflow: hidden;
-  background: #fff; /* Calendly's free plan is white; this avoids a dark flash while it loads */
+  /* Dark, like the panel, while Calendly draws; white (Calendly's free-plan colour) once it's shown. */
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
   min-height: 680px;
+  transition: background-color 0.4s var(--ease);
+}
+.calendly[data-state="ready"] {
+  background: #fff;
 }
 .calendlyBox {
   height: 680px;
   min-width: 300px;
+  opacity: 0; /* hidden until Calendly says it has drawn the calendar (Booking.tsx) */
+  transition: opacity 0.4s var(--ease);
+}
+.calendly[data-state="ready"] .calendlyBox {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .calendly,
+  .calendlyBox {
+    transition: none;
+  }
 }
 /*
   Lenis turns off clicks on all iframes while smooth scrolling is on
@@ -167,12 +184,12 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: #4a4a4a;
-  font-size: 0.95rem;
+  color: var(--soft);
+  font-size: 1.05rem;
   pointer-events: none;
 }
 .calendlyStatus a {
-  color: #1a1a1a;
+  color: var(--gold-hi);
   text-decoration: underline;
   pointer-events: auto;
 }
