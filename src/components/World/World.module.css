@@ -5,7 +5,16 @@
 */
 .world {
   position: fixed;
-  inset: 0;
+  /*
+    Not "inset: 0": on phones that would resize the 3D canvas every time the
+    browser's toolbar slides in or out while scrolling (a visible jolt).
+    100lvh is the screen with the toolbar hidden, so the size never changes;
+    when the toolbar shows, it just covers the bottom strip.
+  */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
   /*
     Negative, so it sits behind the page without the page needing a
     z-index of its own (see Chapters.module.css for why that matters).

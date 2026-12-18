@@ -1,11 +1,16 @@
 /* Career: a long chapter (the camera drifts past the posters) with a pinned label. */
 .career {
   /* Long, so the camera drifts slowly enough to take in all 21 posters. */
-  height: 400dvh;
+  height: 400svh;
   padding: 0 var(--gutter);
 }
 
-/* The label stays put near the bottom-left while the chapter scrolls by. */
+/*
+  The label stays put near the bottom-left while the chapter scrolls by.
+  Its pin uses dvh (it follows a phone's sliding toolbar, like the dock),
+  unlike the section heights, which use svh: a pin's offset doesn't move
+  anything else on the page, so it can't make the camera jump (2026-12-18).
+*/
 .panel {
   position: sticky;
   top: calc(100dvh - 356px); /* 56px higher for the gold button */
@@ -23,19 +28,44 @@
   }
 }
 
-/* Phones: a smaller card that pins lower, leaving more room for the posters. */
+/*
+  Phones: a compact card that pins just above the dock, leaving more room
+  for the posters (2026-12-18). Laid out as a grid so it's shorter without
+  smaller text: the label and heading span the top, then "Tap a poster…"
+  sits on the left with the button beside it on the right.
+*/
 @media (max-width: 560px) {
   .career .panel {
-    top: calc(100dvh - 294px);
-    padding: 18px 22px;
+    top: calc(100dvh - 214px); /* the 116px card, then about 16px above the dock */
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 14px;
+    align-items: center;
+  }
+  .career .panel > p:first-child,
+  .career .panel > h2 {
+    grid-column: 1 / -1;
+  }
+  .career .titles {
+    max-height: min(440px, calc(100dvh - 330px)); /* room between the header and the lower card */
+  }
+  .career .panel p:first-child {
+    font-size: 0.62rem;
   }
   .panel h2 {
-    font-size: 1.3rem;
-    margin-top: 8px;
+    font-size: 1.1rem;
+    margin-top: 6px;
   }
   .career .panel p:not(:first-child) {
-    font-size: 0.95rem;
-    margin-top: 8px;
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+  .career .allTitles {
+    margin-top: 10px;
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 0.64rem;
   }
 }
 
@@ -44,6 +74,7 @@
   margin-top: 14px;
   min-height: 42px;
   padding: 0 20px;
+  font-weight: 700; /* bold, so it reads easily and draws the eye (2026-12-18) */
   cursor: pointer;
 }
 
@@ -56,7 +87,7 @@
   left: 0;
   right: 0;
   bottom: calc(100% + 12px);
-  max-height: min(440px, calc(100dvh - 426px));
+  max-height: min(440px, calc(100dvh - 426px)); /* sits on the pinned label, so it follows the toolbar too */
   overflow-y: auto;
   overscroll-behavior: contain;
   display: grid;

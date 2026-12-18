@@ -33,7 +33,7 @@
 
 .main {
   position: relative;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   justify-content: center;
   align-items: flex-start;

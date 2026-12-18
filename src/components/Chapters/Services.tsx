@@ -13,9 +13,10 @@
 
   The 3D clapperboard that claps as you arrive lives in the World canvas.
 */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/content/site";
 import { useGSAP, gsap } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 import ui from "@/styles/ui.module.css";
 import styles from "./Services.module.css";
 
@@ -23,6 +24,10 @@ export default function Services() {
   const root = useRef<HTMLElement>(null);
   // Which cards are flipped by a tap. (Hover and keyboard focus flip with CSS alone.)
   const [flipped, setFlipped] = useState<Set<number>>(() => new Set());
+  // The one-time hint: the first card turns over by itself, then back (2026-12-17).
+  const [demo, setDemo] = useState(false);
+  const demoTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(demoTimer.current), []);
   const copy = SITE.services;
 
   useGSAP(
@@ -36,6 +41,20 @@ export default function Services() {
       gsap.from(`.${styles.flip}`, {
         rotationX: -540, opacity: 0, duration: 1.6, ease: "expo.out", stagger: 0.14, clearProps: "transform",
         scrollTrigger: { trigger: `.${styles.flips}`, start: "top 85%" },
+      });
+      // Once the panel reaches the middle of the screen, flip the first card
+      // over and back, so visitors see the cards turn. Once per visit.
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: `.${styles.panel}`,
+          start: "center 55%",
+          once: true,
+          onEnter: () => {
+            if (prefersReducedMotion()) return;
+            setDemo(true);
+            demoTimer.current = window.setTimeout(() => setDemo(false), 1800);
+          },
+        },
       });
     },
     { scope: root },
@@ -63,7 +82,7 @@ export default function Services() {
             <button
               key={card.number}
               type="button"
-              className={`${styles.flip} ${flipped.has(i) ? styles.on : ""}`}
+              className={`${styles.flip} ${flipped.has(i) || (demo && i === 0) ? styles.on : ""}`}
               onPointerDown={(e) => {
                 pressedBy.current = e.pointerType;
               }}

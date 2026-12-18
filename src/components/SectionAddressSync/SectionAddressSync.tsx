@@ -33,7 +33,7 @@ import {
   fullTitle,
   type SectionId,
 } from "@/content/sections";
-import { chapterAt, chapterTop, scrollYAt } from "@/lib/flight";
+import { chapterAt, chapterTop, scrollYAt, viewH } from "@/lib/flight";
 import { setActiveSection } from "@/lib/activeSection";
 import { saveSpot, takeReturnSpot } from "@/lib/returnSpot";
 
@@ -80,7 +80,7 @@ export default function SectionAddressSync({ start }: { start: SectionId }) {
     // would overwrite the spot and the address.
     if (!onScrollPage() || resizing.current) return;
     lastY.current = window.scrollY;
-    const hit = chapterAt(window.scrollY, window.innerHeight);
+    const hit = chapterAt(window.scrollY, viewH());
     if (hit) place.current = { id: hit.chapter.id, progress: hit.progress };
     if (!hit || hit.chapter.section === current.current) return; // same section, nothing to do
 
@@ -141,7 +141,7 @@ export default function SectionAddressSync({ start }: { start: SectionId }) {
       timer = setTimeout(() => {
         resizing.current = false;
         const p = place.current;
-        const y = p && scrollYAt(p.id, p.progress, window.innerHeight);
+        const y = p && scrollYAt(p.id, p.progress, viewH());
         if (y == null) return;
         lenis.resize(); // Lenis re-measures the page before jumping
         lenis.scrollTo(y, { immediate: true, force: true });

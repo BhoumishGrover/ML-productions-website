@@ -81,6 +81,7 @@ function FieldError({ name, errors }: { name: FieldName; errors: FieldErrors }) 
 
 export default function ContactForm() {
   const copy = SITE.form;
+  const next = SITE.contact.next;
   const widgetBox = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const token = useRef("");
@@ -334,6 +335,18 @@ export default function ContactForm() {
       <button type="submit" className={`${ui.btn} ${ui.btnGold} ${styles.send}`} disabled={status === "sending"}>
         {status === "sending" ? copy.sending : copy.send}
       </button>
+
+      {/* What happens next: numbered steps from Sanity, so visitors know what to expect before sending. */}
+      {next.steps.length > 0 && (
+        <div className={styles.next}>
+          <p>{next.heading}</p>
+          <ol>
+            {next.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </div>
+      )}
     </form>
   );
 }

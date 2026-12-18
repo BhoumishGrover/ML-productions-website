@@ -8,7 +8,12 @@
   - bar: the fixed striped bar on top
   - stick: the hinged striped clapper, rotating around a pivot at its left end
 
-  As the camera arrives (depth between -4.5 and -20) the clapper snaps shut:
+  On wide screens it sits at depth -11.5, so it's at its biggest, fully in
+  view, while the Services card is in the middle of the screen (camera
+  around -4), and has flown past by the time About arrives (2026-12-17).
+  On upright phones it keeps its old depth (-15) above the text: closer,
+  it would hide behind the panel.
+  As the camera arrives the clapper snaps shut:
   the stick swings down, a flash of warm light pops, and the board jolts.
   Fly away and it opens again with a springy bounce.
 
@@ -148,16 +153,19 @@ export default function Slate() {
     const s = slate.current;
     if (!s) return;
     const narrow = isNarrow();
-    s.position.set(narrow ? 0.2 : 2.9, (narrow ? 1.7 : 0.1) + Math.sin(t * 0.8) * 0.12, -15);
+    const depth = narrow ? -15 : -11.5;
+    s.position.set(narrow ? 0.2 : 2.9, (narrow ? 1.7 : 0.1) + Math.sin(t * 0.8) * 0.12, depth);
     s.rotation.y = -0.32 + Math.sin(t * 0.4) * 0.06 + motion.mx * 0.2;
     s.scale.setScalar(narrow ? 0.72 : 1);
 
     const z = motion.camZ;
-    if (!clapped.current && z < -4.5 && z > -20) clap();
-    else if (clapped.current && (z > -2.5 || z < -24)) unclap();
+    // Camera depths where it shuts, and where it opens again (phones keep their old values).
+    const [shutFrom, shutTo, openAbove, openBelow] = narrow ? [-4.5, -20, -2.5, -24] : [-3.5, -16, -1.5, -20];
+    if (!clapped.current && z < shutFrom && z > shutTo) clap();
+    else if (clapped.current && (z > openAbove || z < openBelow)) unclap();
 
     flash.current?.position.set(s.position.x, s.position.y + 1, s.position.z + 2);
-    if (t - lastFace.current > 0.08 && Math.abs(z + 13) < 14) {
+    if (t - lastFace.current > 0.08 && Math.abs(z - depth - 2) < 14) {
       drawFace();
       lastFace.current = t;
     }

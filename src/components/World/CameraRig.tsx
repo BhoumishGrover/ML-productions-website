@@ -27,7 +27,7 @@
 */
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { cameraTargetZ, chapterAt } from "@/lib/flight";
+import { cameraTargetZ, chapterAt, viewH } from "@/lib/flight";
 import { CHAPTERS } from "@/content/sections";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 
@@ -39,7 +39,7 @@ export default function CameraRig() {
 
   useFrame((state, delta) => {
     if (prefersReducedMotion()) {
-      const hit = chapterAt(window.scrollY, window.innerHeight);
+      const hit = chapterAt(window.scrollY, viewH());
       const ch = hit?.chapter ?? CHAPTERS[0];
       const still = ch.z[0] + (ch.z[1] - ch.z[0]) * (ch.still ?? 0.5);
       const dt = Math.min(delta, 0.25);
@@ -56,7 +56,7 @@ export default function CameraRig() {
       return;
     }
 
-    const target = cameraTargetZ(window.scrollY, window.innerHeight);
+    const target = cameraTargetZ(window.scrollY, viewH());
 
     // First frame: start exactly at the target. Otherwise opening
     // /contact directly would fly the whole corridor in a blur.

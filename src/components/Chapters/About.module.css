@@ -1,13 +1,17 @@
 /* About, ported from prototype 07. */
 .about {
-  min-height: 120dvh;
+  min-height: 120svh;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: clamp(30px, 8vw, 140px);
-  /* Extra space on top: a pause after the clapboard before Michelle's photo and bio arrive. */
-  padding: calc(110px + 22vh) var(--gutter) 110px;
+  /*
+    Less space on top, so Michelle's photo and bio follow the clapperboard
+    closely; more at the bottom, a breather before the career posters
+    (the user's calls, 2026-12-17/18; was 110px + 22vh on top, 110px below).
+  */
+  padding: 110px var(--gutter) calc(110px + 70vh);
 }
 
 /* ---------- the hanging portrait ---------- */

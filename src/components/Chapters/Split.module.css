@@ -7,7 +7,7 @@
 .sticky {
   position: sticky;
   top: 0;
-  height: 100dvh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -54,7 +54,7 @@
 */
 @media (orientation: portrait) {
   .split {
-    height: 150dvh;
+    height: 150svh;
   }
 }
 

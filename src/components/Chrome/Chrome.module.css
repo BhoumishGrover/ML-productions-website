@@ -88,6 +88,24 @@
   color: var(--gold-hi);
 }
 
+/* About's button: Michelle's portrait in a small circle. Slightly dimmed like the other icons; a gold ring when it's the current section. */
+.face {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%; /* her face sits in the upper part of the photo */
+  opacity: 0.8;
+  box-shadow: 0 0 0 1px var(--line);
+  transition:
+    opacity 0.4s,
+    box-shadow 0.4s;
+}
+.dock a.on .face {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--gold-hi);
+}
+
 /* The label shows for a moment (see Chrome.tsx), and while the button has keyboard focus. */
 .dock a.flash span,
 .dock a:focus-visible span {
@@ -103,6 +121,9 @@
   .dock a:hover span {
     opacity: 1;
     translate: -50% 0;
+  }
+  .dock a:hover .face {
+    opacity: 1;
   }
 }
 

@@ -133,8 +133,12 @@ export const SITE = {
       account exists: the panel then shows a "being set up" card.
     */
     calendlyUrl: (C.contact as { calendlyUrl?: string }).calendlyUrl ?? "",
-    book: { title: "Book a call", note: "Pick a time that suits you. The invite goes straight to your calendar." },
+    // "What happens next" under the message form, from Sanity (Website text → Contact). Hidden if empty.
+    next: (C.contact as { next?: { heading: string; steps: string[] } }).next ?? { heading: "", steps: [] },
+    book: { title: "Book a call", note: "Pick a time for a 30-minute phone call. The invite goes straight to your calendar." }, // says what Calendly's header says, since phones hide that header
     message: { title: "Send a message", note: "Prefer to write? Send Michelle a note about your project." },
+    bookButton: "Choose a time", // phones: opens Calendly's pop-up
+    bookOpening: "Opening…",
     bookingSoon: "Online booking opens soon. Until then, email or call and Michelle will find a time.",
     // Shown instead of the calendar when the visitor hasn't accepted cookies.
     calendarGate: {

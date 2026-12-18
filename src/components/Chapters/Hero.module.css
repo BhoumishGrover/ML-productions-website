@@ -1,6 +1,6 @@
 /* Hero, ported from prototype 07. --mx / --my are the torch position (registered in globals.css). */
 .hero {
-  height: 100dvh;
+  height: 100svh;
   min-height: 640px;
   overflow: hidden;
   display: flex;

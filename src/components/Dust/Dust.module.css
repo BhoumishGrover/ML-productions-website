@@ -1,9 +1,10 @@
 /* Between the 3D world (z -2) and the page. Never catches clicks. */
 .dust {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 100lvh; /* fixed size, like the 3D world: no resizing when a phone's toolbar slides */
   z-index: -1;
   pointer-events: none;
 }

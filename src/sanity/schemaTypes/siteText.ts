@@ -188,6 +188,27 @@ export const siteText = defineType({
           description: "Leave empty until the booking page exists; the site then says booking opens soon.",
           type: "url",
         }),
+        defineField({
+          name: "next",
+          title: "\"What happens next\" (under the message form)",
+          type: "object",
+          fields: [
+            line("heading", "Small gold label", 30),
+            defineField({
+              name: "steps",
+              title: "Steps",
+              description: "Numbered 01, 02, 03… in this order. Drag to reorder.",
+              type: "array",
+              of: [
+                defineArrayMember({
+                  type: "string",
+                  validation: (rule) => [rule.required(), rule.max(60).warning("Longer than 60 characters may not fit the design.")],
+                }),
+              ],
+              validation: (rule) => rule.required().min(1).max(4),
+            }),
+          ],
+        }),
       ],
     }),
     defineField({ ...line("footer", "Footer line", 100), group: "contact" }),

@@ -158,3 +158,34 @@ canvas {
     animation-iteration-count: 1 !important;
   }
 }
+
+/*
+  Calendly's pop-up (phones, Booking.tsx) is added straight to <body>, so its
+  rule lives here, not in a CSS module. Lenis switches off clicks on every
+  iframe while smooth scrolling; this turns them back on for the pop-up.
+*/
+.lenis.lenis-smooth .calendly-overlay iframe {
+  pointer-events: auto;
+}
+/*
+  A darker backdrop than Calendly's 40% grey, so the site behind doesn't
+  compete with the calendar. "html" makes it win over Calendly's own
+  stylesheet, which loads later and would otherwise override it.
+*/
+html .calendly-overlay {
+  background-color: rgb(7 8 11 / 0.88);
+}
+
+/*
+  Quality level 2 and up (lib/quality.ts sets data-no-blur): no live blur
+  behind glass. It's the costliest effect on phones, because everything
+  behind each panel is re-blurred every frame while the 3D world moves.
+  Panels get a darker tint instead, so text stays easy to read.
+*/
+html[data-no-blur] {
+  --glass-bg: rgb(16 18 24 / 0.86);
+}
+html[data-no-blur] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

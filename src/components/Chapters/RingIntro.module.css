@@ -3,7 +3,7 @@
   whole ring in view, then the fly-through.
 */
 .ring {
-  min-height: 230dvh;
+  min-height: 230svh;
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
@@ -27,7 +27,7 @@
     justify-content: flex-start;
     padding-top: 60vh;
   }
-  /* On phones the card pins near the bottom, leaving the top for the ring. */
+  /* On phones the card pins near the bottom, leaving the top for the ring. dvh: it follows the toolbar, like the dock (see Career.module.css). */
   .panel {
     top: calc(100dvh - 210px);
   }

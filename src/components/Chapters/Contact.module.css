@@ -1,6 +1,6 @@
 /* Contact viewfinder, ported from prototype 07. */
 .contact {
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -197,6 +197,30 @@
   display: none;
 }
 
+/* Phones: the "Choose a time" button that opens Calendly's pop-up. */
+.bookPhone {
+  margin-top: 18px;
+}
+.bookBtn {
+  width: 100%;
+  justify-content: center;
+  min-height: 60px;
+  font-size: 0.95rem;
+}
+.bookBtn svg {
+  width: 22px;
+  height: 22px;
+}
+.bookBtn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.bookNote {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
 .bookingSoon {
   margin-top: 18px;
   padding: 22px;
@@ -346,6 +370,10 @@
 .turnstile:empty {
   display: none;
 }
+/* Once Turnstile has loaded it's usually invisible but still counts in the form's gaps; this cancels its gap. */
+.turnstile {
+  margin-top: -14px;
+}
 .formError {
   color: #f0a58f;
   font-size: 1.02rem;
@@ -357,7 +385,6 @@
 }
 .send {
   align-self: flex-start;
-  margin-top: 6px;
   min-height: 56px;
   padding: 0 34px;
   font-size: 0.88rem;
@@ -366,6 +393,48 @@
   opacity: 0.6;
   cursor: progress;
 }
+
+/* "What happens next": heavy and high-contrast, sized so the whole form fits on a laptop screen. */
+.next {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.next p {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+}
+.next ol {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.next li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: baseline;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--cream);
+  counter-increment: step;
+}
+/* The step number, styled like the Services cards' 01, 02, 03. */
+.next li::before {
+  content: counter(step, decimal-leading-zero);
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
 .sent {
   margin-top: 18px;
   padding: 22px;
@@ -378,6 +447,22 @@
 @media (max-width: 560px) {
   .row {
     grid-template-columns: 1fr;
+  }
+  /*
+    Phones (the user's call, 2026-12-18): the viewfinder and both panels use
+    nearly the whole width. The calendar itself opens as Calendly's pop-up
+    from a button here (Booking.tsx).
+  */
+  .contact {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .finder {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .way {
+    padding: 12px;
   }
 }
 

@@ -20,7 +20,7 @@
   grid-area: window;
   position: sticky;
   top: 110px;
-  height: min(620px, calc(100dvh - 240px));
+  height: min(620px, calc(100svh - 240px));
   display: flex;
   flex-direction: column;
   border-radius: 26px;
@@ -307,7 +307,7 @@
   }
   .window {
     position: static;
-    height: min(66dvh, 560px);
+    height: min(66svh, 560px);
   }
   .bubble {
     max-width: 90%;

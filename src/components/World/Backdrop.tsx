@@ -17,7 +17,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Color, type Fog } from "three";
-import { chapterAt } from "@/lib/flight";
+import { chapterAt, viewH } from "@/lib/flight";
 import { motion } from "@/lib/motion";
 import { makeCanvas, canvasTexture, blob } from "./art";
 
@@ -59,7 +59,7 @@ export default function Backdrop() {
   }, [state]);
 
   useFrame(() => {
-    const tint = chapterAt(window.scrollY, window.innerHeight)?.chapter.tint ?? "gold";
+    const tint = chapterAt(window.scrollY, viewH())?.chapter.tint ?? "gold";
     let a: string, b: string, k: number;
     if (tint === "card") {
       [a, b] = motion.cardTint;

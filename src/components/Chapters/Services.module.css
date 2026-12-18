@@ -1,6 +1,6 @@
 /* Services, ported from prototype 07. Panel on the left; the clapperboard flies past on the right. */
 .services {
-  min-height: 120dvh;
+  min-height: 120svh;
   display: flex;
   align-items: center;
   padding: 110px var(--gutter);
@@ -111,7 +111,7 @@
 /* On phones the text sits lower, leaving the top for the 3D clapperboard. */
 @media (max-width: 860px) {
   .services {
-    min-height: 110dvh;
+    min-height: 110svh;
     padding-top: 44vh;
   }
 }

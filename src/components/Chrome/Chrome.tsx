@@ -19,6 +19,7 @@ import Link from "next/link";
 import { House, FilmSlate, UserCircle, FilmStrip, EnvelopeSimple, ChatsCircle, DeviceRotate, X } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import { SECTIONS, pathOf, type SectionId } from "@/content/sections";
+import { SITE } from "@/content/site";
 import { useActiveSection } from "@/lib/activeSection";
 import { useScrollToSection } from "@/lib/useScrollToSection";
 import { useGSAP, gsap } from "@/lib/gsap";
@@ -117,7 +118,12 @@ export default function Chrome({ startsOnHome }: { startsOnHome: boolean }) {
               aria-label={label}
               aria-current={on ? "location" : undefined}
             >
-              <IconCmp weight="light" aria-hidden="true" />
+              {/* About shows Michelle's own face instead of a generic person icon (2026-12-18). */}
+              {s.id === "about" && SITE.about.portrait.src ? (
+                <Image src={SITE.about.portrait.src} alt="" width={30} height={30} sizes="30px" className={styles.face} />
+              ) : (
+                <IconCmp weight="light" aria-hidden="true" />
+              )}
               <span>{label}</span>
             </Link>
           );

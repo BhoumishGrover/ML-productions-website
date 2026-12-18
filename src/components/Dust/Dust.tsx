@@ -43,10 +43,14 @@ export default function Dust() {
     let w = 0;
     let h = 0;
     let dpr = 1;
+    // Sized from the canvas's own box (100lvh, so a phone's sliding toolbar doesn't change it), and only redrawn at a new size when it really changed.
     const size = () => {
       dpr = Math.min(window.devicePixelRatio, 2);
-      w = cv.width = window.innerWidth * dpr;
-      h = cv.height = window.innerHeight * dpr;
+      const nw = Math.round(cv.clientWidth * dpr);
+      const nh = Math.round(cv.clientHeight * dpr);
+      if (nw === w && nh === h) return;
+      w = cv.width = nw;
+      h = cv.height = nh;
     };
     size();
     window.addEventListener("resize", size);

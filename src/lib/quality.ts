@@ -8,7 +8,10 @@
 
     0  Full quality
     1  Fewer pixels (sharpness 1.6× → 1.25×)
-    2  Fewer pixels (1×)
+    2  Fewer pixels (1×), and no live blur behind the glass panels: they
+       turn into darker tinted panels instead (blurring what's behind
+       every panel, every frame, over the moving 3D world is costly on
+       phones; the user's call, 2026-12-18)
     3  Cheaper glass (no real refraction; the most expensive effect)
     4  Fewer ring frames (34 → 17) and less gold dust (70 → 30 specks)
 
@@ -38,10 +41,16 @@ let level = 0;
 let topFps = 60;
 const listeners = new Set<() => void>();
 
+/** Level 2 and up: flag the page so globals.css drops the glass blur. */
+function syncPage() {
+  document.documentElement.toggleAttribute("data-no-blur", level >= 2);
+}
+
 /** Testing only: ?quality=N starts the visit at level N. */
 if (typeof window !== "undefined") {
   const forced = Number(new URLSearchParams(location.search).get("quality"));
   if (forced > 0) level = Math.min(MAX_LEVEL, Math.floor(forced));
+  syncPage();
 }
 
 export function getQuality() {
@@ -52,6 +61,7 @@ export function getQuality() {
 export function stepDown() {
   if (level >= MAX_LEVEL) return;
   level++;
+  syncPage();
   if (process.env.NODE_ENV === "development") console.info(`[quality] stepped down to level ${level}`);
   listeners.forEach((fn) => fn());
 }

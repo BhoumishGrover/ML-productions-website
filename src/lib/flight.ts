@@ -64,6 +64,14 @@ function getZones(): Zone[] {
   return zones;
 }
 
+/**
+  The screen height to use for "the middle of the screen". Not innerHeight:
+  on phones that grows and shrinks as the browser's toolbar slides while
+  scrolling, which would nudge the camera on every change of direction.
+  The page's own height (clientHeight) stays put.
+*/
+export const viewH = () => document.documentElement.clientHeight;
+
 /** The chapter at the middle of the screen, and progress through it (0 to 1). */
 export function chapterAt(scrollY: number, viewportHeight: number) {
   const list = getZones();
