@@ -20,6 +20,29 @@ import { SECTIONS, sectionFromSlug, fullTitle } from "@/content/sections";
 import Chapters from "@/components/Chapters/Chapters";
 import Chrome from "@/components/Chrome/Chrome";
 import SectionAddressSync from "@/components/SectionAddressSync/SectionAddressSync";
+import { SITE } from "@/content/site";
+
+/*
+  Company details for Google (leftovers I5), as hidden "structured data".
+  Helps Google tie the name, logo and LinkedIn to this site, e.g. for the
+  logo beside search results. Google wants it on the home page; every
+  address here is the home page. Later additions (founding year,
+  Instagram, a company LinkedIn page…) go in this object: sameAs is the
+  list of her official profiles. Logo: a stable copy of the site icon
+  (Google: at least 112×112px, looks right on white).
+*/
+const ORGANIZATION = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "ML Productions",
+  url: SITE.url,
+  logo: `${SITE.url}/images/logo.png`,
+  email: SITE.email,
+  telephone: SITE.phones[0]?.display,
+  contactPoint: SITE.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.display, email: SITE.email, contactType: "customer service" })),
+  founder: { "@type": "Person", name: SITE.about.name },
+  sameAs: [SITE.linkedin],
+};
 
 /*
   The full list of addresses this route accepts. Next.js pre-builds each
@@ -66,6 +89,11 @@ export default async function Page(props: PageProps<"/[[...section]]">) {
       <Chrome startsOnHome={startsOnHome} />
       {/* The same chapters for every address. */}
       <Chapters startsOnHome={startsOnHome} />
+      {/* Company details for Google; "<" is escaped so text can never end the script early. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION).replace(/</g, "\\u003c") }}
+      />
       {/* Jumps to the right section on load, and keeps the address bar in step. */}
       <SectionAddressSync start={section.id} />
     </>

@@ -209,6 +209,23 @@ export const siteText = defineType({
             }),
           ],
         }),
+        defineField({
+          name: "autoReply",
+          title: "Automatic reply email (sent to visitors who use the message form)",
+          description:
+            'Plain text. Write {name} where the visitor\'s name should go, e.g. "Hello {name},". Their message is never copied in. Replies to it reach hello@.',
+          type: "object",
+          fields: [
+            line("subject", "Subject line", 80),
+            defineField({
+              name: "body",
+              title: "Message",
+              type: "text",
+              rows: 10,
+              validation: (rule) => [rule.required(), rule.max(1200).warning("Keep it short: longer than 1,200 characters.")],
+            }),
+          ],
+        }),
       ],
     }),
     defineField({ ...line("footer", "Footer line", 100), group: "contact" }),

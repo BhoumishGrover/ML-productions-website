@@ -17,6 +17,10 @@
      "Something else" comes with the visitor's own subject ("topic").
   5. Sends the message to Michelle's inbox through Resend. "Reply-To" is
      the visitor's address, so she can just press Reply.
+  6. Sends the visitor an automatic confirmation (wording from Sanity,
+     Website text → Contact). It never copies their message, so a stranger's
+     address typed into the form can't be sent anything harmful. If it
+     fails, the enquiry still counts as sent.
 
   Secret settings (environment variables, kept on the host, never in code;
   see .env.example):
@@ -90,12 +94,41 @@ async function sendEmail(f: Fields, tag: string) {
     throw new Error("RESEND_API_KEY, CONTACT_TO or CONTACT_FROM is not set");
   }
 
+  await resend({ from, to: [to], reply_to: f.email, subject, text });
+}
+
+/** One email through Resend's API. */
+async function resend(email: object) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], reply_to: f.email, subject, text }),
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify(email),
   });
   if (!res.ok) throw new Error(`Resend answered ${res.status}: ${await res.text()}`);
+}
+
+/** The visitor's confirmation email. Runs after the enquiry was sent. */
+async function sendAutoReply(f: Fields) {
+  const r = SITE.contact.autoReply;
+  if (!r) return; // no wording in Sanity: don't send
+  // A "name" that looks like a link or an address is left out, so the greeting can't carry one.
+  const name = /[@/:\\]|www\.|\.[a-z]{2,}/i.test(f.name) ? "" : f.name;
+  const fill = (s: string) => s.replace(/ ?\{name\}/g, name ? ` ${name}` : "");
+  const subject = fill(r.subject).replace(/[\r\n]+/g, " ");
+  const text = fill(r.body);
+  if (!process.env.RESEND_API_KEY) {
+    if (DEV) console.log(`\n[auto-reply, not emailed: Resend isn't set up]\nTo: ${f.email}\nSubject: ${subject}\n${text}\n`);
+    return;
+  }
+  await resend({
+    from: process.env.CONTACT_FROM,
+    to: [f.email],
+    reply_to: process.env.CONTACT_TO, // her inbox, if the visitor replies
+    subject,
+    text,
+    // The email standard's "this is automatic" mark, so other autoresponders don't answer it (no loops).
+    headers: { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" },
+  });
 }
 
 export async function POST(request: Request) {
@@ -140,6 +173,8 @@ export async function POST(request: Request) {
     }
     // 5. Send.
     await sendEmail(f, choice.tag);
+    // 6. Confirmation to the visitor; a failure here never undoes the sent enquiry.
+    await sendAutoReply(f).catch((err) => console.error("[contact form] auto-reply failed (the enquiry was sent):", err));
     return Response.json({ ok: true });
   } catch (err) {
     console.error("[contact form]", err);

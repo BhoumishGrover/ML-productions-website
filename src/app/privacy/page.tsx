@@ -44,8 +44,8 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>When you send a message</strong> through the contact form: your name, email address, company (if
-          given), the subject you choose and your message. We use it only to reply to you and to discuss a possible
-          engagement.
+          given), the subject you choose and your message. We use it only to reply to you (including an
+          automatic email confirming your message arrived) and to discuss a possible engagement.
         </li>
         <li>
           <strong>When you book a call</strong>: your name, email address, phone number (so Michelle can call you), the
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
           Website hosting: Netlify, Inc. (USA)
         </li>
         <li>Email for our business inbox: Google Workspace (Google LLC)</li>
-        <li>Delivering contact-form messages to our inbox: Resend</li>
+        <li>Delivering contact-form messages to our inbox, and the automatic confirmation to you: Resend</li>
         <li>Spam protection: Cloudflare, Inc. (Turnstile)</li>
         <li>Limiting how many messages one visitor can send: Upstash, Inc. (stores only the scrambled code above)</li>
         <li>

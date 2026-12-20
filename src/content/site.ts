@@ -133,6 +133,8 @@ export const SITE = {
       account exists: the panel then shows a "being set up" card.
     */
     calendlyUrl: (C.contact as { calendlyUrl?: string }).calendlyUrl ?? "",
+    // The confirmation email to the visitor, from Sanity (Website text → Contact). None = not sent.
+    autoReply: (C.contact as { autoReply?: { subject: string; body: string } }).autoReply ?? null,
     // "What happens next" under the message form, from Sanity (Website text → Contact). Hidden if empty.
     next: (C.contact as { next?: { heading: string; steps: string[] } }).next ?? { heading: "", steps: [] },
     book: { title: "Book a call", note: "Pick a time for a 30-minute phone call. The invite goes straight to your calendar." }, // says what Calendly's header says, since phones hide that header
