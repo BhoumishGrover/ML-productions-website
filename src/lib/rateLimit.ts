@@ -16,9 +16,12 @@
   (a SHA-256 hash, mixed with a secret and today's date), so the stored
   key can't be turned back into the address or linked across days.
 
-  Never blocks real enquiries by accident: if Upstash is slow (over 1.5 s),
-  down, or not set up, the message is allowed through ("fail open"). With
-  the settings missing (local building) it's simply skipped.
+  If Upstash is slow (over 1.5 s), down, or not set up on the live site,
+  a backup counter in the server's own memory takes over (underMemoryLimit).
+  It's weaker: each running copy of the server keeps its own counts, and
+  they're wiped when that copy stops. It never blocks on an error. While
+  building locally with no settings, there's no limit at all.
+  On Netlify, netlify.toml adds a third guard in front of all this.
 
   Settings (from her Upstash account, see .env.example):
   UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN
@@ -29,6 +32,21 @@ const LIMITS = [
   { name: "day", seconds: 24 * 60 * 60, max: 10 },
 ];
 
+/** Backup counts, kept only in this server copy's memory. Never written anywhere. */
+const memory = new Map<string, number[]>(); // visitor address -> times they sent (ms)
+
+/** true = allowed to send. Used only when Upstash can't be reached. */
+function underMemoryLimit(ip: string): boolean {
+  const now = Date.now();
+  // Keep the last day only, add this attempt first (like Upstash), and cap the list:
+  // the biggest limit is 10, so 20 times is plenty even if someone keeps hammering.
+  const times = [...(memory.get(ip) ?? []).filter((t) => t > now - 86_400_000), now].slice(-20);
+  // shortcut: wipes every count when 1,000 visitors pile up (a big spread-out flood); fine for a backup.
+  if (memory.size > 1000) memory.clear();
+  memory.set(ip, times);
+  return LIMITS.every((l) => times.filter((t) => t > now - l.seconds * 1000).length <= l.max);
+}
+
 /** The visitor's address, scrambled with a secret and today's date. */
 async function scramble(ip: string, secret: string) {
   const day = new Date().toISOString().slice(0, 10);
@@ -37,11 +55,12 @@ async function scramble(ip: string, secret: string) {
   return Buffer.from(hash).toString("hex").slice(0, 32);
 }
 
-/** true = allowed to send; false = over a limit. Fails open on any problem. */
+/** true = allowed to send; false = over a limit. Falls back to memory on any problem. */
 export async function underRateLimit(ip: string | null): Promise<boolean> {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token || !ip) return true; // not set up (or no address): don't block
+  if (!ip) return true; // no address to count by: don't block
+  if (!url || !token) return process.env.NODE_ENV !== "production" || underMemoryLimit(ip); // local building: no limit
 
   try {
     const id = await scramble(ip, token);
@@ -64,7 +83,7 @@ export async function underRateLimit(ip: string | null): Promise<boolean> {
       return typeof count !== "number" || count <= l.max;
     });
   } catch (err) {
-    console.error("[contact form] rate limit check failed, allowing the message:", err);
-    return true; // fail open: never lose a real enquiry because the counter is down
+    console.error("[contact form] rate limit check failed, using the memory backup:", err);
+    return underMemoryLimit(ip);
   }
 }

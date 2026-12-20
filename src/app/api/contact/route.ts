@@ -10,8 +10,8 @@
   2. Honeypot: a hidden "website" field people never see. Bots fill in
      every field, so if it has a value we pretend it worked and drop it.
   3. Rate limit: at most 3 messages in 10 minutes and 10 a day from one
-     visitor (lib/rateLimit.ts). If the counter is down, it lets the
-     message through.
+     visitor (lib/rateLimit.ts). If the counter is down, a weaker backup
+     count in the server's memory takes over.
   4. Turnstile: asks Cloudflare whether the browser passed its invisible
      "are you a person?" check.
      "Something else" comes with the visitor's own subject ("topic").
@@ -24,8 +24,8 @@
   - RESEND_API_KEY: Resend's API key
   - CONTACT_TO: where messages go (her inbox)
   - CONTACT_FROM: the sender, e.g. "ML Productions website <website@her-domain>"
-  - UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN: the rate limit's counter (optional:
-    without them there's no limit, which is fine locally)
+  - UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN: the rate limit's counter (without
+    them the live site uses the weaker memory backup; locally there's no limit)
 
   While building locally (npm run dev) a missing setting is allowed: the
   message is printed in the terminal instead of emailed. On the live site a
@@ -130,7 +130,7 @@ export async function POST(request: Request) {
     request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
     null;
 
-  // 3. Rate limit (fails open: a counter problem never blocks a real message).
+  // 3. Rate limit (Upstash, or a memory backup if Upstash is down).
   if (!(await underRateLimit(ip))) return fail(429, SITE.form.errors.tooMany);
 
   try {

@@ -1,0 +1,18 @@
+# netlify.toml: settings Netlify reads on every deploy. Vercel ignores this file.
+# Netlify builds the Next.js site on its own; only the extra rule below lives here.
+
+# Contact form flood guard (backup to the Upstash limit in src/lib/rateLimit.ts).
+# Runs on Netlify's servers before our code, so it works even if Upstash is down.
+# Free plan: per-visitor counting, windows of seconds to a few minutes (no daily cap).
+# Over the limit, Netlify answers 429 itself. See leftovers.md B5.
+# shortcut: Netlify's docs show no example for a Next.js route; test on a Netlify preview at launch.
+[[redirects]]
+  from = "/api/contact"
+  to = "/api/contact"
+  status = 200
+  force = true
+
+  [redirects.rate_limit]
+    window_limit = 8   # requests allowed…
+    window_size = 60   # …per this many seconds, per visitor
+    aggregate_by = ["ip", "domain"]
